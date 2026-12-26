@@ -1,10 +1,12 @@
-# BeamWeft — Complete Technical & Physics Reference (v1.9.2 / Toolkit 0.3.0)
+# BeamWeft — Complete Technical & Physics Reference (v1.9.2)
 
 > License: Apache-2.0 (Open Source, Free to Download & Use Offline)
 > Main Source Repo: https://github.com/Hewei603/BeamWeft
 > Agent Toolkit Repo: https://github.com/Hewei603/BeamWeft-toolkit
 > Verification Benchmarks Repo: https://github.com/Hewei603/beamweft-benchmarks
 > Canonical Site: https://beamweft.com/
+> Technical Documentation Center: https://beamweft.com/docs/
+> 65-Solver Reference: https://beamweft.com/docs/solvers/
 > Knowledge Base: https://beamweft.com/kb/
 > Free Online Calculators: https://beamweft.com/tools/
 > Independent Verification Benchmarks: https://beamweft.com/benchmarks/
@@ -14,7 +16,7 @@
 > Platform: Windows 10 / 11 x64 pre-compiled binaries + cross-platform Python/React source (100% local offline execution, zero activation required)
 
 ## 1. What BeamWeft Solves
-BeamWeft is a general-purpose, open-source (Apache-2.0) laser and optical system simulation workbench—NOT a single-purpose frequency-tripling or single-laser calculator. It bridges the gap between lightweight paraxial cavity tools (e.g., reZonator), expensive legacy single-domain suites (e.g., LASCAD), imaging-centric ray tracers (e.g., Zemax OpticStudio), and ad-hoc Python scripts. Every calculation runs on a unified double-precision deterministic physics engine (64 solvers across paraxial optics, resonators, thermo-optics, laser dynamics, nonlinear optics, ultrafast pulses, thin-film TMM coatings, 2D Fresnel diffraction, ray ensembles, and experimental data fitting) accessible both visually in the Free Optical Bench Windows Desktop app (Obsidian Dark & Ceramic Light dual themes) and programmatically through 13 symmetric MCP/CLI tools for AI agents (Claude Code, Codex, Antigravity, Cursor, WorkBuddy, TRAE, DeepSeek Harness).
+BeamWeft is a general-purpose, open-source (Apache-2.0) laser and optical system simulation workbench—NOT a single-purpose frequency-tripling or single-laser calculator. It bridges the gap between lightweight paraxial cavity tools (e.g., reZonator), expensive legacy single-domain suites (e.g., LASCAD), imaging-centric ray tracers (e.g., Zemax OpticStudio), and ad-hoc Python scripts. Every calculation runs on a unified double-precision deterministic physics engine (65 solvers across paraxial optics, resonators, thermo-optics, laser dynamics, nonlinear optics, ultrafast pulses, thin-film TMM coatings, 2D Fresnel diffraction, ray ensembles, and experimental data fitting) accessible both visually in the Free Optical Bench Windows Desktop app (Obsidian Dark & Ceramic Light dual themes) and programmatically through 12 MCP tools / 13 symmetric CLI commands for AI agents (Claude Code, Codex, Antigravity, Cursor, WorkBuddy, TRAE, DeepSeek Harness).
 
 Both modes read and write the exact same `.beamweft` archive format—preserving geometry, material dispersion, observation planes, solver receipts, transverse field snapshots, and version history for reproducible peer handoff.
 
@@ -28,24 +30,25 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 - **Measured Lab Benchmarks**: Public 12-station HeNe caustic fit / 4-station holdout achieves `7.12 µm` / `8.51 µm` RMS radius error; public Cambridge Fourier-plane diffraction holdout achieves `0.9407` relative pattern correlation.
 - **Honest Physical Boundaries**: BeamWeft never fabricates missing inputs, suppresses unconverged transverse/aperture states, or extrapolates silently. It is built for laser resonators, beam propagation, nonlinear frequency conversion, ultrafast pulses, thin films, and scalar diffraction—it does NOT replace Zemax/CODE V for wide-FOV imaging lens aberration optimization or non-sequential stray-light CAD rendering, and it never directly controls physical laser hardware.
 
-## 3. All 13 Symmetric MCP / CLI Tools (`BeamWeft Agent Toolkit 0.3.0`)
-1. `beamweft_capabilities` — Report toolkit version, engine version, license status, and available capabilities.
-2. `beamweft_catalog` — Search and filter all 64 deterministic solvers by category or keyword.
-3. `beamweft_schema` — Inspect exact JSON input/output schemas for any solver, optical layout, or chain stage.
-4. `beamweft_materials` — Query built-in Sellmeier dispersion, refractive index n(λ,T), group index, GVD, TOD, and laser medium cards.
-5. `beamweft_license_status` — Inspect toolkit edition status (open-source Apache-2.0 builds are unlocked out of the box).
-6. `beamweft_license_activate` — Legacy compatibility hook (not required in the open-source edition).
-7. `beamweft_example` — Generate verified starter optical layouts and full-chain templates (`folded_cw`, `passive_q_mopa`, `active_q_raman`, `uv_cascade`, `ppln_dfg`, `grating_cpa`).
-8. `beamweft_run` — Solve single-segment optical layouts (standing-wave, ring, single-pass) with T/S astigmatic envelopes, stability, and observation-plane readouts.
-9. `beamweft_scan` — Execute 1D parameter sweeps and 2D stability/waist/astigmatism maps across any optical element parameters.
-10. `beamweft_study` — Run any of the 64 standalone scientific studies with optional local measurement file inputs (CSV/beam camera images).
-11. `beamweft_chain` — Compile and solve end-to-end multi-stage `SystemChain` laser systems (oscillator → amplifier → SHG/THG/SFG/DFG/OPO/Raman → grating compressor → receiver + 2D transverse field snapshots) and export `.beamweft` archives + overview figures.
-12. `beamweft_render` — Render dark or paper-light publication-grade SVG/PNG schematics, beam-radius profiles, 2D spot heatmaps, and multi-panel chain overviews.
-13. `beamweft_inspect_package` — Read and verify native `.beamweft` archives created by either Desktop Workbench or Agent Toolkit.
+## 3. All 12 MCP Tools / 13 CLI Commands (`BeamWeft Agent Toolkit v1.9.2`)
+1. `beamweft_capabilities` — Report toolkit version, engine version, solver count, and global unit conventions.
+2. `beamweft_catalog` — Search and filter all 65 deterministic solvers by category or keyword.
+3. `beamweft_schema` — Inspect compact JSON input/output schemas and runnable `minimal_example` payloads for any solver, optical layout, matrix spec, or chain stage.
+4. `beamweft_materials` — Query built-in Sellmeier dispersion, refractive index n(λ,T), calibration bounds `in_range`, group index, GVD, TOD, and laser medium cards.
+5. `beamweft_example` — Generate verified starter optical layouts and full-chain templates (`folded_cw`, `passive_q_mopa`, `active_q_raman`, `uv_cascade`, `ppln_dfg`, `grating_cpa`).
+6. `beamweft_run` — Solve single-segment optical layouts (standing-wave, ring, single-pass) with T/S astigmatic envelopes, stability, and observation-plane readouts.
+7. `beamweft_scan` — Execute 1D parameter sweeps and 2D stability/waist/astigmatism maps across any optical element parameters.
+8. `beamweft_study` — Run any of the 65 standalone scientific studies (with `medium_preset`, `probe_positions_mm`, `intracavity_apertures`, and direct named-header CSV ingestion).
+9. `beamweft_matrix` — Execute generic 1D/2D parameter matrix sweeps across any registered study with Markdown summaries and multi-metric SVG/PNG charts.
+10. `beamweft_chain` — Compile and solve end-to-end multi-stage `SystemChain` laser systems (oscillator → amplifier → SHG/THG/SFG/DFG/OPO/Raman → grating compressor → receiver + 2D transverse field snapshots) and export `.beamweft` archives + overview figures.
+11. `beamweft_render` — Render dark or paper-light publication-grade SVG/PNG schematics, beam-radius profiles, 2D spot heatmaps, chain overviews, and `--kind overlay --measured-csv` comparisons with RMSE / MAE / R².
+12. `beamweft_inspect_package` — Read and verify native `.beamweft` archives created by either Desktop Workbench or Agent Toolkit.
+*(CLI includes all 12 commands above plus `mcp` stdio server mode = 13 CLI commands.)*
 
-## 4. Complete Catalog of All 64 Deterministic Physics Solvers
+## 4. Complete Catalog of All 65 Deterministic Physics Solvers
 
-### Resonators & Paraxial Optics (14)
+### Resonators & Paraxial Optics (15)
+- `fiber_pump_imaging` — Fiber-coupled pump delivery and dual-lens imaging spot-radius / Rayleigh-length calculation (bit-exact parity with Desktop pump predictor).
 - `analyze_optical_system` — Paraxial Gaussian propagation, standing-wave/ring eigenmodes, stability, and T/S beam envelopes.
 - `analyze_observation_planes` — Multi-path coplanar observation-plane beam evaluation.
 - `analyze_cavity_misalignment` — Mirror tilt and lens decenter closed-orbit misalignment sensitivity.

@@ -26,7 +26,7 @@
         "headline": "BeamWeft Independent Physics Verification & Accuracy Benchmarks",
         "url": "https://beamweft.com/benchmarks/",
         "datePublished": "2026-12-11",
-        "dateModified": "2026-12-17",
+        "dateModified": "2026-12-26",
         "author": {"@type": "Organization", "name": "Tundrak · BeamWeft"},
         "publisher": {"@type": "Organization", "name": "Tundrak", "url": "https://beamweft.com/"},
         "inLanguage": ["zh-CN", "en"],
@@ -57,6 +57,7 @@
     <a class="kb-brand" href="/"><img src="/assets/icon-192.png" alt="BeamWeft" width="30" height="30"><span>BeamWeft</span></a>
     <nav class="kb-nav" aria-label="Primary Navigation">
       <a href="/" data-i18n="nav.home">首页</a>
+      <a href="/docs/" data-i18n="nav.docs">技术文档</a>
       <a href="/kb/" data-i18n="nav.kb">知识库</a>
       <a href="/tools/" data-i18n="nav.tools">在线计算器</a>
       <a href="/benchmarks/" aria-current="page" data-i18n="nav.benchmarks">基准验证</a>
@@ -75,7 +76,7 @@
   <section class="kb-hero">
     <p class="kb-eyebrow">INDEPENDENT NUMERICAL &amp; EXPERIMENTAL VERIFICATION</p>
     <h1 data-i18n-html="bench.h1">独立物理验证与精度基准白皮书</h1>
-    <p class="kb-subtitle" data-i18n="bench.sub">商业光学软件的公信力来自可复现的数学守恒律、第三方独立参考实现交叉对拍与真实实验室数据留出检验，而非黑盒宣传。本文公开 BeamWeft v1.9.1（64 项双精度求解器 · 42 个原生编译模块 · 2,043 项自动化测试）的核心验收数值与软件边界对比。</p>
+    <p class="kb-subtitle" data-i18n="bench.sub">商业光学软件的公信力来自可复现的数学守恒律、第三方独立参考实现交叉对拍与真实实验室数据留出检验，而非黑盒宣传。本文公开 BeamWeft v1.9.2（65 项双精度求解器 · 42 个原生编译模块 · 2,043+ 项自动化测试）的核心验收数值与软件边界对比。</p>
     <div class="kpi-row">
       <div class="kpi-box"><strong>≤ 8×10⁻¹⁶</strong><span data-i18n="bench.k1">reZonator2 近轴腔对拍偏差</span></div>
       <div class="kpi-box"><strong>5.06×10⁻¹⁶</strong><span data-i18n="bench.k2">DFG/OPA Manley–Rowe 残差</span></div>
@@ -88,7 +89,7 @@
   <div class="kb-layout">
     <article class="kb-article">
       <h2 id="summary-table" data-i18n-html="bench.s1">一、核心物理守恒与独立对拍基准总表</h2>
-      <p data-i18n-html="bench.s1p">下表所有残差均为 BeamWeft v1.9.1 在 CPython 3.11–3.14（Windows x64 原生编译 <code>.pyd</code> 与源码双对照）下的实测验收结果，未采用任何针对特定波长或晶体的经验修补：</p>
+      <p data-i18n-html="bench.s1p">下表所有残差均为 BeamWeft v1.9.2 在 CPython 3.11–3.14（Windows x64 原生编译 <code>.pyd</code> 与源码双对照）下的实测验收结果，未采用任何针对特定波长或晶体的经验修补：</p>
       <div class="table-wrap">
         <table class="spec-table">
           <thead>
@@ -175,7 +176,7 @@
           <tbody>
             <tr>
               <td><strong>BeamWeft</strong></td>
-              <td data-i18n-html="bench.c1s">64 项确定性求解器、多段全链路 <code>SystemChain</code>（热腔+调Q+三倍频/拉曼/CPA 联动）、13 项原生 MCP/CLI AI 协同、出版级双底导出、纯本地离线</td>
+              <td data-i18n-html="bench.c1s">65 项确定性求解器、多段全链路 <code>SystemChain</code>（热腔+调Q+三倍频/拉曼/CPA 联动）、12 项 MCP / 13 条 CLI AI 协同、出版级双底导出、纯本地离线</td>
               <td data-i18n="bench.c1l">目前聚焦近轴展开光路、准二维/径向光热与标量 2D+1D 衍射，暂不含三维 CAD 机械热应力有限元（FEA）</td>
               <td data-i18n="bench.c1u">全固态/非线性/超快激光整机设计、科研课题组、AI 辅助快速腔型与变频寻优</td>
             </tr>
@@ -309,6 +310,7 @@
     <span>© 2026 Tundrak · BeamWeft</span>
     <nav>
       <a href="/" data-i18n="nav.home">首页</a>
+      <a href="/docs/" data-i18n="nav.docs">技术文档</a>
       <a href="/kb/" data-i18n="nav.kb">知识库</a>
       <a href="/tools/" data-i18n="nav.tools">在线计算器</a>
       <a href="/benchmarks/" data-i18n="nav.benchmarks">基准验证</a>

@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>系统架构与源码结构 · BeamWeft 文档</title>
+  <meta name="description" content="BeamWeft 与 BeamWeft-toolkit 完整系统架构说明：单共享双精度物理内核、桌面端与独立 MCP/CLI 双轨 Agent Harness、.beamweft 归档总线、源码目录地图与 11 页系统架构白皮书 PDF 下载。">
+  <link rel="canonical" href="https://beamweft.com/docs/architecture/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body>
+<div id="docs-header-slot"></div>
+<div class="docs-shell">
+  <aside id="docs-sidebar-slot"></aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/">BeamWeft</a> <span>/</span> <a href="/docs/"><span data-lang="zh">技术文档</span><span data-lang="en">Docs</span></a> <span>/</span> <span data-lang="zh">系统架构与源码结构</span><span data-lang="en">Architecture &amp; Source Map</span></nav>
+
+      <h1><span data-lang="zh">系统架构与源码结构</span><span data-lang="en">System Architecture &amp; Source Map</span></h1>
+      <p class="docs-lead">
+        <span data-lang="zh">BeamWeft 采用「单一共享确定性物理内核 + 双轨执行外壳」架构：Windows 桌面工作台（<code>BeamWeft</code>）与独立零胶水工具箱（<code>BeamWeft-toolkit</code>）调用同一套 65 项双精度求解器与 42 个 Cython 编译加速模块，并通过标准化 <code>.beamweft</code> 工程归档实现双向无损接力。</span>
+        <span data-lang="en">BeamWeft uses a single shared deterministic physics kernel with two execution harnesses: BeamWeft Desktop and standalone BeamWeft-toolkit invoke the same 65 double-precision solvers (42 Cython-compiled modules) and exchange complete project state via <code>.beamweft</code> archives.</span>
+      </p>
+
+      <div class="admon">
+        <div class="admon-title"><span data-lang="zh">完整架构白皮书（PDF，11 页）</span><span data-lang="en">Full Architecture Whitepaper (PDF, 11 Pages)</span></div>
+        <p>
+          <span data-lang="zh">需要阅读含完整数据流图、Agent 防幻觉状态机、求解器编译链与源码模块职责清单的离线 PDF 文档，请直接下载：</span>
+          <span data-lang="en">Download the complete 11-page technical whitepaper covering full dataflow diagrams, Agent guardrail state machines, compilation pipeline, and source module ownership:</span>
+          <a href="/docs/assets/BeamWeft-Architecture-Whitepaper.pdf" target="_blank" rel="noreferrer"><strong>BeamWeft-Architecture-Whitepaper.pdf</strong></a>
+        </p>
+      </div>
+
+      <h2 id="system-diagram"><span data-lang="zh">1. 系统分层拓扑图</span><span data-lang="en">1. Layered System Topology</span></h2>
+      <p><span data-lang="zh">下图展示交互式桌面前端、FastAPI 本地服务、内置 ReAct Agent Harness、外部 MCP/CLI Harness 以及底层物理计算内核之间的边界与数据流：</span><span data-lang="en">The diagram below maps the boundaries and data paths across the Desktop UI, local FastAPI backend, built-in ReAct Agent harness, external MCP/CLI harness, and shared physics kernel:</span></p>
+
+      <figure class="doc-figure" style="padding:16px;background:var(--surface);">
+        <svg viewBox="0 0 820 390" width="820" height="390" role="img" aria-label="BeamWeft and BeamWeft-toolkit layered architecture diagram" style="width:100%;height:auto;display:block;border-bottom:0;">
+          <defs>
+            <marker id="bw-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M0 1 L10 5 L0 9 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <g style="color:var(--muted);font-family:var(--sans);font-size:12px;">
+            <!-- Left Track: Desktop Workbench -->
+            <rect x="14" y="14" width="382" height="202" rx="8" fill="none" stroke="var(--hair-strong)" stroke-dasharray="4 3"/>
+            <text x="26" y="34" fill="var(--accent)" font-family="var(--mono)" font-size="11" font-weight="600">TRACK A · DESKTOP WORKBENCH (BeamWeft)</text>
+
+            <rect x="28" y="46" width="170" height="62" rx="6" fill="var(--surface-2)" stroke="var(--hair-strong)"/>
+            <text x="38" y="67" fill="var(--text)" font-weight="600">React + WebView2 UI</text>
+            <text x="38" y="84" fill="var(--muted)" font-size="11">Free Bench · SystemChain</text>
+            <text x="38" y="99" fill="var(--muted)" font-size="11">1D/2D Scan · ExportHub</text>
+
+            <rect x="214" y="46" width="168" height="62" rx="6" fill="var(--surface-2)" stroke="var(--hair-strong)"/>
+            <text x="224" y="67" fill="var(--text)" font-weight="600">Built-in Agent Harness</text>
+            <text x="224" y="84" fill="var(--muted)" font-size="11">24-round ReAct · 48 tools</text>
+            <text x="224" y="99" fill="var(--muted)" font-size="11">validate_finish() · Draft fork</text>
+
+            <rect x="28" y="132" width="354" height="68" rx="6" fill="var(--inset)" stroke="var(--hair-strong)"/>
+            <text x="38" y="153" fill="var(--text)" font-weight="600">Local FastAPI Service (127.0.0.1) + SQLite / RAG</text>
+            <text x="38" y="170" fill="var(--muted)" font-size="10.2">app/api/ · app/agent/ · app/providers/ · app/knowledge/ · app/inventory/</text>
+            <text x="38" y="186" fill="var(--muted)" font-size="10.6">Revisions · Attachments · Solver Receipts · Optional LLM Providers</text>
+
+            <line x1="113" y1="108" x2="113" y2="130" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#bw-arr)"/>
+            <line x1="298" y1="108" x2="298" y2="130" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#bw-arr)"/>
+
+            <!-- Right Track: Standalone Agent Toolkit -->
+            <rect x="424" y="14" width="382" height="202" rx="8" fill="none" stroke="var(--hair-strong)" stroke-dasharray="4 3"/>
+            <text x="436" y="34" fill="var(--accent)" font-family="var(--mono)" font-size="11" font-weight="600">TRACK B · AGENT TOOLKIT (BeamWeft-toolkit)</text>
+
+            <rect x="438" y="46" width="354" height="62" rx="6" fill="var(--surface-2)" stroke="var(--hair-strong)"/>
+            <text x="448" y="67" fill="var(--text)" font-weight="600">External Coding Agents (Host Layer)</text>
+            <text x="448" y="84" fill="var(--muted)" font-size="11">Antigravity · Claude Code · Codex · Cursor · WorkBuddy · TRAE</text>
+            <text x="448" y="99" fill="var(--muted)" font-size="11">Universal SKILL.md + stdio MCP / JSON CLI</text>
+
+            <rect x="438" y="132" width="354" height="68" rx="6" fill="var(--inset)" stroke="var(--hair-strong)"/>
+            <text x="448" y="153" fill="var(--text)" font-weight="600">Zero-Glue Runtime (toolkit/runtime/)</text>
+            <text x="448" y="170" fill="var(--muted)" font-size="11">12 MCP Tools / 13 CLI Commands · schema_helpers · batch_tools</text>
+            <text x="448" y="186" fill="var(--muted)" font-size="11">visualizer.py (SVG/PNG, overlay) · No web server or DB required</text>
+
+            <line x1="615" y1="108" x2="615" y2="130" stroke="var(--accent)" stroke-width="1.5" marker-end="url(#bw-arr)"/>
+
+            <!-- Exchange Bus -->
+            <rect x="330" y="232" width="160" height="28" rx="14" fill="var(--accent-soft)" stroke="var(--accent)"/>
+            <text x="410" y="250" text-anchor="middle" fill="var(--accent)" font-family="var(--mono)" font-size="11.5" font-weight="600">.beamweft Archive Bus</text>
+
+            <!-- Shared Physics Kernel -->
+            <rect x="14" y="276" width="792" height="100" rx="8" fill="var(--surface-2)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="28" y="298" fill="var(--accent)" font-family="var(--mono)" font-size="11.5" font-weight="600">SINGLE SHARED DETERMINISTIC PHYSICS KERNEL (app/physics/ + app/workbench/)</text>
+            <text x="28" y="320" fill="var(--text)" font-weight="600">65 Registered Studies · 42 Cython-Compiled Modules · Double-Precision NumPy / SciPy</text>
+            <text x="28" y="340" fill="var(--muted)" font-size="11.5">Paraxial ABCD &amp; Astigmatism · Thermal Lensing Fixed Point &amp; LG Fox-Li Modes · CW / Active &amp; Passive Q-Switch / Frantz-Nodvik</text>
+            <text x="28" y="359" fill="var(--muted)" font-size="11.5">Uniaxial/Biaxial Phase Match &amp; 2D+1D Walk-Off Nonlinear Cascade · Treacy CPA &amp; GNLSE · TMM Coatings · 2D Fresnel FFT · Experimental Fits</text>
+
+            <!-- Vertical connectors to kernel -->
+            <line x1="205" y1="200" x2="205" y2="274" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#bw-arr)"/>
+            <line x1="615" y1="200" x2="615" y2="274" stroke="var(--accent)" stroke-width="1.6" marker-end="url(#bw-arr)"/>
+            <line x1="205" y1="246" x2="328" y2="246" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <line x1="492" y1="246" x2="615" y2="246" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          </g>
+        </svg>
+        <figcaption style="border-top:1px solid var(--hair);margin-top:12px;"><span data-lang="zh">图 1：BeamWeft 桌面工作台（Track A）与 BeamWeft-toolkit（Track B）共享单一确定性物理内核，并通过 <code>.beamweft</code> 工程归档双向同步。</span><span data-lang="en">Figure 1: BeamWeft Desktop (Track A) and BeamWeft-toolkit (Track B) share one deterministic physics kernel and synchronize via <code>.beamweft</code> archives.</span></figcaption>
+      </figure>
+
+      <h2 id="module-boundaries"><span data-lang="zh">2. 核心子系统边界与职责划分</span><span data-lang="en">2. Core Subsystem Boundaries</span></h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th><span data-lang="zh">模块路径</span><span data-lang="en">Module Path</span></th>
+              <th><span data-lang="zh">架构层次</span><span data-lang="en">Layer</span></th>
+              <th><span data-lang="zh">职责与隔离原则</span><span data-lang="en">Responsibilities &amp; Isolation</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>workbench/backend/app/physics/</code></td>
+              <td><span data-lang="zh">纯物理内核</span><span data-lang="en">Physics Kernel</span></td>
+              <td><span data-lang="zh">无状态数值算法：ABCD 矩阵、端泵径向热传导、LG Fox–Li 衍射选模、调 Q 速率方程、晶体张量相位匹配、分步傅里叶非线性/GNLSE、TMM 薄膜与 2D 菲涅耳 FFT。不依赖数据库、HTTP 或 LLM。</span><span data-lang="en">Stateless numerical solvers: ABCD matrices, thermal fixed points, LG Fox–Li diffraction, Q-switch kinetics, crystal tensors, SSFM nonlinear/GNLSE, TMM coatings, and 2D Fresnel FFT. Zero DB, HTTP, or LLM dependencies.</span></td>
+            </tr>
+            <tr>
+              <td><code>workbench/backend/app/workbench/</code></td>
+              <td><span data-lang="zh">研究注册与系统链编排</span><span data-lang="en">Study Registry &amp; Chain</span></td>
+              <td><span data-lang="zh">通过 Pydantic 强类型模型注册全部 65 项确定性研究（<code>studies.py</code>），提供 <code>SystemChain</code> DAG 编排、材料预设回写、<code>solver_receipt</code> 溯源与 <code>.beamweft</code> 序列化。</span><span data-lang="en">Pydantic-typed registry of all 65 studies (<code>studies.py</code>), <code>SystemChain</code> DAG compiler, material provenance write-back, solver receipts, and <code>.beamweft</code> serialization.</span></td>
+            </tr>
+            <tr>
+              <td><code>workbench/backend/app/agent/</code> &amp; <code>app/providers/</code></td>
+              <td><span data-lang="zh">内置 Agent Harness</span><span data-lang="en">Built-in Agent Harness</span></td>
+              <td><span data-lang="zh">管理有界 24 轮 / 48 次工具调用循环、多供应商协议适配（OpenAI / Anthropic / OpenAI-Compatible / Codex CLI）、上下文修订绑定、草稿分叉写保护及 <code>validate_finish()</code> 工具状态核验。</span><span data-lang="en">Bounded 24-round / 48-tool ReAct loop, provider adapters (OpenAI, Anthropic, Compatible, Codex CLI), explicit revision binding, draft-branch isolation, and <code>validate_finish()</code> evidence auditing.</span></td>
+            </tr>
+            <tr>
+              <td><code>workbench/backend/app/knowledge/</code> &amp; <code>app/inventory/</code></td>
+              <td><span data-lang="zh">实验台账与双层检索</span><span data-lang="en">Inventory &amp; Dual-Tier RAG</span></td>
+              <td><span data-lang="zh">光学元件库存 Excel/CSV 解析与镀膜/切角匹配评估（L1 规则判定），以及工程附件/文献元数据本地检索与引用溯源。</span><span data-lang="en">Optical inventory workbook parsing and coating/cut-angle matching (L1 evaluator), plus local attachment/literature retrieval with citation provenance.</span></td>
+            </tr>
+            <tr>
+              <td><code>workbench/frontend/src/</code></td>
+              <td><span data-lang="zh">交互式前端</span><span data-lang="en">Frontend UI</span></td>
+              <td><span data-lang="zh">React 单页应用，实现自由实验台、6 类 27 器件可视化面板、1D/2D 扫参热图、SystemChain 节点编辑器、65 项科学计算表单、ExportHub 与曜石暗/陶瓷亮双主题。</span><span data-lang="en">React SPA implementing the Free Optical Bench, 27-optic catalog palette, 1D/2D stability maps, SystemChain editor, 65-study forms, ExportHub, and Obsidian Dark / Ceramic Light themes.</span></td>
+            </tr>
+            <tr>
+              <td><code>workbench/desktop/windows/</code></td>
+              <td><span data-lang="zh">原生桌面封装</span><span data-lang="en">Desktop Shell</span></td>
+              <td><span data-lang="zh">C# WebView2 宿主壳（<code>BeamWeft.cs</code>）、离线端口接管、42 个模块 Cython 编译链与 NSIS 单文件安装包构建脚本（<code>build.py</code>、<code>installer.nsi</code>）。</span><span data-lang="en">C# WebView2 host (<code>BeamWeft.cs</code>), local port handover, 42-module Cython native compilation pipeline, and NSIS installer build scripts (<code>build.py</code>, <code>installer.nsi</code>).</span></td>
+            </tr>
+            <tr>
+              <td><code>toolkit/runtime/</code></td>
+              <td><span data-lang="zh">零胶水 MCP/CLI 外壳</span><span data-lang="en">Zero-Glue MCP/CLI</span></td>
+              <td><span data-lang="zh">直接导入同一 <code>app/physics</code> 与 <code>app/workbench</code>，无数据库与 Web 服务开销；提供 12 项 MCP 工具 / 13 条 CLI 命令、紧凑 <code>schema_helpers.py</code>、批量矩阵 <code>batch_tools.py</code> 与出版级绘图 <code>visualizer.py</code>。</span><span data-lang="en">Imports <code>app/physics</code> and <code>app/workbench</code> directly with zero web/DB overhead; provides 12 MCP tools / 13 CLI commands, compact <code>schema_helpers.py</code>, <code>batch_tools.py</code>, and publication <code>visualizer.py</code>.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="source-tree"><span data-lang="zh">3. 源码目录结构总览</span><span data-lang="en">3. Repository Source Tree</span></h2>
+      <pre><code>BeamWeft/                              # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0)
+├── backend/
+│   ├── app/
+│   │   ├── physics/                   # 纯数值双精度物理引擎（42 个模块支持 Cython 编译）
+│   │   ├── workbench/                 # 65 项研究注册表、SystemChain 编排与 .beamweft 打包
+│   │   ├── agent/                     # 内置 ReAct Agent 调度器与 validate_finish() 防幻觉校验
+│   │   ├── providers/                 # OpenAI / Anthropic / Compatible / Codex CLI 适配层
+│   │   ├── api/                       # FastAPI REST 路由（项目、扫描、研究、附件、库存、导出）
+│   │   ├── inventory/                 # 实验室镜片/晶体台账解析与 L1 规格匹配器
+│   │   ├── knowledge/                 # 本地附件与历史结论检索索引
+│   │   ├── literature/                # OpenAlex + arXiv 元数据确定性检索服务
+│   │   ├── design/                    # 端泵耦合评估与光路初始设计器
+│   │   └── version.py                 # 单一版本号真相源 (APP_VERSION = "1.9.2")
+│   └── tests/                         # 后端物理守恒、材料溯源与 API 自动化回归测试
+├── frontend/
+│   └── src/
+│       ├── components/                # OpticalBench, SystemChainWorkbench, ScientificStudies, ExportHub
+│       ├── pages/                     # CaseWorkbench, InventoryPage, LiteraturePage
+│       └── i18n.js / themes.css       # 中英双语词表与暗色/陶瓷亮色主题令牌
+├── desktop/windows/                   # WebView2 宿主 (BeamWeft.cs)、Cython 打包与 NSIS 安装器
+├── toolkit/                           # 子模块 (github.com/Hewei603/BeamWeft-toolkit, Apache-2.0)
+│   ├── runtime/
+│   │   ├── beamweft.py                # 12 项 MCP 工具 + 13 条 CLI 命令主入口
+│   │   ├── schema_helpers.py          # 紧凑 Schema 裁剪、最小示例与自愈校验提示
+│   │   ├── batch_tools.py             # beamweft_matrix 1D/2D 批量扫参与汇总
+│   │   ├── visualizer.py              # 零胶水深/浅双主题 SVG/PNG 与实测 CSV 叠加绘图
+│   │   └── test_toolkit.py            # 工具箱端到端契约测试
+│   ├── evals/                         # 8 任务轻量化模型零胶水评测套件与自动评分器
+│   ├── build.py / distribute.py       # BeamWeft-Agent.pyz 单文件构建与分发清单
+│   └── SKILL.md                       # 面向外部编程智能体的通用技能指令
+└── CHANGELOG.md                       # 版本演进记录</code></pre>
+
+      <h2 id="archive-format"><span data-lang="zh">4. <code>.beamweft</code> 工程归档格式与执行溯源</span><span data-lang="en">4. <code>.beamweft</code> Archive Contract &amp; Provenance</span></h2>
+      <p><span data-lang="zh">桌面工作台与 Toolkit 使用完全一致的 <code>.beamweft</code> ZIP 容器结构，保证人机协作与同行复现时的字节级溯源：</span><span data-lang="en">Both Desktop Workbench and Toolkit read and write the identical <code>.beamweft</code> ZIP container to preserve byte-level reproducibility:</span></p>
+      <ul>
+        <li><code>manifest.json</code>：<span data-lang="zh">记录工程 ID、应用版本、修订链索引、关联附件 SHA-256 校验与导出时间戳。</span><span data-lang="en">Stores project ID, app version, revision chain index, attachment SHA-256 hashes, and export timestamp.</span></li>
+        <li><code>optical_project.json</code> / <code>system_chain.json</code>：<span data-lang="zh">完整的元件顺序、材料覆盖来源、观测面、旁路状态与多级 DAG 连接图。</span><span data-lang="en">Ordered component geometry, material override provenance, observation planes, bypass state, and SystemChain DAG edges.</span></li>
+        <li><code>solver_receipts/</code>：<span data-lang="zh">记录每次求解的冻结输入、最终展开的 <code>constants_used</code> 材料常数、求解状态、警告列表与输出结果。</span><span data-lang="en">Frozen inputs, expanded <code>constants_used</code> material tables, convergence statuses, warnings, and solver outputs for each run.</span></li>
+      </ul>
+
+      <section class="see-also">
+        <h3>See Also</h3>
+        <div class="see-also-links">
+          <a href="/docs/assets/BeamWeft-Architecture-Whitepaper.pdf" target="_blank" rel="noreferrer"><span data-lang="zh">下载 11 页架构白皮书 PDF</span><span data-lang="en">Download 11-Page Architecture PDF</span></a>
+          <a href="/docs/agent-toolkit/"><span data-lang="zh">内置 Agent 与 MCP/CLI 手册</span><span data-lang="en">Agent &amp; MCP/CLI Handbook</span></a>
+          <a href="/benchmarks/"><span data-lang="zh">独立物理验证与精度基准</span><span data-lang="en">Verification Benchmarks</span></a>
+          <a href="https://github.com/Hewei603/BeamWeft" target="_blank" rel="noreferrer">GitHub Source ↗</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <aside id="docs-toc-slot"></aside>
+</div>
+</body>
+</html>

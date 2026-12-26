@@ -1,0 +1,862 @@
+[
+  {
+    "url": "/docs/agent-toolkit/",
+    "page": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading": "内置 Agent 与 MCP/CLI 工具箱手册 Built-in Agent & MCP/CLI Toolkit",
+    "heading_zh": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading_en": "Built-in Agent & MCP/CLI Toolkit",
+    "snippet": "BeamWeft 提供两套共享同一物理内核的 Agent 接口：桌面端内置交互式 Agent 抽屉，以及面向外部编程智能体的独立零胶水工具箱（ BeamWeft-toolkit ，12 项 MCP 工具与 13 条 CLI 命令 1:1 对等）。 BeamWeft exposes two Agent harnesses backed by the same physics kernel: the built-in desktop Agent drawer and the st",
+    "snippet_zh": "BeamWeft 提供两套共享同一物理内核的 Agent 接口：桌面端内置交互式 Agent 抽屉，以及面向外部编程智能体的独立零胶水工具箱（ BeamWeft-toolkit ，12 项 MCP 工具与 13 条 CLI 命令 1:1 对等）。",
+    "snippet_en": "BeamWeft exposes two Agent harnesses backed by the same physics kernel: the built-in desktop Agent drawer and the standalone BeamWeft-toolkit (12 MCP tools with 1:1 CLI parity)."
+  },
+  {
+    "url": "/docs/agent-toolkit/#install-toolkit",
+    "page": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading": "1. 安装 BeamWeft-toolkit 并接入外部 Agent 1. Install & Connect BeamWeft-toolkit",
+    "heading_zh": "1. 安装 BeamWeft-toolkit 并接入外部 Agent",
+    "heading_en": "1. Install & Connect BeamWeft-toolkit",
+    "snippet": "从 v1.9.2 Release 下载单文件 BeamWeft-Agent.pyz （3.00 MB，SHA-256： d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f ），按所用宿主选择配置方式： Download BeamWeft-Agent.pyz (3.00 MB) from Release v1.9.2 and configure your host below: Windows 一键安",
+    "snippet_zh": "从 v1.9.2 Release 下载单文件 BeamWeft-Agent.pyz （3.00 MB，SHA-256： d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f ），按所用宿主选择配置方式： Windows 一键安装 MCP (JSON Config) Codex / Claude CLI WorkBuddy / 终端 CLI # 安装至 %LOCA",
+    "snippet_en": "Download BeamWeft-Agent.pyz (3.00 MB) from Release v1.9.2 and configure your host below: Windows 一键安装 MCP (JSON Config) Codex / Claude CLI WorkBuddy / 终端 CLI # 安装至 %LOCALAPPDATA%\\BeamWeft\\AgentToolkit 并自动写入 Skill 与验证测试 p"
+  },
+  {
+    "url": "/docs/agent-toolkit/#mcp-table",
+    "page": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading": "2. 12 项 MCP 工具与 13 条 CLI 命令对照表 2. MCP Tools & CLI Parity Reference",
+    "heading_zh": "2. 12 项 MCP 工具与 13 条 CLI 命令对照表",
+    "heading_en": "2. MCP Tools & CLI Parity Reference",
+    "snippet": "MCP Tool CLI Command 功能与自动产物 Purpose & Outputs beamweft_capabilities capabilities 返回版本号、工具列表、求解器总数与全局物理单位表。 Version, tool list, solver count, and global unit conventions. beamweft_catalog catalog [--query] 按分类或中英文关键词检索全部 65 项确定性研究。 Browse o",
+    "snippet_zh": "MCP Tool CLI Command 功能与自动产物 beamweft_capabilities capabilities 返回版本号、工具列表、求解器总数与全局物理单位表。 beamweft_catalog catalog [--query] 按分类或中英文关键词检索全部 65 项确定性研究。 beamweft_schema schema <target> 返回紧凑字段说明、默认值与可运行 minimal_example （支持所",
+    "snippet_en": "MCP Tool CLI Command Purpose & Outputs beamweft_capabilities capabilities Version, tool list, solver count, and global unit conventions. beamweft_catalog catalog [--query] Browse or search all 65 registered studies by ca"
+  },
+  {
+    "url": "/docs/agent-toolkit/#zero-glue-examples",
+    "page": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading": "3. 零胶水工作流示例（矩阵扫参 + 实测叠加） 3. Zero-Glue Patterns: Matrix Sweep & CSV Overlay",
+    "heading_zh": "3. 零胶水工作流示例（矩阵扫参 + 实测叠加）",
+    "heading_en": "3. Zero-Glue Patterns: Matrix Sweep & CSV Overlay",
+    "snippet": "无需手写 Python 循环、CSV 解析或 matplotlib 绘图脚本。以下单份 JSON 即可驱动 beamweft_matrix 完成 T_oc × 被动损耗 3×3 耦合热腔矩阵扫描： Avoid custom Python loops or plotting glue. Pass one JSON spec to beamweft_matrix for a 3×3 output_transmission × roundtrip_passive_loss hot-",
+    "snippet_zh": "无需手写 Python 循环、CSV 解析或 matplotlib 绘图脚本。以下单份 JSON 即可驱动 beamweft_matrix 完成 T_oc × 被动损耗 3×3 耦合热腔矩阵扫描： { \"method\": \"coupled_laser_scan\", \"base_inputs\": { \"operation\": \"cw\", \"medium_preset\": \"Nd:YVO4 (a-cut, 1 at%, π)\", \"cavi",
+    "snippet_en": "Avoid custom Python loops or plotting glue. Pass one JSON spec to beamweft_matrix for a 3×3 output_transmission × roundtrip_passive_loss hot-cavity sweep: { \"method\": \"coupled_laser_scan\", \"base_inputs\": { \"operation\": \""
+  },
+  {
+    "url": "/docs/agent-toolkit/#desktop-agent",
+    "page": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading": "4. 桌面端内置 Agent 抽屉与安全护栏 4. Built-in Desktop Agent Drawer & Guardrails",
+    "heading_zh": "4. 桌面端内置 Agent 抽屉与安全护栏",
+    "heading_en": "4. Built-in Desktop Agent Drawer & Guardrails",
+    "snippet": "配置方式 Provider setup ： 在桌面端顶部菜单 设置 → 模型设置 中配置 OpenAI / Anthropic / OpenAI-Compatible API Key 或本机 Codex CLI；留空时系统以纯离线物理工作台模式运行。 Configure OpenAI, Anthropic, OpenAI-Compatible API keys, or local Codex CLI under Settings → Model Settings . Leav",
+    "snippet_zh": "配置方式 ： 在桌面端顶部菜单 设置 → 模型设置 中配置 OpenAI / Anthropic / OpenAI-Compatible API Key 或本机 Codex CLI；留空时系统以纯离线物理工作台模式运行。 显式上下文绑定 ： 在画布选中元件、附件或历史记录后点击「引用所选元件问 Agent」，工具调用会严格绑定当前 revision_id 与 attachment_ids 。 主机侧防幻觉与写保护 ： 内置 Agent ",
+    "snippet_en": "Provider setup ： Configure OpenAI, Anthropic, OpenAI-Compatible API keys, or local Codex CLI under Settings → Model Settings . Leave empty for pure offline physics mode. Explicit context references ： Select elements, rev"
+  },
+  {
+    "url": "/docs/agent-toolkit/#handoff",
+    "page": "内置 Agent 与 MCP/CLI 工具箱手册",
+    "heading": "5. Toolkit 与桌面端双向 .beamweft 接力 5. Round-Trip .beamweft Handoff",
+    "heading_zh": "5. Toolkit 与桌面端双向 .beamweft 接力",
+    "heading_en": "5. Round-Trip .beamweft Handoff",
+    "snippet": "Toolkit 每次执行 run 、 study （含 coupled_laser_scan 与 fiber_pump_imaging ）或 chain 时，均会在输出目录生成 project.beamweft 。双击该文件（或在桌面端点击 打开工程文件… ）即可在自由实验台或多级整机画布中交互拖动微调；修改后点击 保存工程文件 ，外部 Agent 再通过 beamweft_inspect_package 读回继续批量扫参或验证。 Every Toolkit run , st",
+    "snippet_zh": "Toolkit 每次执行 run 、 study （含 coupled_laser_scan 与 fiber_pump_imaging ）或 chain 时，均会在输出目录生成 project.beamweft 。双击该文件（或在桌面端点击 打开工程文件… ）即可在自由实验台或多级整机画布中交互拖动微调；修改后点击 保存工程文件 ，外部 Agent 再通过 beamweft_inspect_package 读回继续批量扫参或验证。",
+    "snippet_en": "Every Toolkit run , study , or chain writes an editable project.beamweft . Open it in BeamWeft Desktop to fine-tune interactively, save a new .beamweft , and inspect it again with beamweft_inspect_package ."
+  },
+  {
+    "url": "/docs/architecture/",
+    "page": "系统架构与源码结构",
+    "heading": "系统架构与源码结构 System Architecture & Source Map",
+    "heading_zh": "系统架构与源码结构",
+    "heading_en": "System Architecture & Source Map",
+    "snippet": "BeamWeft 采用「单一共享确定性物理内核 + 双轨执行外壳」架构：Windows 桌面工作台（ BeamWeft ）与独立零胶水工具箱（ BeamWeft-toolkit ）调用同一套 65 项双精度求解器与 42 个 Cython 编译加速模块，并通过标准化 .beamweft 工程归档实现双向无损接力。 BeamWeft uses a single shared deterministic physics kernel with two execution harn",
+    "snippet_zh": "BeamWeft 采用「单一共享确定性物理内核 + 双轨执行外壳」架构：Windows 桌面工作台（ BeamWeft ）与独立零胶水工具箱（ BeamWeft-toolkit ）调用同一套 65 项双精度求解器与 42 个 Cython 编译加速模块，并通过标准化 .beamweft 工程归档实现双向无损接力。 完整架构白皮书（PDF，11 页） 需要阅读含完整数据流图、Agent 防幻觉状态机、求解器编译链与源码模块职责清单的离线 ",
+    "snippet_en": "BeamWeft uses a single shared deterministic physics kernel with two execution harnesses: BeamWeft Desktop and standalone BeamWeft-toolkit invoke the same 65 double-precision solvers (42 Cython-compiled modules) and excha"
+  },
+  {
+    "url": "/docs/architecture/#system-diagram",
+    "page": "系统架构与源码结构",
+    "heading": "1. 系统分层拓扑图 1. Layered System Topology",
+    "heading_zh": "1. 系统分层拓扑图",
+    "heading_en": "1. Layered System Topology",
+    "snippet": "下图展示交互式桌面前端、FastAPI 本地服务、内置 ReAct Agent Harness、外部 MCP/CLI Harness 以及底层物理计算内核之间的边界与数据流： The diagram below maps the boundaries and data paths across the Desktop UI, local FastAPI backend, built-in ReAct Agent harness, external MCP/CLI harnes",
+    "snippet_zh": "下图展示交互式桌面前端、FastAPI 本地服务、内置 ReAct Agent Harness、外部 MCP/CLI Harness 以及底层物理计算内核之间的边界与数据流： 图 1：BeamWeft 桌面工作台（Track A）与 BeamWeft-toolkit（Track B）共享单一确定性物理内核，并通过 .beamweft 工程归档双向同步。",
+    "snippet_en": "The diagram below maps the boundaries and data paths across the Desktop UI, local FastAPI backend, built-in ReAct Agent harness, external MCP/CLI harness, and shared physics kernel: Figure 1: BeamWeft Desktop (Track A) a"
+  },
+  {
+    "url": "/docs/architecture/#module-boundaries",
+    "page": "系统架构与源码结构",
+    "heading": "2. 核心子系统边界与职责划分 2. Core Subsystem Boundaries",
+    "heading_zh": "2. 核心子系统边界与职责划分",
+    "heading_en": "2. Core Subsystem Boundaries",
+    "snippet": "模块路径 Module Path 架构层次 Layer 职责与隔离原则 Responsibilities & Isolation workbench/backend/app/physics/ 纯物理内核 Physics Kernel 无状态数值算法：ABCD 矩阵、端泵径向热传导、LG Fox–Li 衍射选模、调 Q 速率方程、晶体张量相位匹配、分步傅里叶非线性/GNLSE、TMM 薄膜与 2D 菲涅耳 FFT。不依赖数据库、HTTP 或 LLM。 Stateless num",
+    "snippet_zh": "模块路径 架构层次 职责与隔离原则 workbench/backend/app/physics/ 纯物理内核 无状态数值算法：ABCD 矩阵、端泵径向热传导、LG Fox–Li 衍射选模、调 Q 速率方程、晶体张量相位匹配、分步傅里叶非线性/GNLSE、TMM 薄膜与 2D 菲涅耳 FFT。不依赖数据库、HTTP 或 LLM。 workbench/backend/app/workbench/ 研究注册与系统链编排 通过 Pydantic",
+    "snippet_en": "Module Path Layer Responsibilities & Isolation workbench/backend/app/physics/ Physics Kernel Stateless numerical solvers: ABCD matrices, thermal fixed points, LG Fox–Li diffraction, Q-switch kinetics, crystal tensors, SS"
+  },
+  {
+    "url": "/docs/architecture/#source-tree",
+    "page": "系统架构与源码结构",
+    "heading": "3. 源码目录结构总览 3. Repository Source Tree",
+    "heading_zh": "3. 源码目录结构总览",
+    "heading_en": "3. Repository Source Tree",
+    "snippet": "BeamWeft/ # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct Agent 调度器与 validate_f",
+    "snippet_zh": "BeamWeft/ # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct A",
+    "snippet_en": "BeamWeft/ # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct A"
+  },
+  {
+    "url": "/docs/architecture/#archive-format",
+    "page": "系统架构与源码结构",
+    "heading": "4. .beamweft 工程归档格式与执行溯源 4. .beamweft Archive Contract & Provenance",
+    "heading_zh": "4. .beamweft 工程归档格式与执行溯源",
+    "heading_en": "4. .beamweft Archive Contract & Provenance",
+    "snippet": "桌面工作台与 Toolkit 使用完全一致的 .beamweft ZIP 容器结构，保证人机协作与同行复现时的字节级溯源： Both Desktop Workbench and Toolkit read and write the identical .beamweft ZIP container to preserve byte-level reproducibility: manifest.json ： 记录工程 ID、应用版本、修订链索引、关联附件 SHA-256 校验",
+    "snippet_zh": "桌面工作台与 Toolkit 使用完全一致的 .beamweft ZIP 容器结构，保证人机协作与同行复现时的字节级溯源： manifest.json ： 记录工程 ID、应用版本、修订链索引、关联附件 SHA-256 校验与导出时间戳。 optical_project.json / system_chain.json ： 完整的元件顺序、材料覆盖来源、观测面、旁路状态与多级 DAG 连接图。 solver_receipts/ ： 记录",
+    "snippet_en": "Both Desktop Workbench and Toolkit read and write the identical .beamweft ZIP container to preserve byte-level reproducibility: manifest.json ： Stores project ID, app version, revision chain index, attachment SHA-256 has"
+  },
+  {
+    "url": "/docs/architecture/",
+    "page": "系统架构与源码结构",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "下载 11 页架构白皮书 PDF Download 11-Page Architecture PDF 内置 Agent 与 MCP/CLI 手册 Agent & MCP/CLI Handbook 独立物理验证与精度基准 Verification Benchmarks GitHub Source ↗",
+    "snippet_zh": "下载 11 页架构白皮书 PDF 内置 Agent 与 MCP/CLI 手册 独立物理验证与精度基准 GitHub Source ↗",
+    "snippet_en": "Download 11-Page Architecture PDF Agent & MCP/CLI Handbook Verification Benchmarks GitHub Source ↗"
+  },
+  {
+    "url": "/docs/bench-guide/",
+    "page": "自由实验台手册",
+    "heading": "自由实验台手册 Free Optical Bench Guide",
+    "heading_zh": "自由实验台手册",
+    "heading_en": "Free Optical Bench Guide",
+    "snippet": "自由实验台在同一块可交互画布上统一支持单程光路、驻波腔、环形腔与 2D 分支端口网络，提供实时近轴求解、参数扫描、多光束交叠、方案分叉与库存硬件锁定。 The Free Optical Bench supports single-pass paths, standing-wave cavities, ring cavities, and 2D port networks on one canvas, with live paraxial solving, 1D/2D swee",
+    "snippet_zh": "自由实验台在同一块可交互画布上统一支持单程光路、驻波腔、环形腔与 2D 分支端口网络，提供实时近轴求解、参数扫描、多光束交叠、方案分叉与库存硬件锁定。",
+    "snippet_en": "The Free Optical Bench supports single-pass paths, standing-wave cavities, ring cavities, and 2D port networks on one canvas, with live paraxial solving, 1D/2D sweeps, pump arms, variant forks, and inventory hardware bin"
+  },
+  {
+    "url": "/docs/bench-guide/#topologies",
+    "page": "自由实验台手册",
+    "heading": "1. 光路拓扑与光源控制 1. Topologies & Beam Source",
+    "heading_zh": "1. 光路拓扑与光源控制",
+    "heading_en": "1. Topologies & Beam Source",
+    "snippet": "画布左上角下拉菜单可在三种顺序拓扑之间随时切换，无需新建工程或切换工作台： Use the topology selector in the top-left of the bench to switch modes at any time without leaving the canvas: 单程传播（ single_pass ） Single pass ( single_pass ) ： 添加首个光学元件时自动激活默认发光主光源（可通过工具条 光源 ON / OFF 开",
+    "snippet_zh": "画布左上角下拉菜单可在三种顺序拓扑之间随时切换，无需新建工程或切换工作台： 单程传播（ single_pass ） ： 添加首个光学元件时自动激活默认发光主光源（可通过工具条 光源 ON / OFF 开关控制）；在画布下方展开 主光束参数 可分别设置 T/S 入射束腰半径、波前曲率、 M² 、离轴倾角，或点击 从实测拟合接入光束 绑定实测焦散。 驻波腔（ standing_wave ） ： 首尾默认为两面端镜，引擎按往返闭合 ABCD ",
+    "snippet_en": "Use the topology selector in the top-left of the bench to switch modes at any time without leaving the canvas: Single pass ( single_pass ) ： Adding the first optic enables a default emitting source (toggleable via Source"
+  },
+  {
+    "url": "/docs/bench-guide/#palette",
+    "page": "自由实验台手册",
+    "heading": "2. 光学器件库、模板与「我的组合」 2. Optic Catalog, Templates & Saved Modules",
+    "heading_zh": "2. 光学器件库、模板与「我的组合」",
+    "heading_en": "2. Optic Catalog, Templates & Saved Modules",
+    "snippet": "点击工具栏 ＋ 器件与模板 打开器件面板（展开时会自动收起右侧属性与模型抽屉，避免按钮遮挡），内含三个页签： Click + Optics & Templates to open the catalog drawer (automatically dismisses overlapping right-side drawers), organized into three tabs: 图 1：光学器件库面板支持按分类筛选与中英文别名检索（例如输入「反射镜」可同时匹配平面镜、凹",
+    "snippet_zh": "点击工具栏 ＋ 器件与模板 打开器件面板（展开时会自动收起右侧属性与模型抽屉，避免按钮遮挡），内含三个页签： 图 1：光学器件库面板支持按分类筛选与中英文别名检索（例如输入「反射镜」可同时匹配平面镜、凹面腔镜、凸面补偿镜、输出耦合镜与二向色折转镜）。 光学器件（27 项） ： 涵盖激光光源、前端泵浦耦合组、观察面、光阑/孔径、平面/凹面/凸面/输出耦合/二向色镜、薄透镜、等效热透镜、柱面/双轴像散镜、厚透镜、GRIN 梯度透镜、激光增益",
+    "snippet_en": "Click + Optics & Templates to open the catalog drawer (automatically dismisses overlapping right-side drawers), organized into three tabs: Figure 1: Optic catalog drawer supporting category filtering and bilingual keywor"
+  },
+  {
+    "url": "/docs/bench-guide/#editing",
+    "page": "自由实验台手册",
+    "heading": "3. 元件编辑、快捷键、旁路与模式匹配 3. Editing, Shortcuts, Bypass & Mode Matching",
+    "heading_zh": "3. 元件编辑、快捷键、旁路与模式匹配",
+    "heading_en": "3. Editing, Shortcuts, Bypass & Mode Matching",
+    "snippet": "操作 Action 交互方式 How to Perform 行为细节 Details 调整元件轴向位置 Move element along z 在画布上直接左右拖动元件，或在右侧 位置 z 滑轨拖动 / 按 ← / → （配 Shift 步长 10 mm） Drag on canvas, scrub Position z , or press ← / → ( Shift for 10 mm steps) 移动内部元件自动分配左右相邻空气间距，不改变总腔长；首镜可通过「首镜距",
+    "snippet_zh": "操作 交互方式 行为细节 调整元件轴向位置 在画布上直接左右拖动元件，或在右侧 位置 z 滑轨拖动 / 按 ← / → （配 Shift 步长 10 mm） 移动内部元件自动分配左右相邻空气间距，不改变总腔长；首镜可通过「首镜距下个元件」微调 复制 / 删除 / 撤销重做 Ctrl+D 复制， Delete 删除， Ctrl+Z / Ctrl+Shift+Z 撤销重做 删除有限厚度元件自动归还所占空气长度，保留已登记观察面坐标 旁路移出",
+    "snippet_en": "Action How to Perform Details Move element along z Drag on canvas, scrub Position z , or press ← / → ( Shift for 10 mm steps) Internal motion trades adjacent air gaps without changing total length; first mirror adjusts s"
+  },
+  {
+    "url": "/docs/bench-guide/#variants-stock",
+    "page": "自由实验台手册",
+    "heading": "4. 方案分叉、组件模型与元件库实物绑定 4. Variants, Component Models & Inventory Binding",
+    "heading_zh": "4. 方案分叉、组件模型与元件库实物绑定",
+    "heading_en": "4. Variants, Component Models & Inventory Binding",
+    "snippet": "方案与版本（ ProjectVariants ） Variants & Revisions ： 展开画布左上角 ▶ 方案与版本 ，可基于当前已存版本创建独立草稿分支（Fork），在分支中尝试不同曲率或腔长并对照参数差异；确认满意后点击 采纳方案 写回主工程，不满意直接丢弃。 Fork an experimental variant from any saved revision, compare input differences side by side, and adop",
+    "snippet_zh": "方案与版本（ ProjectVariants ） ： 展开画布左上角 ▶ 方案与版本 ，可基于当前已存版本创建独立草稿分支（Fork），在分支中尝试不同曲率或腔长并对照参数差异；确认满意后点击 采纳方案 写回主工程，不满意直接丢弃。 我的元件与组件模型（ ComponentLibrary ） ： 在画布右上角展开 ▶ 我的元件与组件模型 ，可将多元件子段（如定制望远镜或组合晶体）按标定波长存入个人模型库，并在顺序光路或 2D 端口网络中",
+    "snippet_en": "Variants & Revisions ： Fork an experimental variant from any saved revision, compare input differences side by side, and adopt it back into the main project only when verified. Component Models ： Capture multi-element su"
+  },
+  {
+    "url": "/docs/bench-guide/#export",
+    "page": "自由实验台手册",
+    "heading": "5. 导出中心与 .beamweft 工程文件 5. Export Hub & .beamweft Project Files",
+    "heading_zh": "5. 导出中心与 .beamweft 工程文件",
+    "heading_en": "5. Export Hub & .beamweft Project Files",
+    "snippet": "点击工具条 ↓ 导出 可导出五类交付物（顺序光路与纯 2D 端口网络均已支持）： Click Export on the bench toolbar (enabled for both sequential and pure 2D port-network layouts) for five outputs: SVG / 2× PNG ： 高分辨率光路包络图，直接用于组会 PPT 或论文插图。 High-resolution beam envelope plots for s",
+    "snippet_zh": "点击工具条 ↓ 导出 可导出五类交付物（顺序光路与纯 2D 端口网络均已支持）： SVG / 2× PNG ： 高分辨率光路包络图，直接用于组会 PPT 或论文插图。 BOM CSV ： 逐元件参数与实时求解的切向/弧矢光斑半径（ w_T (µm) 、 w_S (µm) ）。 HTML / PDF 工程报告 & JSON ： 包含 KPI 摘要、SVG 图件与完整 BOM 的独立单页报告，以及原始光路 JSON。 .beamweft 工",
+    "snippet_en": "Click Export on the bench toolbar (enabled for both sequential and pure 2D port-network layouts) for five outputs: SVG / 2× PNG ： High-resolution beam envelope plots for slides and manuscripts. BOM CSV ： Element-by-eleme"
+  },
+  {
+    "url": "/docs/bench-guide/",
+    "page": "自由实验台手册",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "多级整机系统链手册 Multi-Stage SystemChain 分步实战教程 Step-by-Step Tutorials 物理约定与符号体系 Physics Conventions",
+    "snippet_zh": "多级整机系统链手册 分步实战教程 物理约定与符号体系",
+    "snippet_en": "Multi-Stage SystemChain Step-by-Step Tutorials Physics Conventions"
+  },
+  {
+    "url": "/docs/changelog/",
+    "page": "版本更新日志",
+    "heading": "版本更新日志 Release Notes",
+    "heading_zh": "版本更新日志",
+    "heading_en": "Release Notes",
+    "snippet": "记录 BeamWeft 桌面工作台与 BeamWeft-toolkit 每次正式发布及主要架构里程碑的物理内核变更、交互修复与官方安装包校验值。 Chronological release notes covering physics kernel updates, workbench hardening, Toolkit milestones, and official release checksums.",
+    "snippet_zh": "记录 BeamWeft 桌面工作台与 BeamWeft-toolkit 每次正式发布及主要架构里程碑的物理内核变更、交互修复与官方安装包校验值。",
+    "snippet_en": "Chronological release notes covering physics kernel updates, workbench hardening, Toolkit milestones, and official release checksums."
+  },
+  {
+    "url": "/docs/changelog/#v1-9-2",
+    "page": "版本更新日志",
+    "heading": "v1.9.2（当前正式版 · 2026-12-26） v1.9.2 (Current Release · 2026-12-26)",
+    "heading_zh": "v1.9.2（当前正式版 · 2026-12-26）",
+    "heading_en": "v1.9.2 (Current Release · 2026-12-26)",
+    "snippet": "官方分发包 Release Artifact 大小 Size SHA-256 BeamWeft-Setup-x64.exe 361.9 MB 7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675 BeamWeft-Agent.pyz 2.86 MB d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f SHA256SUMS.t",
+    "snippet_zh": "官方分发包 大小 SHA-256 BeamWeft-Setup-x64.exe 361.9 MB 7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675 BeamWeft-Agent.pyz 2.86 MB d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f SHA256SUMS.txt",
+    "snippet_en": "Release Artifact Size SHA-256 BeamWeft-Setup-x64.exe 361.9 MB 7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675 BeamWeft-Agent.pyz 2.86 MB d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f S"
+  },
+  {
+    "url": "/docs/changelog/",
+    "page": "版本更新日志",
+    "heading": "物理正确性与溯源硬化 Physics Correctness & Provenance",
+    "heading_zh": "物理正确性与溯源硬化",
+    "heading_en": "Physics Correctness & Provenance",
+    "snippet": "材料显式覆盖保留与恢复 ：跨表单、已保存热腔模型与目标参数搜索统一保留显式材料覆盖值；清除覆盖字段后自动恢复为所选材料预设常数。 Material override preservation : Explicit material overrides persist across forms, saved thermal models, and target searches; clearing an override restores the selected preset",
+    "snippet_zh": "材料显式覆盖保留与恢复 ：跨表单、已保存热腔模型与目标参数搜索统一保留显式材料覆盖值；清除覆盖字段后自动恢复为所选材料预设常数。 孔径一致性与环形腔探针传播 ：在谐振腔计算中统一施加物理通光孔径约束，并修正环形腔内的探针双向传播逻辑。 晶体温度外推显式阻断 ：在单次运行与 Toolkit 参数矩阵结果中保持晶体温度外推标识可见，阻止未经验证的外推结果静默流入下游非线性级联。 结构化非线性级联与 SHG→THG 串联 ：恢复结构化晶体级联",
+    "snippet_en": "Material override preservation : Explicit material overrides persist across forms, saved thermal models, and target searches; clearing an override restores the selected preset. Aperture consistency & ring-cavity probes :"
+  },
+  {
+    "url": "/docs/changelog/",
+    "page": "版本更新日志",
+    "heading": "工作台交互、导出与台账修复 Workbench, Export & Inventory Fixes",
+    "heading_zh": "工作台交互、导出与台账修复",
+    "heading_en": "Workbench, Export & Inventory Fixes",
+    "snippet": "导出绑定当前活动视图与修订 ：ExportHub 导出的 SVG、PNG、BOM CSV（含 w_T / w_S 列）与报告严格绑定当前活动光学视图和最新计算修订版本。 Active-view export binding : SVG, PNG, BOM CSV (including w_T / w_S ), and HTML/PDF reports bind strictly to the active optical view and calculation revisi",
+    "snippet_zh": "导出绑定当前活动视图与修订 ：ExportHub 导出的 SVG、PNG、BOM CSV（含 w_T / w_S 列）与报告严格绑定当前活动光学视图和最新计算修订版本。 跨工程隔离与 Agent 状态标识 ：旁路元件仅在所属工程内恢复；中断或未完成的 Agent 任务保持可识别状态，不与已完成结论混淆。 库存筛选同步与镀膜安全判定 ：保持库存筛选条件与结果表同步；将缺少镀膜数据的元件与未镀膜裸面明确区分，并对偏离波段或结论不明的规格标出",
+    "snippet_en": "Active-view export binding : SVG, PNG, BOM CSV (including w_T / w_S ), and HTML/PDF reports bind strictly to the active optical view and calculation revision. Project isolation & incomplete Agent runs : Bypassed componen"
+  },
+  {
+    "url": "/docs/changelog/#zero-glue-waves",
+    "page": "版本更新日志",
+    "heading": "零胶水 Agent Toolkit 里程碑（2026-12-18 · 含于 v1.9.2） Zero-Glue Agent Toolkit Milestone (2026-12-18 · Included in v1.9.2)",
+    "heading_zh": "零胶水 Agent Toolkit 里程碑（2026-12-18 · 含于 v1.9.2）",
+    "heading_en": "Zero-Glue Agent Toolkit Milestone (2026-12-18 · Included in v1.9.2)",
+    "snippet": "65 项求解器与紧凑 Schema ：新增 fiber_pump_imaging 注册研究（总计 65 项），移除开源版本中旧商业授权 MCP 工具（精简至 12 项 MCP / 13 条 CLI 命令）；默认紧凑 beamweft_schema 体积压缩约 90%，并为全部 65 项求解器配备可运行 minimal_example 与自愈校验提示。 65 solvers & compact schemas : Registered fiber_pump_imaging (6",
+    "snippet_zh": "65 项求解器与紧凑 Schema ：新增 fiber_pump_imaging 注册研究（总计 65 项），移除开源版本中旧商业授权 MCP 工具（精简至 12 项 MCP / 13 条 CLI 命令）；默认紧凑 beamweft_schema 体积压缩约 90%，并为全部 65 项求解器配备可运行 minimal_example 与自愈校验提示。 腔内探针、双口径 d90 与 LG Fox–Li 硬光阑选模 ： coupled_la",
+    "snippet_en": "65 solvers & compact schemas : Registered fiber_pump_imaging (65 total studies), streamlined open-source Toolkit to 12 MCP tools / 13 CLI commands, reduced default beamweft_schema size by ~90%, and added runnable minimal"
+  },
+  {
+    "url": "/docs/changelog/#free-bench-overhaul",
+    "page": "版本更新日志",
+    "heading": "自由实验台与商业器件库重构（2026-12-13） Free Optical Bench & Catalog Overhaul (2026-12-13)",
+    "heading_zh": "自由实验台与商业器件库重构（2026-12-13）",
+    "heading_en": "Free Optical Bench & Catalog Overhaul (2026-12-13)",
+    "snippet": "统一自由实验台与多级整机启动页 ：支持在单张画布直接构建单程、驻波与环形拓扑，新增一键 + 泵浦耦合 前置泵浦臂；空白整机页改为干净启动页，支持一键从自由实验台导入为 Stage 1。 Unified Free Optical Bench : Single canvas for single-pass, standing-wave, and ring layouts with 1-click + Pump Coupling and clean SystemChain laun",
+    "snippet_zh": "统一自由实验台与多级整机启动页 ：支持在单张画布直接构建单程、驻波与环形拓扑，新增一键 + 泵浦耦合 前置泵浦臂；空白整机页改为干净启动页，支持一键从自由实验台导入为 Stage 1。 6 类 27 器件目录、5 套模板与自定义组合 ：用可搜索分类器件面板替代纯下拉框，支持多选元件保存为「我的组合」跨工程复用。 连续滑拖参数条与本地离线优先 ：新增支持水平拖移与精确输入的双模参数条、首镜位置解锁、一键 ⊘ 旁路移出 、 Ctrl+D 复",
+    "snippet_en": "Unified Free Optical Bench : Single canvas for single-pass, standing-wave, and ring layouts with 1-click + Pump Coupling and clean SystemChain launchpad importing Stage 1 directly from the bench. 27-optic catalog & reusa"
+  },
+  {
+    "url": "/docs/changelog/#v1-9-1",
+    "page": "版本更新日志",
+    "heading": "v1.9.1（2026-11-22） v1.9.1 (2026-11-22)",
+    "heading_zh": "v1.9.1（2026-11-22）",
+    "heading_en": "v1.9.1 (2026-11-22)",
+    "snippet": "统一应用、启动/更新脚本、文档与 Windows 分发包命名为 BeamWeft 。 Standardized application, launcher scripts, documentation, and Windows installer branding on BeamWeft . 确立便携工程格式 .beamweft （兼容打开旧版工程并另存为 .beamweft ）；新建本地数据库目录统一为 BeamWeft-Data 并自动发现升级前的已有库。 Standar",
+    "snippet_zh": "统一应用、启动/更新脚本、文档与 Windows 分发包命名为 BeamWeft 。 确立便携工程格式 .beamweft （兼容打开旧版工程并另存为 .beamweft ）；新建本地数据库目录统一为 BeamWeft-Data 并自动发现升级前的已有库。",
+    "snippet_en": "Standardized application, launcher scripts, documentation, and Windows installer branding on BeamWeft . Standardized portable projects on .beamweft (backward-compatible with earlier files) and unified desktop library sto"
+  },
+  {
+    "url": "/docs/changelog/#v1-9-0",
+    "page": "版本更新日志",
+    "heading": "v1.9.0（2026-11-22） v1.9.0 (2026-11-22)",
+    "heading_zh": "v1.9.0（2026-11-22）",
+    "heading_en": "v1.9.0 (2026-11-22)",
+    "snippet": "支持在画布上继续编辑 Agent 构建的光路草稿，并保留按修订版本回溯历史问答记录与撤销/重做栈。 Direct canvas continuation for Agent-built optical drafts with revision-linked reply history and full undo/redo across saves. 新增单程加权射线集合与扩展光源相空间边界传播、标定坐标系下的相机二维光强图配准对比，以及标量菲涅耳传播 v2（保留光阑后相位与累",
+    "snippet_zh": "支持在画布上继续编辑 Agent 构建的光路草稿，并保留按修订版本回溯历史问答记录与撤销/重做栈。 新增单程加权射线集合与扩展光源相空间边界传播、标定坐标系下的相机二维光强图配准对比，以及标量菲涅耳传播 v2（保留光阑后相位与累计截断损耗）。 支持原件字节校验与断点续传，并对中断任务显示已执行工具轨迹与所有权检测。",
+    "snippet_en": "Direct canvas continuation for Agent-built optical drafts with revision-linked reply history and full undo/redo across saves. Added weighted ray-bundle and incoherent phase-space propagation, registered 2D camera intensi"
+  },
+  {
+    "url": "/docs/changelog/",
+    "page": "版本更新日志",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "GitHub Release v1.9.2 ↗ 快速开始与安装 Quickstart & Installation 系统架构与源码结构 Architecture & Source Map 独立物理验证基准 Verification Benchmarks",
+    "snippet_zh": "GitHub Release v1.9.2 ↗ 快速开始与安装 系统架构与源码结构 独立物理验证基准",
+    "snippet_en": "GitHub Release v1.9.2 ↗ Quickstart & Installation Architecture & Source Map Verification Benchmarks"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "BeamWeft 技术文档 BeamWeft Documentation",
+    "heading_zh": "BeamWeft 技术文档",
+    "heading_en": "BeamWeft Documentation",
+    "snippet": "BeamWeft v1.9.2 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。 User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for",
+    "snippet_zh": "BeamWeft v1.9.2 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。",
+    "snippet_en": "User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for BeamWeft v1.9.2. Desktop Workbench and Agent Toolkit share the same double-preci"
+  },
+  {
+    "url": "/docs/#start-by-task",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "按任务选择入口 Start by Task",
+    "heading_zh": "按任务选择入口",
+    "heading_en": "Start by Task",
+    "snippet": "GET STARTED",
+    "snippet_zh": "GET STARTED",
+    "snippet_en": "GET STARTED"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "首次使用：搭建第一个谐振腔 First Model: Two-Mirror Cavity",
+    "heading_zh": "首次使用：搭建第一个谐振腔",
+    "heading_en": "First Model: Two-Mirror Cavity",
+    "snippet": "安装桌面版，加载内置平–凹腔模板，用属性滑轨与一维扫描观测束宽和稳区变化，保存并导出工程文件。 Install the desktop app, load a plano-concave resonator, tune lengths with scrub sliders and 1D sweeps, and export a project file. 快速开始 → Open Quickstart → TUTORIALS",
+    "snippet_zh": "安装桌面版，加载内置平–凹腔模板，用属性滑轨与一维扫描观测束宽和稳区变化，保存并导出工程文件。 快速开始 → TUTORIALS",
+    "snippet_en": "Install the desktop app, load a plano-concave resonator, tune lengths with scrub sliders and 1D sweeps, and export a project file. Open Quickstart → TUTORIALS"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "实验对拍与复杂激光系统 Measured Data & Complex Lasers",
+    "heading_zh": "实验对拍与复杂激光系统",
+    "heading_en": "Measured Data & Complex Lasers",
+    "snippet": "导入实测 CSV 拟合阈值与 M²，分析相机光斑图，或搭建端泵热腔、紫外三倍频与飞秒光栅 CPA 级联系统。 Fit measured power/caustic CSVs, compute camera D4σ moments, or build end-pumped thermal cavities, UV THG cascades, and grating CPA. 查看 7 篇教程 → View 7 Tutorials → MCP & CLI",
+    "snippet_zh": "导入实测 CSV 拟合阈值与 M²，分析相机光斑图，或搭建端泵热腔、紫外三倍频与飞秒光栅 CPA 级联系统。 查看 7 篇教程 → MCP & CLI",
+    "snippet_en": "Fit measured power/caustic CSVs, compute camera D4σ moments, or build end-pumped thermal cavities, UV THG cascades, and grating CPA. View 7 Tutorials → MCP & CLI"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "接入 AI Agent（MCP / CLI） Connect AI Agents (MCP / CLI)",
+    "heading_zh": "接入 AI Agent（MCP / CLI）",
+    "heading_en": "Connect AI Agents (MCP / CLI)",
+    "snippet": "通过 12 项 MCP 工具或命令行将 65 项求解器接入 Claude Code、Codex、Antigravity 与 WorkBuddy，输出可编辑 .beamweft。 Expose all 65 solvers to Claude Code, Codex, Antigravity, or WorkBuddy via 12 MCP tools or CLI, exporting editable .beamweft files. 工具箱手册 → Agent & MCP",
+    "snippet_zh": "通过 12 项 MCP 工具或命令行将 65 项求解器接入 Claude Code、Codex、Antigravity 与 WorkBuddy，输出可编辑 .beamweft。 工具箱手册 →",
+    "snippet_en": "Expose all 65 solvers to Claude Code, Codex, Antigravity, or WorkBuddy via 12 MCP tools or CLI, exporting editable .beamweft files. Agent & MCP Guide →"
+  },
+  {
+    "url": "/docs/#guide-matrix",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "手册板块索引 Documentation Sections",
+    "heading_zh": "手册板块索引",
+    "heading_en": "Documentation Sections",
+    "snippet": "USER GUIDE · 01",
+    "snippet_zh": "USER GUIDE · 01",
+    "snippet_en": "USER GUIDE · 01"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "自由实验台手册 Free Optical Bench Guide",
+    "heading_zh": "自由实验台手册",
+    "heading_en": "Free Optical Bench Guide",
+    "snippet": "单程、驻波、环形与 2D 端口网络光路；27 类元件与模板；滑轨、旁路、组件库、方案分叉、库存绑定与导出中心。 Single-pass, standing-wave, ring, and 2D port-network layouts; 27 optics, scrubbers, bypass, variants, stock binding, and exports. USER GUIDE · 02",
+    "snippet_zh": "单程、驻波、环形与 2D 端口网络光路；27 类元件与模板；滑轨、旁路、组件库、方案分叉、库存绑定与导出中心。 USER GUIDE · 02",
+    "snippet_en": "Single-pass, standing-wave, ring, and 2D port-network layouts; 27 optics, scrubbers, bypass, variants, stock binding, and exports. USER GUIDE · 02"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "多级整机系统链（SystemChain） Multi-Stage SystemChain",
+    "heading_zh": "多级整机系统链（SystemChain）",
+    "heading_en": "Multi-Stage SystemChain",
+    "snippet": "将振荡源、MOPA 放大、SHG/THG/拉曼频率转换、色散压缩与远场接收面按强类型端口拓扑级联，并查看光路图与接线图。 Connect oscillator, MOPA, SHG/THG/Raman, dispersion compressor, and receiver stages via typed ports across optical and wiring views. CONCEPTS & CONVENTIONS",
+    "snippet_zh": "将振荡源、MOPA 放大、SHG/THG/拉曼频率转换、色散压缩与远场接收面按强类型端口拓扑级联，并查看光路图与接线图。 CONCEPTS & CONVENTIONS",
+    "snippet_en": "Connect oscillator, MOPA, SHG/THG/Raman, dispersion compressor, and receiver stages via typed ports across optical and wiring views. CONCEPTS & CONVENTIONS"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "物理约定、符号体系与模型边界 Physics Conventions & Boundaries",
+    "heading_zh": "物理约定、符号体系与模型边界",
+    "heading_en": "Physics Conventions & Boundaries",
+    "snippet": "单位制、曲率正负号、切向/弧矢分轴、冷腔与热腔区别、d90 两种定义对照，以及色散与非线性求解器的有效适用边界。 Units, curvature sign rules, T/S astigmatism, cold vs hot cavity scope, d90 diameter definitions, and solver validity limits. REFERENCE · 65 SOLVERS",
+    "snippet_zh": "单位制、曲率正负号、切向/弧矢分轴、冷腔与热腔区别、d90 两种定义对照，以及色散与非线性求解器的有效适用边界。 REFERENCE · 65 SOLVERS",
+    "snippet_en": "Units, curvature sign rules, T/S astigmatism, cold vs hot cavity scope, d90 diameter definitions, and solver validity limits. REFERENCE · 65 SOLVERS"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "确定性物理求解器参考目录 Physics Solvers Reference (65)",
+    "heading_zh": "确定性物理求解器参考目录",
+    "heading_en": "Physics Solvers Reference (65)",
+    "snippet": "按 8 大物理域检索全部 65 项已注册求解器，查看入参类型、默认值、单位与可直接运行的最小 JSON 和 CLI 示例。 Search and filter all 65 registered solvers across 8 domains with field types, defaults, units, and runnable minimal JSON/CLI examples. DIAGNOSTICS",
+    "snippet_zh": "按 8 大物理域检索全部 65 项已注册求解器，查看入参类型、默认值、单位与可直接运行的最小 JSON 和 CLI 示例。 DIAGNOSTICS",
+    "snippet_en": "Search and filter all 65 registered solvers across 8 domains with field types, defaults, units, and runnable minimal JSON/CLI examples. DIAGNOSTICS"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "常见报错、物理预警与排障 Troubleshooting & Error Reference",
+    "heading_zh": "常见报错、物理预警与排障",
+    "heading_en": "Troubleshooting & Error Reference",
+    "snippet": "按“现象 / 原因 / 解决方法”速查腔体失稳、µm 误填 mm 预警、CSV 列映射失败、全反射、缺少 waveform 与工程恢复问题。 Symptom-cause-resolution reference for instability, unit warnings, CSV mapping, TIR, missing waveform inputs, and project recovery. PLATFORM · SOURCE MAP",
+    "snippet_zh": "按“现象 / 原因 / 解决方法”速查腔体失稳、µm 误填 mm 预警、CSV 列映射失败、全反射、缺少 waveform 与工程恢复问题。 PLATFORM · SOURCE MAP",
+    "snippet_en": "Symptom-cause-resolution reference for instability, unit warnings, CSV mapping, TIR, missing waveform inputs, and project recovery. PLATFORM · SOURCE MAP"
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "系统架构与源码结构 Architecture & Source Map",
+    "heading_zh": "系统架构与源码结构",
+    "heading_en": "Architecture & Source Map",
+    "snippet": "了解共享确定性物理内核、内置 ReAct Agent Harness、Toolkit 零胶水封装、.beamweft 工件格式与完整目录地图（附 PDF 白皮书）。 Inspect the shared deterministic physics kernel, built-in ReAct harness, Toolkit zero-glue layer, .beamweft format, and PDF whitepaper.",
+    "snippet_zh": "了解共享确定性物理内核、内置 ReAct Agent Harness、Toolkit 零胶水封装、.beamweft 工件格式与完整目录地图（附 PDF 白皮书）。",
+    "snippet_en": "Inspect the shared deterministic physics kernel, built-in ReAct harness, Toolkit zero-glue layer, .beamweft format, and PDF whitepaper."
+  },
+  {
+    "url": "/docs/#domains",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "物理求解域覆盖总览 Physics Domains Overview",
+    "heading_zh": "物理求解域覆盖总览",
+    "heading_en": "Physics Domains Overview",
+    "snippet": "物理域 Domain 主要计算对象 Capabilities 典型入口 Primary Entry 近轴光束与谐振腔 Paraxial & Resonators 单程、驻波、环形腔 ABCD 矩阵、斜入射像散、1D/2D 稳区扫参、失调灵敏度、2D 端口网络 Single-pass, standing/ring ABCD eigenmodes, oblique astigmatism, 1D/2D stability scans, misalignment, 2D port ",
+    "snippet_zh": "物理域 主要计算对象 典型入口 近轴光束与谐振腔 单程、驻波、环形腔 ABCD 矩阵、斜入射像散、1D/2D 稳区扫参、失调灵敏度、2D 端口网络 OpticalProject , analyze_cavity_misalignment 热-光闭环与横模选模 侧冷圆棒径向热传导、端面形变 OPD、热焦距定点迭代、任意 z 探针、Fox–Li 硬光阑 TEM₀₀/TEM₀₁* 损耗与 M² coupled_laser_scan , sca",
+    "snippet_en": "Domain Capabilities Primary Entry Paraxial & Resonators Single-pass, standing/ring ABCD eigenmodes, oblique astigmatism, 1D/2D stability scans, misalignment, 2D port networks OpticalProject , analyze_cavity_misalignment "
+  },
+  {
+    "url": "/docs/",
+    "page": "BeamWeft 技术文档与手册",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "激光工程深度算例百科 (/kb/) Worked Case Notes (/kb/) 独立物理精度基准 (/benchmarks/) Verification Benchmarks (/benchmarks/) 浏览器免费在线计算器 (/tools/) Online Calculators (/tools/) v1.9.2 更新日志 v1.9.2 Release Notes",
+    "snippet_zh": "激光工程深度算例百科 (/kb/) 独立物理精度基准 (/benchmarks/) 浏览器免费在线计算器 (/tools/) v1.9.2 更新日志",
+    "snippet_en": "Worked Case Notes (/kb/) Verification Benchmarks (/benchmarks/) Online Calculators (/tools/) v1.9.2 Release Notes"
+  },
+  {
+    "url": "/docs/multistage-chain/",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "多级整机系统链（SystemChain） Multi-Stage SystemChain",
+    "heading_zh": "多级整机系统链（SystemChain）",
+    "heading_en": "Multi-Stage SystemChain",
+    "snippet": "当激光系统包含多个物理耦合阶段（振荡源、放大级、非线性倍频/三倍频/拉曼转换、色散压缩与远场接收面）时，使用多级整机工作台以有向无环图（DAG）和强类型物理端口管理端到端仿真。 Use the Multi-Stage SystemChain workbench to model coupled optical architectures—oscillators, MOPA amplifiers, nonlinear converters, pulse compressors,",
+    "snippet_zh": "当激光系统包含多个物理耦合阶段（振荡源、放大级、非线性倍频/三倍频/拉曼转换、色散压缩与远场接收面）时，使用多级整机工作台以有向无环图（DAG）和强类型物理端口管理端到端仿真。",
+    "snippet_en": "Use the Multi-Stage SystemChain workbench to model coupled optical architectures—oscillators, MOPA amplifiers, nonlinear converters, pulse compressors, and receivers—as a typed-port directed acyclic graph (DAG)."
+  },
+  {
+    "url": "/docs/multistage-chain/#when-to-use",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "1. 何时使用自由实验台 vs 多级整机 1. Free Optical Bench vs. SystemChain",
+    "heading_zh": "1. 何时使用自由实验台 vs 多级整机",
+    "heading_en": "1. Free Optical Bench vs. SystemChain",
+    "snippet": "工程需求 Use Case 推荐工作台 Recommended Mode 单段光束整形、单腔冷腔模式、1D/2D 稳区扫参、泵浦耦合模式匹配 Single-pass beam shaping, cold cavity eigenmodes, 1D/2D stability scans, pump mode matching 自由实验台 Free Optical Bench 单腔热透镜、调 Q 输出、单次相位匹配、单个薄膜或实测 CSV/图像拟合 Single thermal ",
+    "snippet_zh": "工程需求 推荐工作台 单段光束整形、单腔冷腔模式、1D/2D 稳区扫参、泵浦耦合模式匹配 自由实验台 单腔热透镜、调 Q 输出、单次相位匹配、单个薄膜或实测 CSV/图像拟合 物理计算（65 项研究） 跨波长或多物理级联（如 1064 nm 振荡源 → MOPA → 532 nm SHG → 355 nm THG → 接收面光斑） 多级整机（SystemChain）",
+    "snippet_en": "Use Case Recommended Mode Single-pass beam shaping, cold cavity eigenmodes, 1D/2D stability scans, pump mode matching Free Optical Bench Single thermal cavity scan, rate equations, phase matching, TMM stack, CSV/image fi"
+  },
+  {
+    "url": "/docs/multistage-chain/#building-a-chain",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "2. 搭建多级整机的两种起点 2. Starting a Multi-Stage Chain",
+    "heading_zh": "2. 搭建多级整机的两种起点",
+    "heading_en": "2. Starting a Multi-Stage Chain",
+    "snippet": "使用功能级一键追加 Append functional stages ： 在顶部切换至 多级整机 ，通过工具栏 ＋ 添加功能级 依次选择 振荡源 、 MOPA 放大级 、 频率转换级 、 色散压缩级 或 准直探测级 。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。 Switch to Multi-stage and use + Add stage to append Oscillator, MOPA Amplifier, Frequency Conv",
+    "snippet_zh": "使用功能级一键追加 ： 在顶部切换至 多级整机 ，通过工具栏 ＋ 添加功能级 依次选择 振荡源 、 MOPA 放大级 、 频率转换级 、 色散压缩级 或 准直探测级 。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。 从自由实验台晋升第 1 级 ： 在自由实验台点击 ▶ 多级链路 （或在空白整机页点击 导入当前自由实验台作为第 1 级 ），将当前顺序光路直接作为整机首段，再向后追加其他功能级。 v1.9.2 自动",
+    "snippet_en": "Append functional stages ： Switch to Multi-stage and use + Add stage to append Oscillator, MOPA Amplifier, Frequency Converter, Pulse Compressor, or Delivery/Receiver stages with pre-wired ports. Promote the Free Optical"
+  },
+  {
+    "url": "/docs/multistage-chain/#dual-views",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "3. 光路图与计算接线图双视图 3. Optical View vs. Calculation Wiring View",
+    "heading_zh": "3. 光路图与计算接线图双视图",
+    "heading_en": "3. Optical View vs. Calculation Wiring View",
+    "snippet": "光路图（默认） Optical layout (default) ： 按物理轴向比例展示各段光路、晶体、镜片与多波长束宽包络，支持 Ctrl/⌘ + 滚轮 缩放、拖空白平移与 ← / → 微调所选元件。 Displays unfolded physical sections, elements, and multi-wavelength envelopes with zoom, pan, and arrow-key nudging. 计算接线图 Calculation con",
+    "snippet_zh": "光路图（默认） ： 按物理轴向比例展示各段光路、晶体、镜片与多波长束宽包络，支持 Ctrl/⌘ + 滚轮 缩放、拖空白平移与 ← / → 微调所选元件。 计算接线图 ： 点击工具栏 计算接线 切换至节点有向图，清晰展示每个 LayoutNode 与 StudyNode 之间的强类型端口连接（如 power_waveform → waveform 、 v1/primary/wavelength → wavelength_nm ）。在右侧 ",
+    "snippet_en": "Optical layout (default) ： Displays unfolded physical sections, elements, and multi-wavelength envelopes with zoom, pan, and arrow-key nudging. Calculation connections ： Click Calculation connections to inspect the DAG o"
+  },
+  {
+    "url": "/docs/multistage-chain/#diagnostics",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "4. 执行状态与局部失败定位 4. Execution Receipts & Partial-Failure Diagnostics",
+    "heading_zh": "4. 执行状态与局部失败定位",
+    "heading_en": "4. Execution Receipts & Partial-Failure Diagnostics",
+    "snippet": "点击 保存并执行全链路 后，引擎按拓扑顺序求解所有就绪节点，并在顶部横幅与底部 仿真结果 抽屉中严格区分三种状态： Clicking Save and execute system evaluates nodes in topological order and reports one of three explicit states in the top banner and bottom Simulation results dock: 已完成 （Completed）： ",
+    "snippet_zh": "点击 保存并执行全链路 后，引擎按拓扑顺序求解所有就绪节点，并在顶部横幅与底部 仿真结果 抽屉中严格区分三种状态： 已完成 （Completed）： 全部节点收敛且端口数据完整传递。 部分完成 （Partial）： 上游节点已成功计算并落库，但有下游节点因缺参或上游未提供所需端口而失败或受阻；顶部琥珀色横幅会精确提示失败/受阻节点数，并自动展开底部结果页签列出具体报错原因。 失败 （Failed）： 存在阻断性图结构问题或首级求解失败。",
+    "snippet_en": "Clicking Save and execute system evaluates nodes in topological order and reports one of three explicit states in the top banner and bottom Simulation results dock: 已完成 （Completed）： All nodes converged and published outp"
+  },
+  {
+    "url": "/docs/multistage-chain/#versioning-json",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "5. 版本回滚与 JSON / 命令行互通 5. Revision Rollback & JSON / CLI Parity",
+    "heading_zh": "5. 版本回滚与 JSON / 命令行互通",
+    "heading_en": "5. Revision Rollback & JSON / CLI Parity",
+    "snippet": "每次保存都会生成不可变系统修订号（ #id ），通过左上角版本下拉框可随时切回任意历史版本；在底部 保存、版本与导入导出 页签可导出或粘贴完整系统图 JSON，该 JSON 与命令行 beamweft_chain 格式完全兼容。 Each save creates an immutable system revision ( #id ) selectable from the top-left revision picker. Export or import complet",
+    "snippet_zh": "每次保存都会生成不可变系统修订号（ #id ），通过左上角版本下拉框可随时切回任意历史版本；在底部 保存、版本与导入导出 页签可导出或粘贴完整系统图 JSON，该 JSON 与命令行 beamweft_chain 格式完全兼容。",
+    "snippet_en": "Each save creates an immutable system revision ( #id ) selectable from the top-left revision picker. Export or import complete graph JSON under Save, revisions & JSON ; the format is directly compatible with CLI/MCP beam"
+  },
+  {
+    "url": "/docs/multistage-chain/",
+    "page": "多级整机系统链（SystemChain）",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "教程：1064→532→355 nm 紫外三倍频 Tutorial: 355 nm UV THG Cascade CLI / MCP: beamweft_chain CLI / MCP: beamweft_chain 算例：KGW 拉曼与黄光倍频级联 Case Note: KGW Raman Cascade",
+    "snippet_zh": "教程：1064→532→355 nm 紫外三倍频 CLI / MCP: beamweft_chain 算例：KGW 拉曼与黄光倍频级联",
+    "snippet_en": "Tutorial: 355 nm UV THG Cascade CLI / MCP: beamweft_chain Case Note: KGW Raman Cascade"
+  },
+  {
+    "url": "/docs/physics-conventions/",
+    "page": "物理约定、符号体系与模型边界",
+    "heading": "物理约定、符号体系与模型边界 Physics Conventions & Model Boundaries",
+    "heading_zh": "物理约定、符号体系与模型边界",
+    "heading_en": "Physics Conventions & Model Boundaries",
+    "snippet": "本页定义 BeamWeft 桌面工作台与 Agent Toolkit 全站通用的单位制、几何符号约定、可观测量定义以及各确定性求解器的物理适用范围。 Global unit conventions, geometric sign rules, observable definitions, and validity limits shared by BeamWeft Workbench and Agent Toolkit.",
+    "snippet_zh": "本页定义 BeamWeft 桌面工作台与 Agent Toolkit 全站通用的单位制、几何符号约定、可观测量定义以及各确定性求解器的物理适用范围。",
+    "snippet_en": "Global unit conventions, geometric sign rules, observable definitions, and validity limits shared by BeamWeft Workbench and Agent Toolkit."
+  },
+  {
+    "url": "/docs/physics-conventions/#units",
+    "page": "物理约定、符号体系与模型边界",
+    "heading": "1. 全局物理单位表 1. Global Unit System",
+    "heading_zh": "1. 全局物理单位表",
+    "heading_en": "1. Global Unit System",
+    "snippet": "除参数名显式标注后缀（如 _um 、 _cm2 、 _ns 、 _fs 、 _mrad ）外，所有几何与光学接口统一遵循下表单位： Unless a field suffix explicitly specifies otherwise (such as _um , _cm2 , _ns , _fs , _mrad ), all interfaces use the units below: 物理量 Quantity 标准单位 Standard Unit 典型字段名 Typi",
+    "snippet_zh": "除参数名显式标注后缀（如 _um 、 _cm2 、 _ns 、 _fs 、 _mrad ）外，所有几何与光学接口统一遵循下表单位： 物理量 标准单位 典型字段名 常见误填提示 轴向长度、焦距、曲率半径、光斑半径 mm length_mm , focal_mm , radius_mm , pump_radius_mm , rod_radius_mm 300 µm 须填 0.3 ，不可填 300 ；输入半径大于晶体棒半径时会触发单位警告 真",
+    "snippet_en": "Unless a field suffix explicitly specifies otherwise (such as _um , _cm2 , _ns , _fs , _mrad ), all interfaces use the units below: Quantity Standard Unit Typical Fields Common Pitfalls Lengths, focal length, RoC, beam r"
+  },
+  {
+    "url": "/docs/physics-conventions/#sign-rules",
+    "page": "物理约定、符号体系与模型边界",
+    "heading": "2. 几何光学与曲率符号约定 2. Geometric & Curvature Sign Rules",
+    "heading_zh": "2. 几何光学与曲率符号约定",
+    "heading_en": "2. Geometric & Curvature Sign Rules",
+    "snippet": "球面腔镜曲率半径 radius_mm Mirror radius of curvature radius_mm ： 朝向腔内（或反射侧）凹陷取正值（ R > 0 ，等效会聚焦距 f = R/2 ）；凸面镜取负值（ R < 0 ，发散）；平面镜留空（ null ）。 Concave mirrors facing the beam/cavity use R > 0 (converging, f = R/2 ); convex mirrors use R < 0 ; flat mi",
+    "snippet_zh": "球面腔镜曲率半径 radius_mm ： 朝向腔内（或反射侧）凹陷取正值（ R > 0 ，等效会聚焦距 f = R/2 ）；凸面镜取负值（ R < 0 ，发散）；平面镜留空（ null ）。 斜入射切向（T）与弧矢（S）分轴 ： 反射镜在入射角 θ = aoi_deg 下的有效焦距为 f_T = (R/2) cos θ 、 f_S = (R/2) / cos θ ；倾斜平行介质片、倾斜薄透镜与倾斜厚透镜均按斯涅尔折射后的真实内主光线光程",
+    "snippet_en": "Mirror radius of curvature radius_mm ： Concave mirrors facing the beam/cavity use R > 0 (converging, f = R/2 ); convex mirrors use R < 0 ; flat mirrors use null . Oblique incidence tangential (T) and sagittal (S) axes ： "
+  },
+  {
+    "url": "/docs/physics-conventions/#diameters",
+    "page": "物理约定、符号体系与模型边界",
+    "heading": "3. 高斯光束半径、D4σ 与 d90 定义对照 3. Beam Radius, D4σ, and d90 Definitions",
+    "heading_zh": "3. 高斯光束半径、D4σ 与 d90 定义对照",
+    "heading_en": "3. Beam Radius, D4σ, and d90 Definitions",
+    "snippet": "字段 / 符号 Field / Symbol 数学定义 Definition 说明 Notes w / radius_mm / d_1e2_um 光强降至峰值 1/e² （13.5%）处半径； d_1e2 = 2w Radius at 1/e² (13.5%) peak irradiance; d_1e2 = 2w 自由实验台画布纵轴与游标默认显示单侧半径 w （µm） Default quantity plotted on the Free Optical Bench ca",
+    "snippet_zh": "字段 / 符号 数学定义 说明 w / radius_mm / d_1e2_um 光强降至峰值 1/e² （13.5%）处半径； d_1e2 = 2w 自由实验台画布纵轴与游标默认显示单侧半径 w （µm） d_fwhm_um √(2 ln 2) · w ≈ 1.1774 · w 半高全宽直径（光强 50% 处宽度） d90_encircled_um 2 · √(0.5 ln 10) · w = √(2 ln 10) · w ≈ 2.1",
+    "snippet_en": "Field / Symbol Definition Notes w / radius_mm / d_1e2_um Radius at 1/e² (13.5%) peak irradiance; d_1e2 = 2w Default quantity plotted on the Free Optical Bench canvas and cursor (µm) d_fwhm_um √(2 ln 2) · w ≈ 1.1774 · w F"
+  },
+  {
+    "url": "/docs/physics-conventions/#boundaries",
+    "page": "物理约定、符号体系与模型边界",
+    "heading": "4. 物理模型适用边界与限制（Limitations） 4. Physical Boundaries & Limitations",
+    "heading_zh": "4. 物理模型适用边界与限制（Limitations）",
+    "heading_en": "4. Physical Boundaries & Limitations",
+    "snippet": "核心边界 · 请勿混用不同物理层次的结论 Scope Boundary · Do Not Conflate Model Regimes 冷腔稳定 ≠ 能够出光 Cold-cavity stability does not prove lasing ： 近轴 ABCD |m| < 1 仅说明几何光路存在自再现高斯模，不代表达到反转阈值、热稳态收敛或具备良好 M² 。需评估输出功率与热透镜时，使用 coupled_laser_scan 、 scan_saved_thermal_c",
+    "snippet_zh": "核心边界 · 请勿混用不同物理层次的结论 冷腔稳定 ≠ 能够出光 ： 近轴 ABCD |m| < 1 仅说明几何光路存在自再现高斯模，不代表达到反转阈值、热稳态收敛或具备良好 M² 。需评估输出功率与热透镜时，使用 coupled_laser_scan 、 scan_saved_thermal_cavity 或速率方程求解器。 热腔模型假设 ： coupled_laser_scan 采用轴对称高斯泵浦、沿棒长平均、常热导率与侧壁对流模型",
+    "snippet_en": "Scope Boundary · Do Not Conflate Model Regimes Cold-cavity stability does not prove lasing ： Paraxial stability ( |m| < 1 ) establishes geometric mode existence only—not threshold, output power, or beam quality. Use coup"
+  },
+  {
+    "url": "/docs/physics-conventions/",
+    "page": "物理约定、符号体系与模型边界",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "65 项物理求解器参考 65 Solvers Reference 独立守恒律与对拍精度基准 Verification Benchmarks 常见物理预警与报错排查 Troubleshooting & Warnings",
+    "snippet_zh": "65 项物理求解器参考 独立守恒律与对拍精度基准 常见物理预警与报错排查",
+    "snippet_en": "65 Solvers Reference Verification Benchmarks Troubleshooting & Warnings"
+  },
+  {
+    "url": "/docs/quickstart/",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "快速开始 Quickstart",
+    "heading_zh": "快速开始",
+    "heading_en": "Quickstart",
+    "snippet": "安装 BeamWeft v1.9.2，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。 Install BeamWeft v1.9.2, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project.",
+    "snippet_zh": "安装 BeamWeft v1.9.2，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。",
+    "snippet_en": "Install BeamWeft v1.9.2, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project."
+  },
+  {
+    "url": "/docs/quickstart/#installation",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "1. 安装与运行环境 1. Installation & Requirements",
+    "heading_zh": "1. 安装与运行环境",
+    "heading_en": "1. Installation & Requirements",
+    "snippet": "Windows 安装包（推荐） Windows Installer 源码运行（开发/跨平台） From Source 仅安装 AI 工具箱（CLI/MCP） Agent Toolkit Only 从 GitHub Release v1.9.2 下载 BeamWeft-Setup-x64.exe （Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。 Download BeamWeft-",
+    "snippet_zh": "Windows 安装包（推荐） 源码运行（开发/跨平台） 仅安装 AI 工具箱（CLI/MCP） 从 GitHub Release v1.9.2 下载 BeamWeft-Setup-x64.exe （Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。 运行安装程序；安装完成后直接从开始菜单或桌面快捷方式启动 BeamWeft。 如需核对下载文件",
+    "snippet_en": "Windows Installer From Source Agent Toolkit Only Download BeamWeft-Setup-x64.exe from GitHub Release v1.9.2 (Windows 10/11 x64, bundles Python runtime and compiled physics core). Run the installer and launch BeamWeft fro"
+  },
+  {
+    "url": "/docs/quickstart/#workspace-anatomy",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "2. 工作台界面区域说明 2. Workspace Layout",
+    "heading_zh": "2. 工作台界面区域说明",
+    "heading_en": "2. Workspace Layout",
+    "snippet": "在首页点击 ＋ 新建工程 进入工程工作区。界面由上至下分为四个功能带： Click + New Project on the home screen to open a project workspace. The layout contains four functional zones: 图 1：自由实验台界面。顶部为工程标题、工作模式切换（自由实验台 / 多级整机 / 物理计算 / 分析记录 / 任务与证据 / Agent）与工程文件保存；中部为可缩放交互式光束包络画布",
+    "snippet_zh": "在首页点击 ＋ 新建工程 进入工程工作区。界面由上至下分为四个功能带： 图 1：自由实验台界面。顶部为工程标题、工作模式切换（自由实验台 / 多级整机 / 物理计算 / 分析记录 / 任务与证据 / Agent）与工程文件保存；中部为可缩放交互式光束包络画布与底部游标；右侧为当前选中元件的实时滑轨属性面板。 顶部工程栏 ：点击标题 <h1> 可直接回车重命名；右侧切换 实验工作台 / 概览 / 实验资料 ，以及 保存工程文件 （下载 .",
+    "snippet_en": "Click + New Project on the home screen to open a project workspace. The layout contains four functional zones: Figure 1: Free Optical Bench workspace. Top bar switches modes (Free bench, Multi-stage, Solvers, Analysis hi"
+  },
+  {
+    "url": "/docs/quickstart/#first-cavity",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "3. 60 秒实战：构建并优化一个平–凹谐振腔 3. Walkthrough: Build and Sweep a Plano-Concave Cavity",
+    "heading_zh": "3. 60 秒实战：构建并优化一个平–凹谐振腔",
+    "heading_en": "3. Walkthrough: Build and Sweep a Plano-Concave Cavity",
+    "snippet": "加载基础腔型 ：在空白自由实验台的目录面板中，切换到 整机模板 页签，点击 平–凹基础谐振腔 。画布立即生成三件元件：平面后腔镜 HR（ z = 0 mm ）、腔内空气（ length_mm = 100 mm ）与凹面输出镜 OC（ radius_mm = 200 mm ，朝腔内凹为正），波长默认 1064 nm 。 Load a starter resonator : In the empty bench palette, switch to the Templates t",
+    "snippet_zh": "加载基础腔型 ：在空白自由实验台的目录面板中，切换到 整机模板 页签，点击 平–凹基础谐振腔 。画布立即生成三件元件：平面后腔镜 HR（ z = 0 mm ）、腔内空气（ length_mm = 100 mm ）与凹面输出镜 OC（ radius_mm = 200 mm ，朝腔内凹为正），波长默认 1064 nm 。 读取冷腔基模结果 ：画布状态显示 双平面稳定 ，后腔镜束腰半径 T = S = 184.03 µm ，输出镜处光斑半径 ",
+    "snippet_en": "Load a starter resonator : In the empty bench palette, switch to the Templates tab and select Plano-Concave Resonator . The bench populates a flat HR mirror ( z = 0 mm ), air gap ( length_mm = 100 mm ), and concave OC ( "
+  },
+  {
+    "url": "/docs/quickstart/#next-steps",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "4. 下一步做什么 4. Next Steps",
+    "heading_zh": "4. 下一步做什么",
+    "heading_en": "4. Next Steps",
+    "snippet": "RECOMMENDED NEXT",
+    "snippet_zh": "RECOMMENDED NEXT",
+    "snippet_en": "RECOMMENDED NEXT"
+  },
+  {
+    "url": "/docs/quickstart/",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "阅读物理约定与符号规则 Review Sign Conventions & Units",
+    "heading_zh": "阅读物理约定与符号规则",
+    "heading_en": "Review Sign Conventions & Units",
+    "snippet": "在建立热腔或斜入射折叠腔前，确认曲率正负号、mm/nm 单位和冷腔适用边界。 Verify curvature sign conventions, mm/nm units, and cold- vs hot-cavity boundaries before modeling complex systems. DEEP DIVE",
+    "snippet_zh": "在建立热腔或斜入射折叠腔前，确认曲率正负号、mm/nm 单位和冷腔适用边界。 DEEP DIVE",
+    "snippet_en": "Verify curvature sign conventions, mm/nm units, and cold- vs hot-cavity boundaries before modeling complex systems."
+  },
+  {
+    "url": "/docs/quickstart/",
+    "page": "快速开始（安装与首次建模）",
+    "heading": "掌握自由实验台全部操作 Full Free Optical Bench Guide",
+    "heading_zh": "掌握自由实验台全部操作",
+    "heading_en": "Full Free Optical Bench Guide",
+    "snippet": "学习单程光源开关、泵浦耦合臂、观察面、自定义组合保存、方案分叉与库存实物绑定。 Learn source power toggles, front pump arms, observation probes, saved modules, variant forks, and stock binding.",
+    "snippet_zh": "学习单程光源开关、泵浦耦合臂、观察面、自定义组合保存、方案分叉与库存实物绑定。",
+    "snippet_en": "Learn source power toggles, front pump arms, observation probes, saved modules, variant forks, and stock binding."
+  },
+  {
+    "url": "/docs/solvers/",
+    "page": "确定性物理求解器参考手册（65 项）",
+    "heading": "确定性物理求解器参考手册 Deterministic Physics Solvers Reference",
+    "heading_zh": "确定性物理求解器参考手册",
+    "heading_en": "Deterministic Physics Solvers Reference",
+    "snippet": "本目录直接由 BeamWeft v1.9.2 后端注册表自动生成，收录全部 65 项确定性物理研究。展开任意条目即可查看精确字段名、类型、默认值、物理单位、最小示例 JSON 以及 CLI/MCP 调用命令。 Auto-generated directly from the BeamWeft v1.9.2 backend registry. Expand any of the 65 deterministic studies to inspect exact field na",
+    "snippet_zh": "本目录直接由 BeamWeft v1.9.2 后端注册表自动生成，收录全部 65 项确定性物理研究。展开任意条目即可查看精确字段名、类型、默认值、物理单位、最小示例 JSON 以及 CLI/MCP 调用命令。",
+    "snippet_en": "Auto-generated directly from the BeamWeft v1.9.2 backend registry. Expand any of the 65 deterministic studies to inspect exact field names, types, defaults, units, runnable minimal JSON, and CLI/MCP invocation syntax."
+  },
+  {
+    "url": "/docs/solvers/#usage-syntax",
+    "page": "确定性物理求解器参考手册（65 项）",
+    "heading": "通用调用语法 Invocation Syntax",
+    "heading_zh": "通用调用语法",
+    "heading_en": "Invocation Syntax",
+    "snippet": "Workbench GUI 打开工程 → 物理计算 → 搜索方法名 → 点击 填入示例 → 修改参数并运行。 Open project → Solvers → search method name → click Fill example → edit and run. CLI (Toolkit) python launch.py schema <method> · python launch.py study <method> inputs.json MCP Tool be",
+    "snippet_zh": "Workbench GUI 打开工程 → 物理计算 → 搜索方法名 → 点击 填入示例 → 修改参数并运行。 CLI (Toolkit) python launch.py schema <method> · python launch.py study <method> inputs.json MCP Tool beamweft_schema(target=\"<method>\") · beamweft_study(method=\"<me",
+    "snippet_en": "Workbench GUI Open project → Solvers → search method name → click Fill example → edit and run. CLI (Toolkit) python launch.py schema <method> · python launch.py study <method> inputs.json MCP Tool beamweft_schema(target="
+  },
+  {
+    "url": "/docs/solvers/#catalog",
+    "page": "确定性物理求解器参考手册（65 项）",
+    "heading": "65 项求解器分类检索 Searchable Catalog (65 Solvers)",
+    "heading_zh": "65 项求解器分类检索",
+    "heading_en": "Searchable Catalog (65 Solvers)",
+    "snippet": "正在加载 65 项物理求解器元数据… Loading 65 solver definitions…",
+    "snippet_zh": "正在加载 65 项物理求解器元数据…",
+    "snippet_en": "Loading 65 solver definitions…"
+  },
+  {
+    "url": "/docs/solvers/",
+    "page": "确定性物理求解器参考手册（65 项）",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "全局单位制与物理边界 Units & Physics Boundaries 用 beamweft_matrix 批量扫参 Batch Sweeps with beamweft_matrix 常见报错与单位警告排查 Validation & Unit Warnings",
+    "snippet_zh": "全局单位制与物理边界 用 beamweft_matrix 批量扫参 常见报错与单位警告排查",
+    "snippet_en": "Units & Physics Boundaries Batch Sweeps with beamweft_matrix Validation & Unit Warnings"
+  },
+  {
+    "url": "/docs/troubleshooting/",
+    "page": "常见报错与排障指南",
+    "heading": "常见报错与排障指南 Troubleshooting & Diagnostics",
+    "heading_zh": "常见报错与排障指南",
+    "heading_en": "Troubleshooting & Diagnostics",
+    "snippet": "本页按「现象（Symptom）— 原因（Cause）— 处理步骤（Resolution）」组织 BeamWeft 桌面工作台与 Toolkit 的典型诊断信息、数值拒算边界与恢复方法。所有求解器均遵循保守拒算原则：当输入违背物理约束或数值未收敛时，系统返回明确状态码与诊断字段，不输出截断或插值伪造值。 This reference organizes recurring BeamWeft Desktop and Toolkit diagnostics by Symptom, ",
+    "snippet_zh": "本页按「现象（Symptom）— 原因（Cause）— 处理步骤（Resolution）」组织 BeamWeft 桌面工作台与 Toolkit 的典型诊断信息、数值拒算边界与恢复方法。所有求解器均遵循保守拒算原则：当输入违背物理约束或数值未收敛时，系统返回明确状态码与诊断字段，不输出截断或插值伪造值。",
+    "snippet_en": "This reference organizes recurring BeamWeft Desktop and Toolkit diagnostics by Symptom, Cause, and Resolution. All solvers enforce conservative refusal: physically invalid inputs or unconverged states return explicit dia"
+  },
+  {
+    "url": "/docs/troubleshooting/#quick-matrix",
+    "page": "常见报错与排障指南",
+    "heading": "1. 诊断状态速查表 1. Status & Diagnostic Quick Matrix",
+    "heading_zh": "1. 诊断状态速查表",
+    "heading_en": "1. Status & Diagnostic Quick Matrix",
+    "snippet": "状态 / 提示 Status / Indicator 出现位置 Scope 含义与处置方向 Meaning & Primary Action unstable / |m| >= 1 谐振腔 / 1D·2D 扫参 Resonator / 1D·2D Scan 至少一个偏振轴（T 或 S）往返半迹 |(A+D)/2| >= 1 ；见 第 2 节 。 Round-trip half-trace |(A+D)/2| >= 1 on T or S axis; see Section 2",
+    "snippet_zh": "状态 / 提示 出现位置 含义与处置方向 unstable / |m| >= 1 谐振腔 / 1D·2D 扫参 至少一个偏振轴（T 或 S）往返半迹 |(A+D)/2| >= 1 ；见 第 2 节 。 unit_warning / pump_radius_mm > rod_radius_mm 热透镜 / 耦合激光研究 可能将微米值按毫米输入，或泵浦光斑超出晶体孔径；见 第 3 节 。 partial 多级整机 SystemChain 上",
+    "snippet_en": "Status / Indicator Scope Meaning & Primary Action unstable / |m| >= 1 Resonator / 1D·2D Scan Round-trip half-trace |(A+D)/2| >= 1 on T or S axis; see Section 2 . unit_warning / pump_radius_mm > rod_radius_mm Thermal / Co"
+  },
+  {
+    "url": "/docs/troubleshooting/#cavity-unstable",
+    "page": "常见报错与排障指南",
+    "heading": "2. 谐振腔失稳或无本征模输出（ |m| >= 1 ） 2. Unstable Cavity or Missing Eigenmode ( |m| >= 1 )",
+    "heading_zh": "2. 谐振腔失稳或无本征模输出（ |m| >= 1 ）",
+    "heading_en": "2. Unstable Cavity or Missing Eigenmode ( |m| >= 1 )",
+    "snippet": "现象 Symptom ： 自由实验台顶栏显示「谐振腔失稳」，包络曲线空白或仅显示几何元件；或者 T 轴稳定而 S 轴失稳（像散半稳区）。 Top banner reports an unstable cavity with no Gaussian envelope, or T axis is stable while S axis is unstable (astigmatic half-stability). 原因 Cause ： 凹面镜曲率半径符号填写反了。BeamWef",
+    "snippet_zh": "现象 ： 自由实验台顶栏显示「谐振腔失稳」，包络曲线空白或仅显示几何元件；或者 T 轴稳定而 S 轴失稳（像散半稳区）。 原因 ： 凹面镜曲率半径符号填写反了。BeamWeft 约定： radius_mm > 0 为朝向腔内凹面（聚焦）， radius_mm = 0 或留空为平面， radius_mm < 0 为凸面（发散）。 两镜间距 L 大于单凹面镜曲率半径 R （平凹腔要求 0 < L < R ）。 折叠腔斜入射角过大，导致子午面",
+    "snippet_en": "Symptom ： Top banner reports an unstable cavity with no Gaussian envelope, or T axis is stable while S axis is unstable (astigmatic half-stability). Cause ： Inverted mirror curvature sign. BeamWeft convention: radius_mm "
+  },
+  {
+    "url": "/docs/troubleshooting/#unit-mismatch",
+    "page": "常见报错与排障指南",
+    "heading": "3. 单位误填警告（ pump_radius_mm > rod_radius_mm 等） 3. Unit-Scale Warnings ( pump_radius_mm > rod_radius_mm )",
+    "heading_zh": "3. 单位误填警告（ pump_radius_mm > rod_radius_mm 等）",
+    "heading_en": "3. Unit-Scale Warnings ( pump_radius_mm > rod_radius_mm )",
+    "snippet": "现象 Symptom ： 运行 coupled_laser_scan 或端泵热透镜研究时，结果顶部出现黄色诊断横幅提示泵浦光斑半径大于晶体半径，或束腰/腔长数值相差 1000 倍。 A yellow diagnostic banner warns that the pump radius exceeds the crystal rod radius, or computed spot/cavity dimensions differ by a factor of 1000. ",
+    "snippet_zh": "现象 ： 运行 coupled_laser_scan 或端泵热透镜研究时，结果顶部出现黄色诊断横幅提示泵浦光斑半径大于晶体半径，或束腰/腔长数值相差 1000 倍。 原因 ： BeamWeft 全部长度字段统一以毫米（ mm ）为基准单位（仅波长使用 nm ，部分探针输出直径字段显式标注 _um ）。将常见 200 µm 光斑直接填为 200 会被解释为 200 mm 。 处理步骤 ： 将所有光斑半径、孔径与晶体尺寸换算为 mm （例如",
+    "snippet_en": "Symptom ： A yellow diagnostic banner warns that the pump radius exceeds the crystal rod radius, or computed spot/cavity dimensions differ by a factor of 1000. Cause ： All spatial inputs in BeamWeft use millimeters ( mm )"
+  },
+  {
+    "url": "/docs/troubleshooting/#csv-import",
+    "page": "常见报错与排障指南",
+    "heading": "4. 实测 CSV / 相机数据导入与列映射失败 4. Measured CSV / Camera Import & Column Mapping Errors",
+    "heading_zh": "4. 实测 CSV / 相机数据导入与列映射失败",
+    "heading_en": "4. Measured CSV / Camera Import & Column Mapping Errors",
+    "snippet": "现象 Symptom ： 调用 fit_power_curve 、 fit_beam_caustic 或 beamweft_render --kind overlay 读取本地 CSV 时，提示无法识别列名、解码失败或包含非有限行。 Importing a local CSV into fit_power_curve , fit_beam_caustic , or overlay fails with unrecognized headers, decoding errors",
+    "snippet_zh": "现象 ： 调用 fit_power_curve 、 fit_beam_caustic 或 beamweft_render --kind overlay 读取本地 CSV 时，提示无法识别列名、解码失败或包含非有限行。 原因 ： 表格缺少明确带物理含义或单位的表头（例如仅含 col1, col2 ），求解器拒绝猜测哪一列是泵浦功率、哪一列是输出功率或轴向坐标。 Windows Excel 导出的 CSV 常含 UTF-8 BOM、GB18",
+    "snippet_en": "Symptom ： Importing a local CSV into fit_power_curve , fit_beam_caustic , or overlay fails with unrecognized headers, decoding errors, or non-finite rows. Cause ： Ambiguous headers (e.g., col1, col2 ) are rejected rather"
+  },
+  {
+    "url": "/docs/troubleshooting/#chain-partial",
+    "page": "常见报错与排障指南",
+    "heading": "5. 多级整机 SystemChain 返回 partial 或缺少输入端口 5. Multi-Stage SystemChain partial Status & Missing Ports",
+    "heading_zh": "5. 多级整机 SystemChain 返回 partial 或缺少输入端口",
+    "heading_en": "5. Multi-Stage SystemChain partial Status & Missing Ports",
+    "snippet": "现象 Symptom ： 整机运行后顶部显示 partial 诊断横幅，前级振荡器与放大器显示完成，但后级非线性转换或接收端未执行，提示缺少 waveform 或端口类型不匹配。 Chain execution ends in partial : upstream oscillator/amplifier nodes complete, while a downstream nonlinear or receiver stage reports a missing wavef",
+    "snippet_zh": "现象 ： 整机运行后顶部显示 partial 诊断横幅，前级振荡器与放大器显示完成，但后级非线性转换或接收端未执行，提示缺少 waveform 或端口类型不匹配。 原因 ： 纯几何光路（ABCD）仅输出复光束参数 q 与束腰，不包含脉冲能量/时域波形（ waveform ），直接连接 nonlinear_waveform_cascade 或 single_pass_shg 时缺少驱动功率。 后级非线性晶体温度超出标定外推区间，在 v1.",
+    "snippet_en": "Symptom ： Chain execution ends in partial : upstream oscillator/amplifier nodes complete, while a downstream nonlinear or receiver stage reports a missing waveform or port mismatch. Cause ： A pure paraxial ABCD stage emi"
+  },
+  {
+    "url": "/docs/troubleshooting/#m2-unconverged",
+    "page": "常见报错与排障指南",
+    "heading": "6. 热球差 M² 提示 unconverged 或倾斜元件全反射 / 掠射报错 6. Unconverged Thermal M², Oblique Lens TIR & Grazing Grating Errors",
+    "heading_zh": "6. 热球差 M² 提示 unconverged 或倾斜元件全反射 / 掠射报错",
+    "heading_en": "6. Unconverged Thermal M², Oblique Lens TIR & Grazing Grating Errors",
+    "snippet": "",
+    "snippet_zh": "",
+    "snippet_en": ""
+  },
+  {
+    "url": "/docs/troubleshooting/",
+    "page": "常见报错与排障指南",
+    "heading": "6.1 硬边孔径截断下的 M² 不收敛 6.1 Hard-Aperture Truncation & M² Non-Convergence",
+    "heading_zh": "6.1 硬边孔径截断下的 M² 不收敛",
+    "heading_en": "6.1 Hard-Aperture Truncation & M² Non-Convergence",
+    "snippet": "原因 Cause ： 非零振幅场经过理想硬边光阑截断后，其角谱二阶矩在数学上发散，导致多横模基阶加密时 M² 随截断阶数单调增长，无法满足 0.5% 收敛准则。 An ideal hard aperture truncating nonzero field amplitude has a mathematically divergent angular second moment, causing LG basis-refinement M² to grow without ",
+    "snippet_zh": "原因 ： 非零振幅场经过理想硬边光阑截断后，其角谱二阶矩在数学上发散，导致多横模基阶加密时 M² 随截断阶数单调增长，无法满足 0.5% 收敛准则。 处理步骤 ： 查看诊断中的 basis_edge_fraction 与加密历史；若研究高功率选模损耗，请使用 coupled_laser_scan 的 intracavity_apertures （LG Fox–Li 衍射选模）或 propagate_coherent_field （2D ",
+    "snippet_en": "Cause ： An ideal hard aperture truncating nonzero field amplitude has a mathematically divergent angular second moment, causing LG basis-refinement M² to grow without converging below 0.5%. Resolution ： Inspect basis_edg"
+  },
+  {
+    "url": "/docs/troubleshooting/",
+    "page": "常见报错与排障指南",
+    "heading": "6.2 倾斜厚透镜全反射（TIR）或衍射光栅无实衍射级 6.2 Tilted Thick-Lens TIR or Non-Propagating Grating Order",
+    "heading_zh": "6.2 倾斜厚透镜全反射（TIR）或衍射光栅无实衍射级",
+    "heading_en": "6.2 Tilted Thick-Lens TIR or Non-Propagating Grating Order",
+    "snippet": "原因 Cause ： 倾斜 thick_lens 内部光线出射角超过临界角 arcsin(1/n) 发生全反射；或 Treacy 光栅对参数满足 |sin θ_i − m λ N| >= 1 ，不存在实数衍射角 θ_d 。 An internal ray in a tilted thick_lens exceeds the critical angle arcsin(1/n) , or grating parameters satisfy |sin θ_i − m λ N| ",
+    "snippet_zh": "原因 ： 倾斜 thick_lens 内部光线出射角超过临界角 arcsin(1/n) 发生全反射；或 Treacy 光栅对参数满足 |sin θ_i − m λ N| >= 1 ，不存在实数衍射角 θ_d 。 处理步骤 ： 减小元件倾斜角 tilt_deg ，或降低光栅刻线密度 N / 调整入射角 θ_i 使光线位于 Littrow 角附近（ sin θ_L = λ N / 2 ）。",
+    "snippet_en": "Cause ： An internal ray in a tilted thick_lens exceeds the critical angle arcsin(1/n) , or grating parameters satisfy |sin θ_i − m λ N| >= 1 with no real diffraction angle. Resolution ： Reduce element tilt_deg , or adjus"
+  },
+  {
+    "url": "/docs/troubleshooting/#material-extrapolation",
+    "page": "常见报错与排障指南",
+    "heading": "7. 材料 Sellmeier 区间外推与未知镀膜/库存匹配判定 7. Material Extrapolation & Inventory Coating Diagnostics",
+    "heading_zh": "7. 材料 Sellmeier 区间外推与未知镀膜/库存匹配判定",
+    "heading_en": "7. Material Extrapolation & Inventory Coating Diagnostics",
+    "snippet": "材料波长或温度外推 Wavelength or temperature extrapolation ： 先通过 beamweft_materials （或材料选择框提示）核查该材料的 in_range 区间。若工作点超出内置 Sellmeier 或晶体温度标定范围，v1.9.2 会在单次运行和 Toolkit 矩阵结果中显式保留外推标识；如需精确计算，请勾选显式折射率覆盖并输入来自厂商手册的实测 n 、 dn/dT （清除覆盖后自动恢复回所选材料预设）。 Check in_r",
+    "snippet_zh": "材料波长或温度外推 ： 先通过 beamweft_materials （或材料选择框提示）核查该材料的 in_range 区间。若工作点超出内置 Sellmeier 或晶体温度标定范围，v1.9.2 会在单次运行和 Toolkit 矩阵结果中显式保留外推标识；如需精确计算，请勾选显式折射率覆盖并输入来自厂商手册的实测 n 、 dn/dT （清除覆盖后自动恢复回所选材料预设）。 库存台账「未标注镀膜」与「裸面」区分 ： v1.9.2 将表",
+    "snippet_en": "Wavelength or temperature extrapolation ： Check in_range via beamweft_materials . Outside calibrated wavelength or temperature bounds, v1.9.2 surfaces extrapolation flags in both single runs and Toolkit matrices. Supply "
+  },
+  {
+    "url": "/docs/troubleshooting/#package-and-offline",
+    "page": "常见报错与排障指南",
+    "heading": "8. .beamweft 文件导入、缓存损坏与纯离线运行 8. .beamweft Recovery & Offline Mode Without LLM",
+    "heading_zh": "8. .beamweft 文件导入、缓存损坏与纯离线运行",
+    "heading_en": "8. .beamweft Recovery & Offline Mode Without LLM",
+    "snippet": "重新导入同名 .beamweft 或恢复历史版本 Re-importing .beamweft archives ： .beamweft 是标准 ZIP 压缩归档（内含 manifest.json 、修订快照、计算收据与附件）。若导入时提示归档不完整或被外部软件截断，可用系统解压工具检查 manifest.json 是否可读；正常修改后若误删元件，直接使用 Ctrl+Z 或在工程历史栏切回上一修订版本。 A .beamweft file is a standard ZIP a",
+    "snippet_zh": "重新导入同名 .beamweft 或恢复历史版本 ： .beamweft 是标准 ZIP 压缩归档（内含 manifest.json 、修订快照、计算收据与附件）。若导入时提示归档不完整或被外部软件截断，可用系统解压工具检查 manifest.json 是否可读；正常修改后若误删元件，直接使用 Ctrl+Z 或在工程历史栏切回上一修订版本。 旁路元件跨工程隔离 ： 使用 ⊘ 旁路移出 临时移除的元件仅绑定于当前工程 ID，切换或新建工程",
+    "snippet_en": "Re-importing .beamweft archives ： A .beamweft file is a standard ZIP archive containing manifest.json , revisions, solver receipts, and attachments. Verify archive integrity by inspecting manifest.json if an external too"
+  },
+  {
+    "url": "/docs/troubleshooting/",
+    "page": "常见报错与排障指南",
+    "heading": "See Also",
+    "heading_zh": "See Also",
+    "heading_en": "See Also",
+    "snippet": "物理约定与符号体系 Conventions & Boundaries 65 项确定性求解器目录 65 Physics Solvers Reference 内置 Agent 与 MCP/CLI 手册 Agent & MCP/CLI Handbook GitHub Issues ↗",
+    "snippet_zh": "物理约定与符号体系 65 项确定性求解器目录 内置 Agent 与 MCP/CLI 手册 GitHub Issues ↗",
+    "snippet_en": "Conventions & Boundaries 65 Physics Solvers Reference Agent & MCP/CLI Handbook GitHub Issues ↗"
+  },
+  {
+    "url": "/docs/tutorials/",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "分步实战教程 Step-by-Step Tutorials",
+    "heading_zh": "分步实战教程",
+    "heading_en": "Step-by-Step Tutorials",
+    "snippet": "按“基础随手算 → 实验数据对拍 → 复杂科研系统”三个梯度组织的 7 项端到端操作教程。每一节均列出前置条件、操作步骤、预期数值与物理判读要点。 Seven end-to-end tutorials progressing from quick paraxial checks to experimental data fitting and multi-physics laser system design.",
+    "snippet_zh": "按“基础随手算 → 实验数据对拍 → 复杂科研系统”三个梯度组织的 7 项端到端操作教程。每一节均列出前置条件、操作步骤、预期数值与物理判读要点。",
+    "snippet_en": "Seven end-to-end tutorials progressing from quick paraxial checks to experimental data fitting and multi-physics laser system design."
+  },
+  {
+    "url": "/docs/tutorials/#tut-single-pass",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 1（基础）：单程高斯光束透镜聚焦与扩束 Tutorial 1 (Basic): Single-Pass Gaussian Focusing",
+    "heading_zh": "教程 1（基础）：单程高斯光束透镜聚焦与扩束",
+    "heading_en": "Tutorial 1 (Basic): Single-Pass Gaussian Focusing",
+    "snippet": "目标 ：计算 1064 nm 、初始束腰 w₀ = 0.5 mm 的准直激光经 f = 100 mm 薄透镜聚焦后的焦点位置与焦点光斑半径。 Goal : Compute focal spot radius and waist location for a 1064 nm , w₀ = 0.5 mm beam focused by an f = 100 mm thin lens. 新建工程，在自由实验台左上角确认拓扑为 单程传播 。 Create a project and ",
+    "snippet_zh": "目标 ：计算 1064 nm 、初始束腰 w₀ = 0.5 mm 的准直激光经 f = 100 mm 薄透镜聚焦后的焦点位置与焦点光斑半径。 新建工程，在自由实验台左上角确认拓扑为 单程传播 。 点击 ＋ 器件与模板 ，添加 薄透镜 （默认 f = 100 mm ）。系统自动补齐前后自由空间（ 50 mm 与 120 mm ）并开启主光源（ 1064 nm 、 w₀ = 0.5 mm ）。 将底部 游标 z 移至 150 mm （透镜后",
+    "snippet_en": "Goal : Compute focal spot radius and waist location for a 1064 nm , w₀ = 0.5 mm beam focused by an f = 100 mm thin lens. Create a project and confirm topology is set to Single pass . Open + Optics & Templates and insert "
+  },
+  {
+    "url": "/docs/tutorials/#tut-2d-scan",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 2（基础）：含热透镜谐振腔的二维稳区图寻优 Tutorial 2 (Basic): 2D Stability Map Optimization",
+    "heading_zh": "教程 2（基础）：含热透镜谐振腔的二维稳区图寻优",
+    "heading_en": "Tutorial 2 (Basic): 2D Stability Map Optimization",
+    "snippet": "目标 ：在两镜腔内引入等效热透镜，绘制“腔长 × 热焦距”二维稳区图，定位宽热稳工作点并一键回填画布。 Goal : Map cavity length versus thermal focal length on a 2D stability grid and apply a robust operating point to the bench. 在自由实验台加载 整机模板 → 平–凹基础谐振腔 ，在腔内插入一枚 等效热透镜 （默认 f_th = 180 mm ）。 Lo",
+    "snippet_zh": "目标 ：在两镜腔内引入等效热透镜，绘制“腔长 × 热焦距”二维稳区图，定位宽热稳工作点并一键回填画布。 在自由实验台加载 整机模板 → 平–凹基础谐振腔 ，在腔内插入一枚 等效热透镜 （默认 f_th = 180 mm ）。 点击 参数扫描 ，切换至 二维稳定图 ：X 轴选后段空气间距 length_mm （ 40–180 mm ），Y 轴选热透镜 focal_mm （ 80–400 mm ），点数 41 × 41 ，点击 计算扫描 。",
+    "snippet_en": "Goal : Map cavity length versus thermal focal length on a 2D stability grid and apply a robust operating point to the bench. Load Plano-Concave Resonator and insert an Equivalent thermal lens ( f_th = 180 mm ). Open Scan"
+  },
+  {
+    "url": "/docs/tutorials/#tut-csv-fit",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 3（中级）：上传实测 CSV 拟合功率曲线与 M² 焦散并接入画布 Tutorial 3 (Intermediate): Fit Measured CSVs & Launch Beam",
+    "heading_zh": "教程 3（中级）：上传实测 CSV 拟合功率曲线与 M² 焦散并接入画布",
+    "heading_en": "Tutorial 3 (Intermediate): Fit Measured CSVs & Launch Beam",
+    "snippet": "目标 ：从功率计 CSV 提取阈值和斜率效率；从光束轮廓仪焦散 CSV 拟合 M² 与束腰位置，并将实测光束直接注入自由实验台单程光路。 Goal : Extract threshold and slope efficiency from a power CSV, fit ISO 11146 M² from a caustic CSV, and bind the measured beam to a single-pass bench. 切换至工程顶部 实验资料 页签，上传实",
+    "snippet_zh": "目标 ：从功率计 CSV 提取阈值和斜率效率；从光束轮廓仪焦散 CSV 拟合 M² 与束腰位置，并将实测光束直接注入自由实验台单程光路。 切换至工程顶部 实验资料 页签，上传实测功率文件（如 lab_power_mw.csv ）或焦散测量文件（如 iso11146_caustic.csv ，支持 UTF-8 / UTF-8 BOM / GB18030 编码）。 功率曲线拟合 ：在 CSV 文件卡片上点击 用整份原件计算 ，系统自动列出所",
+    "snippet_en": "Goal : Extract threshold and slope efficiency from a power CSV, fit ISO 11146 M² from a caustic CSV, and bind the measured beam to a single-pass bench. Open the Measurements tab and upload a power CSV (e.g., lab_power_mw"
+  },
+  {
+    "url": "/docs/tutorials/#tut-camera-spot",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 4（中级）：相机原始光斑图暗场扣除与 D4σ 二阶矩分析 Tutorial 4 (Intermediate): Camera Spot D4σ Moments",
+    "heading_zh": "教程 4（中级）：相机原始光斑图暗场扣除与 D4σ 二阶矩分析",
+    "heading_en": "Tutorial 4 (Intermediate): Camera Spot D4σ Moments",
+    "snippet": "在 实验资料 上传单通道灰度光斑图（支持 8/16-bit TIFF、PNG、PGM、NPY；RGB 彩图会被拒绝以防色彩通道失真）。 Upload a single-channel grayscale image (8/16-bit TIFF, PNG, PGM, or NPY) under Measurements . 点击 用整份原件计算 ，选择 measure_image_moments （图像矩与 D4σ 测量）。 Click Use entire original",
+    "snippet_zh": "在 实验资料 上传单通道灰度光斑图（支持 8/16-bit TIFF、PNG、PGM、NPY；RGB 彩图会被拒绝以防色彩通道失真）。 点击 用整份原件计算 ，选择 measure_image_moments （图像矩与 D4σ 测量）。 填写像元尺寸 pitch_x_um 、 pitch_y_um （例如 5 µm）、背景暗电平 background_level （或绑定独立暗帧 dark ）、线性响应确认 response = \"l",
+    "snippet_en": "Upload a single-channel grayscale image (8/16-bit TIFF, PNG, PGM, or NPY) under Measurements . Click Use entire original file for calculation and choose measure_image_moments . Enter pixel pitch ( pitch_x_um , pitch_y_um"
+  },
+  {
+    "url": "/docs/tutorials/#tut-thermal-cavity",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 5（高级）：端泵固体激光热-光闭环、腔内探针与硬光阑选模 Tutorial 5 (Advanced): Thermal Cavity, Probes & Hard-Aperture Mode Selection",
+    "heading_zh": "教程 5（高级）：端泵固体激光热-光闭环、腔内探针与硬光阑选模",
+    "heading_en": "Tutorial 5 (Advanced): Thermal Cavity, Probes & Hard-Aperture Mode Selection",
+    "snippet": "目标 ：对 808 nm 端泵 Nd:YVO4 (a-cut, 1 at%, π) 连续波腔进行热-光自洽求解，读取气室中心（ z = 155 mm ）处双向循环功率与峰值光强，并评估 2.4 mm 圆形硬光阑对 TEM₀₀ 与 TEM₀₁* 的衍射选模损耗差。 Goal : Solve a self-consistent 808 nm end-pumped CW Nd:YVO4 thermal cavity, read intracavity probe irradianc",
+    "snippet_zh": "目标 ：对 808 nm 端泵 Nd:YVO4 (a-cut, 1 at%, π) 连续波腔进行热-光自洽求解，读取气室中心（ z = 155 mm ）处双向循环功率与峰值光强，并评估 2.4 mm 圆形硬光阑对 TEM₀₀ 与 TEM₀₁* 的衍射选模损耗差。 打开 物理计算 ，检索并选择 coupled_laser_scan （端泵固体激光器光热闭环扫描）。 先点击 填入示例 加载基线字段，然后按实际系统修改：设 operation",
+    "snippet_en": "Goal : Solve a self-consistent 808 nm end-pumped CW Nd:YVO4 thermal cavity, read intracavity probe irradiance at z = 155 mm , and evaluate TEM₀₀ vs. TEM₀₁* diffraction loss through a 2.4 mm hard aperture. Open Solvers an"
+  },
+  {
+    "url": "/docs/tutorials/#tut-thg",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 6（高级）：1064 → 532 → 355 nm 紫外三倍频多级级联 Tutorial 6 (Advanced): 1064 → 532 → 355 nm UV THG Cascade",
+    "heading_zh": "教程 6（高级）：1064 → 532 → 355 nm 紫外三倍频多级级联",
+    "heading_en": "Tutorial 6 (Advanced): 1064 → 532 → 355 nm UV THG Cascade",
+    "snippet": "进入工程的 多级整机 视图，依次点击 ＋ 添加功能级 ：先添加 振荡源 （1064 nm），再添加 频率转换级 （自动构建 532 nm SHG），再次添加 频率转换级 （自动构建 1064 + 532 → 354.67 nm THG）。 Open Multi-stage and append three stages via + Add stage : Oscillator (1064 nm), Frequency converter (532 nm SHG), and a",
+    "snippet_zh": "进入工程的 多级整机 视图，依次点击 ＋ 添加功能级 ：先添加 振荡源 （1064 nm），再添加 频率转换级 （自动构建 532 nm SHG），再次添加 频率转换级 （自动构建 1064 + 532 → 354.67 nm THG）。 如需查看各节点连接关系，切至 计算接线 检查基频与倍频通道如何同时汇入三级和频晶体。 填写系统名称，点击 保存并执行全链路 。执行完成后在底部 仿真结果 与 接收面光斑 查看三波能量分配与紫外光斑形貌",
+    "snippet_en": "Open Multi-stage and append three stages via + Add stage : Oscillator (1064 nm), Frequency converter (532 nm SHG), and a second Frequency converter (auto-configured for 354.67 nm THG). Switch to Calculation connections t"
+  },
+  {
+    "url": "/docs/tutorials/#tut-cpa-tmm",
+    "page": "分步实战教程（初级到科研级）",
+    "heading": "教程 7（高级）：飞秒 Treacy 光栅压缩与多层薄膜 TMM 镀膜设计 Tutorial 7 (Advanced): Grating CPA & Multilayer TMM Coatings",
+    "heading_zh": "教程 7（高级）：飞秒 Treacy 光栅压缩与多层薄膜 TMM 镀膜设计",
+    "heading_en": "Tutorial 7 (Advanced): Grating CPA & Multilayer TMM Coatings",
+    "snippet": "光栅对色散压缩 Treacy Grating Compression ： 在 物理计算 选择 ultrafast_dispersion_compressor 并点击 填入示例 （800 nm / 50 fs 脉冲经 50 mm 熔石英展宽后，再经 600 line/mm 双程光栅对压缩回 50.93 fs）。修改光栅刻线密度、入射角或间距即可实时观察净 GDD/TOD 与压缩脉宽变化；完整推导见 飞秒光栅 CPA 算例 。 Select ultrafast_dispersio",
+    "snippet_zh": "光栅对色散压缩 ： 在 物理计算 选择 ultrafast_dispersion_compressor 并点击 填入示例 （800 nm / 50 fs 脉冲经 50 mm 熔石英展宽后，再经 600 line/mm 双程光栅对压缩回 50.93 fs）。修改光栅刻线密度、入射角或间距即可实时观察净 GDD/TOD 与压缩脉宽变化；完整推导见 飞秒光栅 CPA 算例 。 多层薄膜传输矩阵（TMM） ： 选择 compute_coatin",
+    "snippet_en": "Treacy Grating Compression ： Select ultrafast_dispersion_compressor and click Fill example (50 fs / 800 nm pulse stretched in 50 mm fused silica and re-compressed to 50.93 fs with a 600 l/mm grating pair). See Grating CP"
+  }
+]

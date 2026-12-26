@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内置 Agent 与 MCP/CLI 工具箱手册 · BeamWeft 文档</title>
+  <meta name="description" content="BeamWeft 双轨 AI Agent 接入指南：桌面端内置 ReAct Agent 抽屉与防幻觉护栏，以及 BeamWeft-toolkit 12 项 MCP 工具 / 13 条 CLI 命令接入 Claude Code、Codex、Antigravity 与 WorkBuddy。">
+  <link rel="canonical" href="https://beamweft.com/docs/agent-toolkit/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body>
+<div id="docs-header-slot"></div>
+<div class="docs-shell">
+  <aside id="docs-sidebar-slot"></aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/">BeamWeft</a> <span>/</span> <a href="/docs/"><span data-lang="zh">技术文档</span><span data-lang="en">Docs</span></a> <span>/</span> <span data-lang="zh">Agent 与 MCP/CLI</span><span data-lang="en">Agent &amp; MCP/CLI</span></nav>
+
+      <h1><span data-lang="zh">内置 Agent 与 MCP/CLI 工具箱手册</span><span data-lang="en">Built-in Agent &amp; MCP/CLI Toolkit</span></h1>
+      <p class="docs-lead">
+        <span data-lang="zh">BeamWeft 提供两套共享同一物理内核的 Agent 接口：桌面端内置交互式 Agent 抽屉，以及面向外部编程智能体的独立零胶水工具箱（<code>BeamWeft-toolkit</code>，12 项 MCP 工具与 13 条 CLI 命令 1:1 对等）。</span>
+        <span data-lang="en">BeamWeft exposes two Agent harnesses backed by the same physics kernel: the built-in desktop Agent drawer and the standalone BeamWeft-toolkit (12 MCP tools with 1:1 CLI parity).</span>
+      </p>
+
+      <h2 id="install-toolkit"><span data-lang="zh">1. 安装 BeamWeft-toolkit 并接入外部 Agent</span><span data-lang="en">1. Install &amp; Connect BeamWeft-toolkit</span></h2>
+      <p><span data-lang="zh">从 <a href="https://github.com/Hewei603/BeamWeft/releases/download/v1.9.2/BeamWeft-Agent.pyz">v1.9.2 Release</a> 下载单文件 <code>BeamWeft-Agent.pyz</code>（3.00 MB，SHA-256：<code>d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f</code>），按所用宿主选择配置方式：</span><span data-lang="en">Download <code>BeamWeft-Agent.pyz</code> (3.00 MB) from <a href="https://github.com/Hewei603/BeamWeft/releases/download/v1.9.2/BeamWeft-Agent.pyz">Release v1.9.2</a> and configure your host below:</span></p>
+
+      <div class="doc-tabs">
+        <div class="doc-tablist" role="tablist">
+          <button type="button" role="tab" aria-selected="true">Windows 一键安装</button>
+          <button type="button" role="tab" aria-selected="false">MCP (JSON Config)</button>
+          <button type="button" role="tab" aria-selected="false">Codex / Claude CLI</button>
+          <button type="button" role="tab" aria-selected="false">WorkBuddy / 终端 CLI</button>
+        </div>
+        <div class="doc-tabpanel" role="tabpanel">
+          <pre><code># 安装至 %LOCALAPPDATA%\BeamWeft\AgentToolkit 并自动写入 Skill 与验证测试
+python BeamWeft-Agent.pyz --non-interactive
+
+# 核验引擎版本与 65 项求解器就绪状态
+python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
+        </div>
+        <div class="doc-tabpanel" role="tabpanel" hidden>
+          <p><span data-lang="zh">在 Antigravity、Claude Desktop、Cursor 或任意支持 stdio MCP 的客户端配置中添加：</span><span data-lang="en">Add the following stdio server entry to Antigravity, Claude Desktop, Cursor, or any MCP host:</span></p>
+          <pre><code>{
+  "mcpServers": {
+    "beamweft": {
+      "command": "python",
+      "args": ["C:\\Users\\&lt;USER&gt;\\AppData\\Local\\BeamWeft\\AgentToolkit\\launch.py", "mcp"]
+    }
+  }
+}</code></pre>
+        </div>
+        <div class="doc-tabpanel" role="tabpanel" hidden>
+          <pre><code># Claude Code 注册 stdio MCP
+claude mcp add beamweft -- python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" mcp
+
+# Codex CLI 注册（位于 ~/.codex/config.toml）
+[mcp_servers.beamweft]
+command = "python"
+args = ["C:\\Users\\&lt;USER&gt;\\AppData\\Local\\BeamWeft\\AgentToolkit\\launch.py", "mcp"]</code></pre>
+        </div>
+        <div class="doc-tabpanel" role="tabpanel" hidden>
+          <p><span data-lang="zh">在不支持 MCP 或搭配轻量化模型的终端 Agent 中，直接通过 JSON 文件调用对等 CLI（Windows PowerShell 建议写入 <code>inputs.json</code> 文件传参，避免引号转义丢失）：</span><span data-lang="en">In terminal-only agents without MCP, call the identical CLI using JSON input files (recommended on Windows PowerShell to avoid quote-stripping):</span></p>
+          <pre><code>python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" schema coupled_laser_scan
+python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" study coupled_laser_scan inputs.json --output ./out
+python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" render ./out --kind overlay --measured-csv exp.csv</code></pre>
+        </div>
+      </div>
+
+      <h2 id="mcp-table"><span data-lang="zh">2. 12 项 MCP 工具与 13 条 CLI 命令对照表</span><span data-lang="en">2. MCP Tools &amp; CLI Parity Reference</span></h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>MCP Tool</th><th>CLI Command</th><th><span data-lang="zh">功能与自动产物</span><span data-lang="en">Purpose &amp; Outputs</span></th></tr></thead>
+          <tbody>
+            <tr><td><code>beamweft_capabilities</code></td><td><code>capabilities</code></td><td><span data-lang="zh">返回版本号、工具列表、求解器总数与全局物理单位表。</span><span data-lang="en">Version, tool list, solver count, and global unit conventions.</span></td></tr>
+            <tr><td><code>beamweft_catalog</code></td><td><code>catalog [--query]</code></td><td><span data-lang="zh">按分类或中英文关键词检索全部 65 项确定性研究。</span><span data-lang="en">Browse or search all 65 registered studies by category or keyword.</span></td></tr>
+            <tr><td><code>beamweft_schema</code></td><td><code>schema &lt;target&gt;</code></td><td><span data-lang="zh">返回紧凑字段说明、默认值与可运行 <code>minimal_example</code>（支持所有研究及 <code>optical_project</code>, <code>system_chain_simple</code>, <code>study_matrix</code>）。</span><span data-lang="en">Compact field list, defaults, and runnable <code>minimal_example</code> for any study or composite spec.</span></td></tr>
+            <tr><td><code>beamweft_materials</code></td><td><code>materials [name]</code></td><td><span data-lang="zh">查询离线 Sellmeier 折射率 <code>n, k</code> 及有效区间状态 <code>in_range</code>。</span><span data-lang="en">Query offline Sellmeier indices <code>n, k</code> and calibration bounds <code>in_range</code>.</span></td></tr>
+            <tr><td><code>beamweft_run</code></td><td><code>run &lt;model.json&gt;</code></td><td><span data-lang="zh">求解单程/驻波/环形/2D 网络 <code>OpticalProject</code>；导出 <code>layout.svg</code>、<code>profile.svg</code>、<code>project.beamweft</code>。</span><span data-lang="en">Solve <code>OpticalProject</code>; exports <code>layout.svg</code>, <code>profile.svg</code>, and <code>project.beamweft</code>.</span></td></tr>
+            <tr><td><code>beamweft_scan</code></td><td><code>scan --mode 1d|2d</code></td><td><span data-lang="zh">执行 1D 扫参或 2D 稳区网格扫描并输出 <code>scan.svg</code>。</span><span data-lang="en">Run 1D sweep or 2D stability map and export <code>scan.svg</code>.</span></td></tr>
+            <tr><td><code>beamweft_study</code></td><td><code>study &lt;method&gt;</code></td><td><span data-lang="zh">执行任意注册研究（支持 <code>medium_preset</code>、腔内探针、硬光阑选模、<code>data_file</code> CSV 直读）；自动绘图表并导出 <code>project.beamweft</code>。</span><span data-lang="en">Run any registered study (supports presets, probes, hard apertures, and direct CSV reading); exports plots and <code>project.beamweft</code>.</span></td></tr>
+            <tr><td><code>beamweft_matrix</code></td><td><code>matrix &lt;spec.json&gt;</code></td><td><span data-lang="zh">对任意求解器做 1D/2D 网格参数矩阵扫描，一次性产出 <code>matrix.json</code>、Markdown 表与多指标 SVG/PNG 对比图。</span><span data-lang="en">1D/2D grid sweep over any study; outputs <code>matrix.json</code>, Markdown tables, and multi-metric SVG/PNG charts.</span></td></tr>
+            <tr><td><code>beamweft_chain</code></td><td><code>chain &lt;graph.json&gt;</code></td><td><span data-lang="zh">按简洁 <code>stages</code> 或完整 DAG 执行多级整机，输出全链光路/束宽/接收面光斑与 <code>project.beamweft</code>。</span><span data-lang="en">Run multi-stage chain via simplified <code>stages</code> or full DAG; outputs layouts, receiver spots, and <code>project.beamweft</code>.</span></td></tr>
+            <tr><td><code>beamweft_render</code></td><td><code>render &lt;dir|json&gt;</code></td><td><span data-lang="zh">渲染出版级深/浅双主题图件；支持 <code>--kind overlay --measured-csv</code> 仿真与实测叠加并结算 <code>RMSE</code>、<code>R²</code> 与比值。</span><span data-lang="en">Render light/dark publication figures or <code>--kind overlay --measured-csv</code> with exact <code>RMSE</code>, <code>R²</code>, and ratios.</span></td></tr>
+            <tr><td><code>beamweft_example</code></td><td><code>example --template</code></td><td><span data-lang="zh">运行内置参考模板（<code>uv_cascade</code>, <code>folded_cw</code>, <code>passive_q_mopa</code>, <code>active_q_raman</code>, <code>ppln_dfg</code>, <code>grating_cpa</code>）。</span><span data-lang="en">Run built-in templates (<code>uv_cascade</code>, <code>folded_cw</code>, <code>passive_q_mopa</code>, <code>active_q_raman</code>, <code>ppln_dfg</code>, <code>grating_cpa</code>).</span></td></tr>
+            <tr><td><code>beamweft_inspect_package</code></td><td><code>inspect-package</code></td><td><span data-lang="zh">解包检查桌面端或工具箱导出的 <code>.beamweft</code> 文件，读取其中修订、整机链、研究结果与附件。</span><span data-lang="en">Inspect revisions, chains, study receipts, and attachments inside any <code>.beamweft</code> archive.</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="zero-glue-examples"><span data-lang="zh">3. 零胶水工作流示例（矩阵扫参 + 实测叠加）</span><span data-lang="en">3. Zero-Glue Patterns: Matrix Sweep &amp; CSV Overlay</span></h2>
+      <p><span data-lang="zh">无需手写 Python 循环、CSV 解析或 matplotlib 绘图脚本。以下单份 JSON 即可驱动 <code>beamweft_matrix</code> 完成 <code>T_oc × 被动损耗</code> 3×3 耦合热腔矩阵扫描：</span><span data-lang="en">Avoid custom Python loops or plotting glue. Pass one JSON spec to <code>beamweft_matrix</code> for a 3×3 <code>output_transmission × roundtrip_passive_loss</code> hot-cavity sweep:</span></p>
+      <pre><code>{
+  "method": "coupled_laser_scan",
+  "base_inputs": {
+    "operation": "cw",
+    "medium_preset": "Nd:YVO4 (a-cut, 1 at%, π)",
+    "cavity_length_mm": 120,
+    "output_radius_mm": 250,
+    "pump_radius_mm": 0.32,
+    "pump_powers_w": [25.0],
+    "probe_positions_mm": [60.0]
+  },
+  "axes": [
+    {"field": "output_transmission", "values": [0.05, 0.10, 0.20]},
+    {"field": "roundtrip_passive_loss", "values": [0.005, 0.01, 0.02]}
+  ],
+  "metrics": ["rows.0.output_w", "rows.0.output_m2", "rows.0.probes.0.peak_irradiance_two_way_kw_cm2"]
+}</code></pre>
+      <pre><code># 一条命令生成 matrix.json + summary.md + 多子图 SVG/PNG
+python launch.py matrix sweep.json --output ./sweep_out
+
+# 将单次扫描结果与实验功率计 CSV 直接叠加并输出 RMSE / R²
+python launch.py render ./study_out --kind overlay --measured-csv lab_power_mw.csv --theme light</code></pre>
+
+      <h2 id="desktop-agent"><span data-lang="zh">4. 桌面端内置 Agent 抽屉与安全护栏</span><span data-lang="en">4. Built-in Desktop Agent Drawer &amp; Guardrails</span></h2>
+      <ul>
+        <li><strong><span data-lang="zh">配置方式</span><span data-lang="en">Provider setup</span></strong>：<span data-lang="zh">在桌面端顶部菜单 <strong>设置 → 模型设置</strong> 中配置 OpenAI / Anthropic / OpenAI-Compatible API Key 或本机 Codex CLI；留空时系统以纯离线物理工作台模式运行。</span><span data-lang="en">Configure OpenAI, Anthropic, OpenAI-Compatible API keys, or local Codex CLI under <strong>Settings → Model Settings</strong>. Leave empty for pure offline physics mode.</span></li>
+        <li><strong><span data-lang="zh">显式上下文绑定</span><span data-lang="en">Explicit context references</span></strong>：<span data-lang="zh">在画布选中元件、附件或历史记录后点击「引用所选元件问 Agent」，工具调用会严格绑定当前 <code>revision_id</code> 与 <code>attachment_ids</code>。</span><span data-lang="en">Select elements, revisions, or attachments to bind exact <code>revision_id</code> and <code>attachment_ids</code> into the Agent turn.</span></li>
+        <li><strong><span data-lang="zh">主机侧防幻觉与写保护</span><span data-lang="en">Host-side verification &amp; write guards</span></strong>：<span data-lang="zh">内置 Agent 在有界 24 轮 / 48 次工具预算内运行，所有数值必须引用真实成功的 <code>tool_call_id</code>；主机代码 <code>validate_finish()</code> 自动校验工具状态并对未完成/失败计算保守降级，且模型提出的新光路先作为独立草稿分叉保存，经用户审阅确认后才采纳写入主工程。</span><span data-lang="en">Bounded to 24 rounds / 48 tool calls; <code>validate_finish()</code> verifies cited <code>tool_call_id</code> statuses and conservatively downgrades incomplete claims. Model-proposed layouts are saved as separate draft variants pending user adoption.</span></li>
+      </ul>
+
+      <h2 id="handoff"><span data-lang="zh">5. Toolkit 与桌面端双向 <code>.beamweft</code> 接力</span><span data-lang="en">5. Round-Trip <code>.beamweft</code> Handoff</span></h2>
+      <p><span data-lang="zh">Toolkit 每次执行 <code>run</code>、<code>study</code>（含 <code>coupled_laser_scan</code> 与 <code>fiber_pump_imaging</code>）或 <code>chain</code> 时，均会在输出目录生成 <code>project.beamweft</code>。双击该文件（或在桌面端点击 <strong>打开工程文件…</strong>）即可在自由实验台或多级整机画布中交互拖动微调；修改后点击 <strong>保存工程文件</strong>，外部 Agent 再通过 <code>beamweft_inspect_package</code> 读回继续批量扫参或验证。</span><span data-lang="en">Every Toolkit <code>run</code>, <code>study</code>, or <code>chain</code> writes an editable <code>project.beamweft</code>. Open it in BeamWeft Desktop to fine-tune interactively, save a new <code>.beamweft</code>, and inspect it again with <code>beamweft_inspect_package</code>.</span></p>
+    </article>
+  </main>
+  <aside id="docs-toc-slot"></aside>
+</div>
+</body>
+</html>

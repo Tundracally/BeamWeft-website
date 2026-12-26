@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多级整机系统链（SystemChain） · BeamWeft 文档</title>
+  <meta name="description" content="BeamWeft 多级整机系统工作台（SystemChain）手册：振荡源、MOPA 放大、SHG/THG/拉曼频率转换、超快色散压缩与远场接收面的强类型端口级联、光路图与计算接线图协同及局部失败诊断。">
+  <link rel="canonical" href="https://beamweft.com/docs/multistage-chain/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/docs/docs.css">
+  <script src="/docs/docs.js" defer></script>
+</head>
+<body>
+<div id="docs-header-slot"></div>
+<div class="docs-shell">
+  <aside id="docs-sidebar-slot"></aside>
+  <main class="docs-main">
+    <article class="docs-article">
+      <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/">BeamWeft</a> <span>/</span> <a href="/docs/"><span data-lang="zh">技术文档</span><span data-lang="en">Docs</span></a> <span>/</span> <span data-lang="zh">多级整机系统链</span><span data-lang="en">SystemChain</span></nav>
+
+      <h1><span data-lang="zh">多级整机系统链（SystemChain）</span><span data-lang="en">Multi-Stage SystemChain</span></h1>
+      <p class="docs-lead">
+        <span data-lang="zh">当激光系统包含多个物理耦合阶段（振荡源、放大级、非线性倍频/三倍频/拉曼转换、色散压缩与远场接收面）时，使用多级整机工作台以有向无环图（DAG）和强类型物理端口管理端到端仿真。</span>
+        <span data-lang="en">Use the Multi-Stage SystemChain workbench to model coupled optical architectures—oscillators, MOPA amplifiers, nonlinear converters, pulse compressors, and receivers—as a typed-port directed acyclic graph (DAG).</span>
+      </p>
+
+      <h2 id="when-to-use"><span data-lang="zh">1. 何时使用自由实验台 vs 多级整机</span><span data-lang="en">1. Free Optical Bench vs. SystemChain</span></h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th><span data-lang="zh">工程需求</span><span data-lang="en">Use Case</span></th><th><span data-lang="zh">推荐工作台</span><span data-lang="en">Recommended Mode</span></th></tr></thead>
+          <tbody>
+            <tr><td><span data-lang="zh">单段光束整形、单腔冷腔模式、1D/2D 稳区扫参、泵浦耦合模式匹配</span><span data-lang="en">Single-pass beam shaping, cold cavity eigenmodes, 1D/2D stability scans, pump mode matching</span></td><td><strong><span data-lang="zh">自由实验台</span><span data-lang="en">Free Optical Bench</span></strong></td></tr>
+            <tr><td><span data-lang="zh">单腔热透镜、调 Q 输出、单次相位匹配、单个薄膜或实测 CSV/图像拟合</span><span data-lang="en">Single thermal cavity scan, rate equations, phase matching, TMM stack, CSV/image fitting</span></td><td><strong><span data-lang="zh">物理计算（65 项研究）</span><span data-lang="en">Solvers (65 Studies)</span></strong></td></tr>
+            <tr><td><span data-lang="zh">跨波长或多物理级联（如 1064 nm 振荡源 → MOPA → 532 nm SHG → 355 nm THG → 接收面光斑）</span><span data-lang="en">Cross-wavelength or multi-physics cascades (e.g., 1064 nm oscillator → MOPA → SHG → THG → receiver spot)</span></td><td><strong><span data-lang="zh">多级整机（SystemChain）</span><span data-lang="en">Multi-Stage SystemChain</span></strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="building-a-chain"><span data-lang="zh">2. 搭建多级整机的两种起点</span><span data-lang="en">2. Starting a Multi-Stage Chain</span></h2>
+      <ol>
+        <li><strong><span data-lang="zh">使用功能级一键追加</span><span data-lang="en">Append functional stages</span></strong>：<span data-lang="zh">在顶部切换至 <strong>多级整机</strong>，通过工具栏 <strong>＋ 添加功能级</strong> 依次选择 <code>振荡源</code>、<code>MOPA 放大级</code>、<code>频率转换级</code>、<code>色散压缩级</code> 或 <code>准直探测级</code>。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。</span><span data-lang="en">Switch to <strong>Multi-stage</strong> and use <strong>+ Add stage</strong> to append Oscillator, MOPA Amplifier, Frequency Converter, Pulse Compressor, or Delivery/Receiver stages with pre-wired ports.</span></li>
+        <li><strong><span data-lang="zh">从自由实验台晋升第 1 级</span><span data-lang="en">Promote the Free Optical Bench</span></strong>：<span data-lang="zh">在自由实验台点击 <strong>▶ 多级链路</strong>（或在空白整机页点击 <strong>导入当前自由实验台作为第 1 级</strong>），将当前顺序光路直接作为整机首段，再向后追加其他功能级。</span><span data-lang="en">Click <strong>Multi-Stage</strong> on the bench toolbar (or <strong>Import Free Bench as Stage 1</strong>) to promote an existing bench layout into Stage 1.</span></li>
+      </ol>
+
+      <div class="admon">
+        <div class="admon-title"><span data-lang="zh">v1.9.2 自动级联行为 · SHG 后追加 THG</span><span data-lang="en">v1.9.2 Default · Chained SHG to THG</span></div>
+        <p><span data-lang="zh">在 1064 nm 振荡源后首次追加 <strong>频率转换级</strong> 默认配置为 532 nm 倍频（SHG）；紧接着第二次点击追加 <strong>频率转换级</strong> 时，系统自动识别上游残余 1064 nm 基频通道与 532 nm 倍频通道，配置为 <code>1064 + 532 → 354.67 nm</code> 三倍频和频（THG），无需手动改写通道标识。</span><span data-lang="en">Appending a second <strong>Frequency converter</strong> stage directly after a 532 nm SHG stage automatically configures <code>1064 + 532 → 354.67 nm</code> THG sum-frequency mixing using the residual fundamental channel.</span></p>
+      </div>
+
+      <figure class="doc-figure">
+        <img src="/docs/assets/chain-shg-thg-355nm-light.png" alt="BeamWeft 多级整机 1064 → 532 → 354.67 nm 三倍频全链路计算完成状态">
+        <figcaption>
+          <span data-lang="zh">图 1：1064 nm 振荡源 → 532 nm SHG → 354.67 nm THG 全链路执行完成回执（7 个节点全部完成，画布同步绘制红外/绿光/紫外包络与横向场复算状态）。</span>
+          <span data-lang="en">Figure 1: Completed 1064 → 532 → 354.67 nm THG multi-stage chain showing all 7 stages completed and multi-wavelength transverse envelopes.</span>
+        </figcaption>
+      </figure>
+
+      <h2 id="dual-views"><span data-lang="zh">3. 光路图与计算接线图双视图</span><span data-lang="en">3. Optical View vs. Calculation Wiring View</span></h2>
+      <ul>
+        <li><strong><span data-lang="zh">光路图（默认）</span><span data-lang="en">Optical layout (default)</span></strong>：<span data-lang="zh">按物理轴向比例展示各段光路、晶体、镜片与多波长束宽包络，支持 <code>Ctrl/⌘ + 滚轮</code> 缩放、拖空白平移与 <code>← / →</code> 微调所选元件。</span><span data-lang="en">Displays unfolded physical sections, elements, and multi-wavelength envelopes with zoom, pan, and arrow-key nudging.</span></li>
+        <li><strong><span data-lang="zh">计算接线图</span><span data-lang="en">Calculation connections</span></strong>：<span data-lang="zh">点击工具栏 <strong>计算接线</strong> 切换至节点有向图，清晰展示每个 <code>LayoutNode</code> 与 <code>StudyNode</code> 之间的强类型端口连接（如 <code>power_waveform → waveform</code>、<code>v1/primary/wavelength → wavelength_nm</code>）。在右侧 <strong>属性</strong> 面板可查看、断开或重连端口。</span><span data-lang="en">Click <strong>Calculation connections</strong> to inspect the DAG of <code>LayoutNode</code> and <code>StudyNode</code> blocks and their typed port edges; connect or disconnect ports in the right <strong>Properties</strong> panel.</span></li>
+      </ul>
+
+      <h2 id="diagnostics"><span data-lang="zh">4. 执行状态与局部失败定位</span><span data-lang="en">4. Execution Receipts &amp; Partial-Failure Diagnostics</span></h2>
+      <p><span data-lang="zh">点击 <strong>保存并执行全链路</strong> 后，引擎按拓扑顺序求解所有就绪节点，并在顶部横幅与底部 <strong>仿真结果</strong> 抽屉中严格区分三种状态：</span><span data-lang="en">Clicking <strong>Save and execute system</strong> evaluates nodes in topological order and reports one of three explicit states in the top banner and bottom <strong>Simulation results</strong> dock:</span></p>
+      <ul>
+        <li><code>已完成</code>（Completed）：<span data-lang="zh">全部节点收敛且端口数据完整传递。</span><span data-lang="en">All nodes converged and published outputs.</span></li>
+        <li><code>部分完成</code>（Partial）：<span data-lang="zh">上游节点已成功计算并落库，但有下游节点因缺参或上游未提供所需端口而失败或受阻；顶部琥珀色横幅会精确提示失败/受阻节点数，并自动展开底部结果页签列出具体报错原因。</span><span data-lang="en">Upstream stages succeeded while one or more downstream nodes failed or were blocked; the amber banner shows exact failed/blocked counts and opens the results dock.</span></li>
+        <li><code>失败</code>（Failed）：<span data-lang="zh">存在阻断性图结构问题或首级求解失败。</span><span data-lang="en">Graph validation issue or root-stage failure.</span></li>
+      </ul>
+      <figure class="doc-figure">
+        <img src="/docs/assets/chain-partial-diagnostic-dark.png" alt="多级整机部分完成告警横幅与失败节点徽章">
+        <figcaption>
+          <span data-lang="zh">图 2：将纯冷腔 ABCD 光路直接接入 MOPA 放大级时，因缺少时域功率波形输入，顶部准确提示「全链路部分完成（1 个节点失败/受阻）」并在结果区给出补充振荡源或手动填写波形的修复提示。</span>
+          <span data-lang="en">Figure 2: Partial execution banner and node failure badge when a passive ABCD section feeds an amplifier without a temporal waveform.</span>
+        </figcaption>
+      </figure>
+
+      <h2 id="versioning-json"><span data-lang="zh">5. 版本回滚与 JSON / 命令行互通</span><span data-lang="en">5. Revision Rollback &amp; JSON / CLI Parity</span></h2>
+      <p><span data-lang="zh">每次保存都会生成不可变系统修订号（<code>#id</code>），通过左上角版本下拉框可随时切回任意历史版本；在底部 <strong>保存、版本与导入导出</strong> 页签可导出或粘贴完整系统图 JSON，该 JSON 与命令行 <code>beamweft_chain</code> 格式完全兼容。</span><span data-lang="en">Each save creates an immutable system revision (<code>#id</code>) selectable from the top-left revision picker. Export or import complete graph JSON under <strong>Save, revisions &amp; JSON</strong>; the format is directly compatible with CLI/MCP <code>beamweft_chain</code>.</span></p>
+
+      <section class="see-also">
+        <h3>See Also</h3>
+        <div class="see-also-links">
+          <a href="/docs/tutorials/#tut-thg"><span data-lang="zh">教程：1064→532→355 nm 紫外三倍频</span><span data-lang="en">Tutorial: 355 nm UV THG Cascade</span></a>
+          <a href="/docs/agent-toolkit/#mcp-table"><span data-lang="zh">CLI / MCP: beamweft_chain</span><span data-lang="en">CLI / MCP: beamweft_chain</span></a>
+          <a href="/kb/kgw-raman-yellow-laser/"><span data-lang="zh">算例：KGW 拉曼与黄光倍频级联</span><span data-lang="en">Case Note: KGW Raman Cascade</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <aside id="docs-toc-slot"></aside>
+</div>
+</body>
+</html>
