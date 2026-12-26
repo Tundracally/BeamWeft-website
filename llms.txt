@@ -20,7 +20,7 @@
 - [1064→532→355 nm LBO UV THG Full-Chain Example](https://beamweft.com/kb/355nm-lbo-thg/): Example nonlinear cascade demonstrating LBO-I (xy) + LBO-II (yz) phase matching, 1:1 photon balance, and 2D spatial walkoff spot asymmetry.
 
 ## Two Interoperable Editions (Shared `.beamweft` Project Format)
-1. **BeamWeft Desktop Workbench (Windows x64, v1.9.1)**: Native WebView2 desktop client with Obsidian Dark & Ceramic Light dual themes, single-segment and multi-stage full-chain (`SystemChain`) optical canvases, 1D/2D live draft stability scans, 64-solver instrument catalog, built-in AI copilot, and publication-grade Paper Light / Slide Dark SVG, 2× PNG, BOM CSV, and HTML/PDF report export.
+1. **BeamWeft Desktop Workbench (Windows x64, v1.9.2)**: Native WebView2 desktop client with Obsidian Dark & Ceramic Light dual themes, single-segment and multi-stage full-chain (`SystemChain`) optical canvases, 1D/2D live draft stability scans, 64-solver instrument catalog, built-in AI copilot, and publication-grade Paper Light / Slide Dark SVG, 2× PNG, BOM CSV, and HTML/PDF report export.
 2. **BeamWeft Agent Toolkit (v0.3.0, MCP + CLI + Skill)**: Packages the same 42 compiled Cython native physics modules, 64 solvers, 13 symmetric MCP/CLI tools (`beamweft_chain`, `beamweft_study`, `beamweft_scan`, `beamweft_run`, `beamweft_render`, `beamweft_inspect_package`, etc.), and automatic dark/light publication plotting into any MCP-compatible AI agent.
 
 ## Independent Verification Highlights

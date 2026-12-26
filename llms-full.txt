@@ -1,4 +1,4 @@
-# BeamWeft — Complete Technical & Physics Reference (v1.9.1 / Toolkit 0.3.0)
+# BeamWeft — Complete Technical & Physics Reference (v1.9.2 / Toolkit 0.3.0)
 
 > License: Apache-2.0 (Open Source, Free to Download & Use Offline)
 > Main Source Repo: https://github.com/Hewei603/BeamWeft
