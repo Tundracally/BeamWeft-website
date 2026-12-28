@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="./site.css">
   <meta name="theme-color" content="#050807">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BeamWeft">
@@ -107,14 +108,15 @@
   <link rel="preload" href="./assets/barlowcondensed-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/ibmplexmono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/icon-192.png" as="image" type="image/png">
-  <link rel="stylesheet" href="./site.css">
   <link rel="stylesheet" href="./one-beam.css">
   <link rel="stylesheet" href="./instrument.css">
+  <link rel="stylesheet" href="./home-mongolian.css">
   <noscript><style>#laboratory { display: none }</style></noscript>
   <script type="module" src="./i18n.js"></script>
   <script type="module" src="./one-beam.js"></script>
   <script type="module" src="./instrument.js"></script>
   <script type="module" src="./site.js"></script>
+  <script type="module" src="./home-language.js"></script>
 <link rel="canonical" href="https://beamweft.com/">
   <meta property="og:url" content="https://beamweft.com/">
   <meta property="og:image" content="https://beamweft.com/assets/hero/one-beam-og.webp">
@@ -150,7 +152,14 @@
       <a href="#community" data-i18n="nav.community">开源与交流</a>
     </nav>
     <div class="nav-actions">
-      <button class="lang-control" type="button" data-lang-toggle aria-label="Switch to English" lang="en">EN</button>
+      <details data-home-language hidden>
+        <summary class="lang-control" aria-label="首页语言 / Homepage language"><span lang="zh-CN">中文</span></summary>
+        <div class="lang-options">
+          <button type="button" data-choice="zh"><span lang="zh-CN">中文</span></button>
+          <button type="button" data-choice="en"><span lang="en">English</span></button>
+          <button type="button" data-choice="mn-Mong"><span lang="mn-Mong">ᠮᠣᠩᠭᠣᠯ ᠬᠡᠯᠡ</span></button>
+        </div>
+      </details>
       <button class="audio-control" type="button" data-audio hidden aria-pressed="false" title="开启或关闭光学合成声景（默认关闭）"><svg class="icon" aria-hidden="true"><use href="#sound-off-icon"/></svg><span>声景</span></button>
       <button class="motion-control" type="button" data-motion hidden aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#pause-icon"/></svg><span>暂停动效</span></button>
       <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="primary-nav" aria-label="展开导航菜单"><svg class="icon" aria-hidden="true"><use href="#menu-icon"/></svg><span data-i18n="nav.menu">菜单</span></button>
