@@ -115,7 +115,7 @@
               <a href="/tools/" data-t="navTools"></a>
               <a href="/benchmarks/" data-t="navBench"></a>
               <a href="/skills/beamweft-agent-toolkit/" data-t="navToolkit"></a>
-              <a href="https://github.com/Hewei603/BeamWeft" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://github.com/Tundracally/BeamWeft" target="_blank" rel="noreferrer">GitHub</a>
             </nav>
             <div class="docs-header-right">
               <button type="button" class="docs-search-btn" id="docs-search-open">

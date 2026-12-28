@@ -5,9 +5,9 @@
 ## Core Pages & Repositories
 - [BeamWeft Official Homepage](https://beamweft.com/): Product overview, interactive cavity demo, real-solver simulation videos, and free pre-compiled Windows desktop download.
 - [Technical Documentation & User Manual Center](https://beamweft.com/docs/): Bilingual three-pane technical manual covering quickstart, physics conventions, Free Optical Bench, SystemChain, 7 step-by-step tutorials, all 65 physics solvers, Agent & MCP/CLI toolkit, troubleshooting, architecture whitepaper PDF, and v1.9.2 release notes.
-- [Main Workbench GitHub Repository (Apache-2.0)](https://github.com/Hewei603/BeamWeft): Full Python physics kernel, React Free Optical Bench frontend, desktop build pipeline, and 2,000+ automated tests.
-- [Agent Toolkit GitHub Repository (Apache-2.0)](https://github.com/Hewei603/BeamWeft-toolkit): 12 MCP tools / 13 CLI commands, zero-glue publication SVG/PNG visualizer, and portable Agent Skill.
-- [Verification Benchmarks Repository](https://github.com/Hewei603/beamweft-benchmarks): Reproducible accuracy scripts against reZonator 2, Manley–Rowe conservation, passive Q-switch balance, GNLSE solitons, and HeNe holdout data.
+- [Main Workbench GitHub Repository (Apache-2.0)](https://github.com/Tundracally/BeamWeft): Full Python physics kernel, React Free Optical Bench frontend, desktop build pipeline, and 2,000+ automated tests.
+- [Agent Toolkit GitHub Repository (Apache-2.0)](https://github.com/Tundracally/BeamWeft-toolkit): 12 MCP tools / 13 CLI commands, zero-glue publication SVG/PNG visualizer, and portable Agent Skill.
+- [Verification Benchmarks Repository](https://github.com/Tundracally/beamweft-benchmarks): Reproducible accuracy scripts against reZonator 2, Manley–Rowe conservation, passive Q-switch balance, GNLSE solitons, and HeNe holdout data.
 - [BeamWeft Agent Toolkit (MCP + CLI + Skill)](https://beamweft.com/skills/beamweft-agent-toolkit/): One-line Windows setup for Antigravity, Codex, Claude Code, WorkBuddy, TRAE, DeepSeek Harness, and generic stdio MCP hosts, plus the 1064→1176.8 nm KGW Raman full-chain example.
 - [Photonics Knowledge Base Index](https://beamweft.com/kb/): Bilingual worked laser engineering case notes backed by real BeamWeft solver runs and dual dark/paper-light figures.
 - [Free Online Photonics Calculators (4-in-1)](https://beamweft.com/tools/): Zero-login browser calculators for Gaussian beam single-lens focusing (live SVG), two-mirror g1*g2 stability diagrams (live SVG), Treacy grating pair GDD/TOD, and SHG/SFG/DFG/Raman wavelength & quantum-limit conversion.
@@ -33,6 +33,6 @@
 - Offline & open-source: Apache-2.0 licensed, zero activation paywall, zero cloud telemetry, suitable for air-gapped laboratories.
 
 ## Official Downloads, Releases & Contact
-- [Latest Free Release & SHA256SUMS](https://github.com/Hewei603/BeamWeft/releases/latest)
+- [Latest Free Release & SHA256SUMS](https://github.com/Tundracally/BeamWeft/releases/latest)
 - [Toolkit Machine-Readable Manifest](https://beamweft.com/skills/beamweft-agent-toolkit/manifest.json)
-- Technical Feedback & Research Collaboration: GitHub Issues (`https://github.com/Hewei603/BeamWeft/issues`) or `contact@beamweft.com` (WeCom QR at https://beamweft.com/#community)
+- Technical Feedback & Research Collaboration: GitHub Issues (`https://github.com/Tundracally/BeamWeft/issues`) or `contact@beamweft.com` (WeCom QR at https://beamweft.com/#community)

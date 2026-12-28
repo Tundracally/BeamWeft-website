@@ -135,7 +135,7 @@ const DICT = {
   'dl.desktopBtn': '<svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows Installer',
   'dl.desktopDocs': 'Quickstart Guide',
   'dl.desktopSource': 'Browse GitHub Source ↗',
-  'dl.desktopFoot': 'Windows x64 installer · 42 native Cython-accelerated modules<br>100% free, no login/activation, pure local offline execution<br><a class="text-link" href="https://github.com/Hewei603/BeamWeft/releases/tag/v1.9.2" target="_blank" rel="noreferrer">v1.9.2 SHA256SUMS &amp; release notes</a>',
+  'dl.desktopFoot': 'Windows x64 installer · 42 native Cython-accelerated modules<br>100% free, no login/activation, pure local offline execution<br><a class="text-link" href="https://github.com/Tundracally/BeamWeft/releases/tag/v1.9.2" target="_blank" rel="noreferrer">v1.9.2 SHA256SUMS &amp; release notes</a>',
 
   'dl.kitTitle': 'BeamWeft <em>AI Toolkit</em>',
   'dl.kitDesc': 'Connect all 65 physics solvers, 12 MCP / 13 CLI tools, and publication dark/light plotting into Antigravity, Codex, Claude Code, WorkBuddy, TRAE, or DeepSeek Harness in one command—free, offline, and interoperable with desktop <code>.beamweft</code> files.',
@@ -168,7 +168,7 @@ const DICT = {
 
   'dialog.close': '<svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>Close',
   'dialog.qrTitle': 'BeamWeft Open-Source Community',
-  'dialog.qrDesc': 'Scan via WeChat / WeCom for laser modeling discussion, bug feedback, or research collaboration—or open a <a href="https://github.com/Hewei603/BeamWeft/issues" target="_blank" rel="noreferrer">GitHub Issue</a> / email <a href="mailto:contact@beamweft.com">contact@beamweft.com</a>.',
+  'dialog.qrDesc': 'Scan via WeChat / WeCom for laser modeling discussion, bug feedback, or research collaboration—or open a <a href="https://github.com/Tundracally/BeamWeft/issues" target="_blank" rel="noreferrer">GitHub Issue</a> / email <a href="mailto:contact@beamweft.com">contact@beamweft.com</a>.',
 
   // ── Online Calculators (/tools/) ────────────────────────────────────────────
   'tools.crumb': 'Online Calculators',

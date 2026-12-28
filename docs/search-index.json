@@ -95,9 +95,9 @@
     "heading": "3. 源码目录结构总览 3. Repository Source Tree",
     "heading_zh": "3. 源码目录结构总览",
     "heading_en": "3. Repository Source Tree",
-    "snippet": "BeamWeft/ # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct Agent 调度器与 validate_f",
-    "snippet_zh": "BeamWeft/ # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct A",
-    "snippet_en": "BeamWeft/ # 主仓库 (github.com/Hewei603/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct A"
+    "snippet": "BeamWeft/ # 主仓库 (github.com/Tundracally/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAct Agent 调度器与 validat",
+    "snippet_zh": "BeamWeft/ # 主仓库 (github.com/Tundracally/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAc",
+    "snippet_en": "BeamWeft/ # 主仓库 (github.com/Tundracally/BeamWeft, Apache-2.0) ├── backend/ │ ├── app/ │ │ ├── physics/ # 纯数值双精度物理引擎（42 个模块支持 Cython 编译） │ │ ├── workbench/ # 65 项研究注册表、SystemChain 编排与 .beamweft 打包 │ │ ├── agent/ # 内置 ReAc"
   },
   {
     "url": "/docs/architecture/#archive-format",

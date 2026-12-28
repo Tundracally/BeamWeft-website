@@ -1,9 +1,9 @@
 # BeamWeft — Complete Technical & Physics Reference (v1.9.2)
 
 > License: Apache-2.0 (Open Source, Free to Download & Use Offline)
-> Main Source Repo: https://github.com/Hewei603/BeamWeft
-> Agent Toolkit Repo: https://github.com/Hewei603/BeamWeft-toolkit
-> Verification Benchmarks Repo: https://github.com/Hewei603/beamweft-benchmarks
+> Main Source Repo: https://github.com/Tundracally/BeamWeft
+> Agent Toolkit Repo: https://github.com/Tundracally/BeamWeft-toolkit
+> Verification Benchmarks Repo: https://github.com/Tundracally/beamweft-benchmarks
 > Canonical Site: https://beamweft.com/
 > Technical Documentation Center: https://beamweft.com/docs/
 > 65-Solver Reference: https://beamweft.com/docs/solvers/
@@ -11,8 +11,8 @@
 > Free Online Calculators: https://beamweft.com/tools/
 > Independent Verification Benchmarks: https://beamweft.com/benchmarks/
 > Agent Toolkit Page: https://beamweft.com/skills/beamweft-agent-toolkit/
-> Official Release Channel: https://github.com/Hewei603/BeamWeft/releases/latest
-> Technical Feedback & Collaboration: https://github.com/Hewei603/BeamWeft/issues | contact@beamweft.com (WeCom QR at https://beamweft.com/#community)
+> Official Release Channel: https://github.com/Tundracally/BeamWeft/releases/latest
+> Technical Feedback & Collaboration: https://github.com/Tundracally/BeamWeft/issues | contact@beamweft.com (WeCom QR at https://beamweft.com/#community)
 > Platform: Windows 10 / 11 x64 pre-compiled binaries + cross-platform Python/React source (100% local offline execution, zero activation required)
 
 ## 1. What BeamWeft Solves
