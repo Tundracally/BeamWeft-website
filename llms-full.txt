@@ -1,4 +1,4 @@
-# BeamWeft — Complete Technical & Physics Reference (v1.9.2)
+# BeamWeft — Complete Technical & Physics Reference (v1.9.9)
 
 > License: Apache-2.0 (Open Source, Free to Download & Use Offline)
 > Main Source Repo: https://github.com/Tundracally/BeamWeft
@@ -30,7 +30,7 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 - **Measured Lab Benchmarks**: Public 12-station HeNe caustic fit / 4-station holdout achieves `7.12 µm` / `8.51 µm` RMS radius error; public Cambridge Fourier-plane diffraction holdout achieves `0.9407` relative pattern correlation.
 - **Honest Physical Boundaries**: BeamWeft never fabricates missing inputs, suppresses unconverged transverse/aperture states, or extrapolates silently. It is built for laser resonators, beam propagation, nonlinear frequency conversion, ultrafast pulses, thin films, and scalar diffraction—it does NOT replace Zemax/CODE V for wide-FOV imaging lens aberration optimization or non-sequential stray-light CAD rendering, and it never directly controls physical laser hardware.
 
-## 3. All 12 MCP Tools / 13 CLI Commands (`BeamWeft Agent Toolkit v1.9.2`)
+## 3. All 12 MCP Tools / 13 CLI Commands (`BeamWeft Agent Toolkit v0.3.1, engine v1.9.9`)
 1. `beamweft_capabilities` — Report toolkit version, engine version, solver count, and global unit conventions.
 2. `beamweft_catalog` — Search and filter all 65 deterministic solvers by category or keyword.
 3. `beamweft_schema` — Inspect compact JSON input/output schemas and runnable `minimal_example` payloads for any solver, optical layout, matrix spec, or chain stage.

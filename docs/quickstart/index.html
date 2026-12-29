@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>快速开始（安装与首次建模） · BeamWeft 文档</title>
-  <meta name="description" content="BeamWeft v1.9.2 快速开始：Windows 安装、离线启动说明、界面布局说明，以及在 60 秒内完成平凹谐振腔建模、滑轨调参、一维扫描应用与工程导出的分步操作。">
+  <meta name="description" content="BeamWeft v1.9.9 快速开始：Windows 安装、离线启动说明、界面布局说明，以及在 60 秒内完成平凹谐振腔建模、滑轨调参、一维扫描应用与工程导出的分步操作。">
   <link rel="canonical" href="https://beamweft.com/docs/quickstart/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -20,8 +20,8 @@
 
       <h1><span data-lang="zh">快速开始</span><span data-lang="en">Quickstart</span></h1>
       <p class="docs-lead">
-        <span data-lang="zh">安装 BeamWeft v1.9.2，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。</span>
-        <span data-lang="en">Install BeamWeft v1.9.2, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project.</span>
+        <span data-lang="zh">安装 BeamWeft v1.9.9，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。</span>
+        <span data-lang="en">Install BeamWeft v1.9.9, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project.</span>
       </p>
 
       <h2 id="installation"><span data-lang="zh">1. 安装与运行环境</span><span data-lang="en">1. Installation &amp; Requirements</span></h2>
@@ -33,9 +33,9 @@
         </div>
         <div class="doc-tabpanel" role="tabpanel">
           <ol>
-            <li><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.2/BeamWeft-Setup-x64.exe">GitHub Release v1.9.2</a> 下载 <code>BeamWeft-Setup-x64.exe</code>（Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。</span><span data-lang="en">Download <code>BeamWeft-Setup-x64.exe</code> from <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.2/BeamWeft-Setup-x64.exe">GitHub Release v1.9.2</a> (Windows 10/11 x64, bundles Python runtime and compiled physics core).</span></li>
+            <li><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Setup-x64.exe">GitHub Release v1.9.9</a> 下载 <code>BeamWeft-Setup-x64.exe</code>（Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。</span><span data-lang="en">Download <code>BeamWeft-Setup-x64.exe</code> from <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Setup-x64.exe">GitHub Release v1.9.9</a> (Windows 10/11 x64, bundles Python runtime and compiled physics core).</span></li>
             <li><span data-lang="zh">运行安装程序；安装完成后直接从开始菜单或桌面快捷方式启动 BeamWeft。</span><span data-lang="en">Run the installer and launch BeamWeft from the Start Menu or desktop shortcut.</span></li>
-            <li><span data-lang="zh">如需核对下载文件完整性，比对 SHA-256：<code>7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675</code>。</span><span data-lang="en">Optional checksum verification (SHA-256): <code>7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675</code>.</span></li>
+            <li><span data-lang="zh">如需核对下载文件完整性，比对 SHA-256：<code>f728767d0ef8635455e285be48cfe761209ea1321b7d701fe3770d0dc592ed9e</code>。</span><span data-lang="en">Optional checksum verification (SHA-256): <code>f728767d0ef8635455e285be48cfe761209ea1321b7d701fe3770d0dc592ed9e</code>.</span></li>
           </ol>
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
@@ -46,9 +46,9 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts\desktop_launcher.py</code></pre>
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
-          <p><span data-lang="zh">若只需在 Claude Code、Codex、Antigravity 或终端中调用物理求解器，下载单文件归档 <code>BeamWeft-Agent.pyz</code>（3.0 MB）并运行：</span><span data-lang="en">To expose the physics solvers via CLI or MCP without the desktop GUI, download <code>BeamWeft-Agent.pyz</code> (3.0 MB) and run:</span></p>
-          <pre><code>python BeamWeft-Agent.pyz --non-interactive
-python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
+          <p><span data-lang="zh">只需使用 CLI 或 MCP 时，请下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">Agent Toolkit 0.3.1</a>（引擎 1.9.9），先按<a href="/docs/agent-toolkit/#install-toolkit">工具箱安装说明</a>核对 SHA-256，再用 Windows PowerShell 和 Python 3.11 或更高版本运行以下命令。</span><span data-lang="en">For CLI or MCP use, download <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">Agent Toolkit 0.3.1</a> with engine 1.9.9. Verify its SHA-256 against the <a href="/docs/agent-toolkit/#install-toolkit">setup guide</a>, then use Windows PowerShell and Python 3.11 or later.</span></p>
+          <pre><code>py -3 .\BeamWeft-Agent.pyz --agent other
+py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
         </div>
       </div>
 

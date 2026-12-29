@@ -15,9 +15,9 @@
     "heading": "1. 安装 BeamWeft-toolkit 并接入外部 Agent 1. Install & Connect BeamWeft-toolkit",
     "heading_zh": "1. 安装 BeamWeft-toolkit 并接入外部 Agent",
     "heading_en": "1. Install & Connect BeamWeft-toolkit",
-    "snippet": "从 v1.9.2 Release 下载单文件 BeamWeft-Agent.pyz （3.00 MB，SHA-256： d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f ），按所用宿主选择配置方式： Download BeamWeft-Agent.pyz (3.00 MB) from Release v1.9.2 and configure your host below: Windows 一键安",
-    "snippet_zh": "从 v1.9.2 Release 下载单文件 BeamWeft-Agent.pyz （3.00 MB，SHA-256： d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f ），按所用宿主选择配置方式： Windows 一键安装 MCP (JSON Config) Codex / Claude CLI WorkBuddy / 终端 CLI # 安装至 %LOCA",
-    "snippet_en": "Download BeamWeft-Agent.pyz (3.00 MB) from Release v1.9.2 and configure your host below: Windows 一键安装 MCP (JSON Config) Codex / Claude CLI WorkBuddy / 终端 CLI # 安装至 %LOCALAPPDATA%\\BeamWeft\\AgentToolkit 并自动写入 Skill 与验证测试 p"
+    "snippet": "从 BeamWeft 1.9.9 发布页下载 Agent Toolkit 0.3.1 。安装包 BeamWeft-Agent.pyz 包含 1.9.9 版引擎。运行前请比对 SHA-256。 Download Agent Toolkit 0.3.1 from BeamWeft release 1.9.9. The installer BeamWeft-Agent.pyz includes engine 1.9.9. Verify the SHA-256 value befor",
+    "snippet_zh": "从 BeamWeft 1.9.9 发布页下载 Agent Toolkit 0.3.1 。安装包 BeamWeft-Agent.pyz 包含 1.9.9 版引擎。运行前请比对 SHA-256。 570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb4428b 以下示例使用 Windows PowerShell 和 Python 3.11 或更高版本。如需自动配置宿主，请使用 ",
+    "snippet_en": "Download Agent Toolkit 0.3.1 from BeamWeft release 1.9.9. The installer BeamWeft-Agent.pyz includes engine 1.9.9. Verify the SHA-256 value before running it. 570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb442"
   },
   {
     "url": "/docs/agent-toolkit/#mcp-table",
@@ -200,11 +200,21 @@
     "snippet_en": "Chronological release notes covering physics kernel updates, workbench hardening, Toolkit milestones, and official release checksums."
   },
   {
+    "url": "/docs/changelog/#v1-9-9",
+    "page": "版本更新日志",
+    "heading": "v1.9.9（当前正式版） v1.9.9 (Current Release)",
+    "heading_zh": "v1.9.9（当前正式版）",
+    "heading_en": "v1.9.9 (Current Release)",
+    "snippet": "桌面工作台和 Agent Toolkit 0.3.1 共用 1.9.9 版计算引擎。只需使用外部 Agent 或命令行时，可单独安装工具箱。 The desktop workbench and Agent Toolkit 0.3.1 share engine 1.9.9. For CLI or external agent use, the toolkit can be installed on its own. 安装包 Download 版本 Version SHA-256",
+    "snippet_zh": "桌面工作台和 Agent Toolkit 0.3.1 共用 1.9.9 版计算引擎。只需使用外部 Agent 或命令行时，可单独安装工具箱。 安装包 版本 SHA-256 BeamWeft-Setup-x64.exe 1.9.9 f728767d0ef8635455e285be48cfe761209ea1321b7d701fe3770d0dc592ed9e BeamWeft-Agent.pyz 0.3.1 570c30701fd5c8a",
+    "snippet_en": "The desktop workbench and Agent Toolkit 0.3.1 share engine 1.9.9. For CLI or external agent use, the toolkit can be installed on its own. Download Version SHA-256 BeamWeft-Setup-x64.exe 1.9.9 f728767d0ef8635455e285be48cf"
+  },
+  {
     "url": "/docs/changelog/#v1-9-2",
     "page": "版本更新日志",
-    "heading": "v1.9.2（当前正式版 · 2026-12-26） v1.9.2 (Current Release · 2026-12-26)",
-    "heading_zh": "v1.9.2（当前正式版 · 2026-12-26）",
-    "heading_en": "v1.9.2 (Current Release · 2026-12-26)",
+    "heading": "v1.9.2（2026-12-26） v1.9.2 (2026-12-26)",
+    "heading_zh": "v1.9.2（2026-12-26）",
+    "heading_en": "v1.9.2 (2026-12-26)",
     "snippet": "官方分发包 Release Artifact 大小 Size SHA-256 BeamWeft-Setup-x64.exe 361.9 MB 7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675 BeamWeft-Agent.pyz 2.86 MB d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f SHA256SUMS.t",
     "snippet_zh": "官方分发包 大小 SHA-256 BeamWeft-Setup-x64.exe 361.9 MB 7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675 BeamWeft-Agent.pyz 2.86 MB d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f SHA256SUMS.txt",
     "snippet_en": "Release Artifact Size SHA-256 BeamWeft-Setup-x64.exe 361.9 MB 7f34bcadbfa9595ad71a979407f9b5953e2425dfff5f2f80c1102d5aca774675 BeamWeft-Agent.pyz 2.86 MB d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f S"
@@ -275,9 +285,9 @@
     "heading": "See Also",
     "heading_zh": "See Also",
     "heading_en": "See Also",
-    "snippet": "GitHub Release v1.9.2 ↗ 快速开始与安装 Quickstart & Installation 系统架构与源码结构 Architecture & Source Map 独立物理验证基准 Verification Benchmarks",
-    "snippet_zh": "GitHub Release v1.9.2 ↗ 快速开始与安装 系统架构与源码结构 独立物理验证基准",
-    "snippet_en": "GitHub Release v1.9.2 ↗ Quickstart & Installation Architecture & Source Map Verification Benchmarks"
+    "snippet": "GitHub Release v1.9.9 ↗ 快速开始与安装 Quickstart & Installation 系统架构与源码结构 Architecture & Source Map 独立物理验证基准 Verification Benchmarks",
+    "snippet_zh": "GitHub Release v1.9.9 ↗ 快速开始与安装 系统架构与源码结构 独立物理验证基准",
+    "snippet_en": "GitHub Release v1.9.9 ↗ Quickstart & Installation Architecture & Source Map Verification Benchmarks"
   },
   {
     "url": "/docs/",
@@ -285,9 +295,9 @@
     "heading": "BeamWeft 技术文档 BeamWeft Documentation",
     "heading_zh": "BeamWeft 技术文档",
     "heading_en": "BeamWeft Documentation",
-    "snippet": "BeamWeft v1.9.2 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。 User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for",
-    "snippet_zh": "BeamWeft v1.9.2 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。",
-    "snippet_en": "User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for BeamWeft v1.9.2. Desktop Workbench and Agent Toolkit share the same double-preci"
+    "snippet": "BeamWeft v1.9.9 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。 User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for",
+    "snippet_zh": "BeamWeft v1.9.9 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。",
+    "snippet_en": "User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for BeamWeft v1.9.9. Desktop Workbench and Agent Toolkit share the same double-preci"
   },
   {
     "url": "/docs/#start-by-task",
@@ -415,9 +425,9 @@
     "heading": "See Also",
     "heading_zh": "See Also",
     "heading_en": "See Also",
-    "snippet": "激光工程深度算例百科 (/kb/) Worked Case Notes (/kb/) 独立物理精度基准 (/benchmarks/) Verification Benchmarks (/benchmarks/) 浏览器免费在线计算器 (/tools/) Online Calculators (/tools/) v1.9.2 更新日志 v1.9.2 Release Notes",
-    "snippet_zh": "激光工程深度算例百科 (/kb/) 独立物理精度基准 (/benchmarks/) 浏览器免费在线计算器 (/tools/) v1.9.2 更新日志",
-    "snippet_en": "Worked Case Notes (/kb/) Verification Benchmarks (/benchmarks/) Online Calculators (/tools/) v1.9.2 Release Notes"
+    "snippet": "激光工程深度算例百科 (/kb/) Worked Case Notes (/kb/) 独立物理精度基准 (/benchmarks/) Verification Benchmarks (/benchmarks/) 浏览器免费在线计算器 (/tools/) Online Calculators (/tools/) v1.9.9 更新日志 v1.9.9 Release Notes",
+    "snippet_zh": "激光工程深度算例百科 (/kb/) 独立物理精度基准 (/benchmarks/) 浏览器免费在线计算器 (/tools/) v1.9.9 更新日志",
+    "snippet_en": "Worked Case Notes (/kb/) Verification Benchmarks (/benchmarks/) Online Calculators (/tools/) v1.9.9 Release Notes"
   },
   {
     "url": "/docs/multistage-chain/",
@@ -446,7 +456,7 @@
     "heading_zh": "2. 搭建多级整机的两种起点",
     "heading_en": "2. Starting a Multi-Stage Chain",
     "snippet": "使用功能级一键追加 Append functional stages ： 在顶部切换至 多级整机 ，通过工具栏 ＋ 添加功能级 依次选择 振荡源 、 MOPA 放大级 、 频率转换级 、 色散压缩级 或 准直探测级 。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。 Switch to Multi-stage and use + Add stage to append Oscillator, MOPA Amplifier, Frequency Conv",
-    "snippet_zh": "使用功能级一键追加 ： 在顶部切换至 多级整机 ，通过工具栏 ＋ 添加功能级 依次选择 振荡源 、 MOPA 放大级 、 频率转换级 、 色散压缩级 或 准直探测级 。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。 从自由实验台晋升第 1 级 ： 在自由实验台点击 ▶ 多级链路 （或在空白整机页点击 导入当前自由实验台作为第 1 级 ），将当前顺序光路直接作为整机首段，再向后追加其他功能级。 v1.9.2 自动",
+    "snippet_zh": "使用功能级一键追加 ： 在顶部切换至 多级整机 ，通过工具栏 ＋ 添加功能级 依次选择 振荡源 、 MOPA 放大级 、 频率转换级 、 色散压缩级 或 准直探测级 。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。 从自由实验台晋升第 1 级 ： 在自由实验台点击 ▶ 多级链路 （或在空白整机页点击 导入当前自由实验台作为第 1 级 ），将当前顺序光路直接作为整机首段，再向后追加其他功能级。 v1.9.9 自动",
     "snippet_en": "Append functional stages ： Switch to Multi-stage and use + Add stage to append Oscillator, MOPA Amplifier, Frequency Converter, Pulse Compressor, or Delivery/Receiver stages with pre-wired ports. Promote the Free Optical"
   },
   {
@@ -555,9 +565,9 @@
     "heading": "快速开始 Quickstart",
     "heading_zh": "快速开始",
     "heading_en": "Quickstart",
-    "snippet": "安装 BeamWeft v1.9.2，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。 Install BeamWeft v1.9.2, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project.",
-    "snippet_zh": "安装 BeamWeft v1.9.2，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。",
-    "snippet_en": "Install BeamWeft v1.9.2, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project."
+    "snippet": "安装 BeamWeft v1.9.9，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。 Install BeamWeft v1.9.9, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project.",
+    "snippet_zh": "安装 BeamWeft v1.9.9，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。",
+    "snippet_en": "Install BeamWeft v1.9.9, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project."
   },
   {
     "url": "/docs/quickstart/#installation",
@@ -565,9 +575,9 @@
     "heading": "1. 安装与运行环境 1. Installation & Requirements",
     "heading_zh": "1. 安装与运行环境",
     "heading_en": "1. Installation & Requirements",
-    "snippet": "Windows 安装包（推荐） Windows Installer 源码运行（开发/跨平台） From Source 仅安装 AI 工具箱（CLI/MCP） Agent Toolkit Only 从 GitHub Release v1.9.2 下载 BeamWeft-Setup-x64.exe （Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。 Download BeamWeft-",
-    "snippet_zh": "Windows 安装包（推荐） 源码运行（开发/跨平台） 仅安装 AI 工具箱（CLI/MCP） 从 GitHub Release v1.9.2 下载 BeamWeft-Setup-x64.exe （Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。 运行安装程序；安装完成后直接从开始菜单或桌面快捷方式启动 BeamWeft。 如需核对下载文件",
-    "snippet_en": "Windows Installer From Source Agent Toolkit Only Download BeamWeft-Setup-x64.exe from GitHub Release v1.9.2 (Windows 10/11 x64, bundles Python runtime and compiled physics core). Run the installer and launch BeamWeft fro"
+    "snippet": "Windows 安装包（推荐） Windows Installer 源码运行（开发/跨平台） From Source 仅安装 AI 工具箱（CLI/MCP） Agent Toolkit Only 从 GitHub Release v1.9.9 下载 BeamWeft-Setup-x64.exe （Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。 Download BeamWeft-",
+    "snippet_zh": "Windows 安装包（推荐） 源码运行（开发/跨平台） 仅安装 AI 工具箱（CLI/MCP） 从 GitHub Release v1.9.9 下载 BeamWeft-Setup-x64.exe （Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。 运行安装程序；安装完成后直接从开始菜单或桌面快捷方式启动 BeamWeft。 如需核对下载文件",
+    "snippet_en": "Windows Installer From Source Agent Toolkit Only Download BeamWeft-Setup-x64.exe from GitHub Release v1.9.9 (Windows 10/11 x64, bundles Python runtime and compiled physics core). Run the installer and launch BeamWeft fro"
   },
   {
     "url": "/docs/quickstart/#workspace-anatomy",
@@ -625,9 +635,9 @@
     "heading": "确定性物理求解器参考手册 Deterministic Physics Solvers Reference",
     "heading_zh": "确定性物理求解器参考手册",
     "heading_en": "Deterministic Physics Solvers Reference",
-    "snippet": "本目录直接由 BeamWeft v1.9.2 后端注册表自动生成，收录全部 65 项确定性物理研究。展开任意条目即可查看精确字段名、类型、默认值、物理单位、最小示例 JSON 以及 CLI/MCP 调用命令。 Auto-generated directly from the BeamWeft v1.9.2 backend registry. Expand any of the 65 deterministic studies to inspect exact field na",
-    "snippet_zh": "本目录直接由 BeamWeft v1.9.2 后端注册表自动生成，收录全部 65 项确定性物理研究。展开任意条目即可查看精确字段名、类型、默认值、物理单位、最小示例 JSON 以及 CLI/MCP 调用命令。",
-    "snippet_en": "Auto-generated directly from the BeamWeft v1.9.2 backend registry. Expand any of the 65 deterministic studies to inspect exact field names, types, defaults, units, runnable minimal JSON, and CLI/MCP invocation syntax."
+    "snippet": "本目录直接由 BeamWeft v1.9.9 后端注册表自动生成，收录全部 65 项确定性物理研究。展开任意条目即可查看精确字段名、类型、默认值、物理单位、最小示例 JSON 以及 CLI/MCP 调用命令。 Auto-generated directly from the BeamWeft v1.9.9 backend registry. Expand any of the 65 deterministic studies to inspect exact field na",
+    "snippet_zh": "本目录直接由 BeamWeft v1.9.9 后端注册表自动生成，收录全部 65 项确定性物理研究。展开任意条目即可查看精确字段名、类型、默认值、物理单位、最小示例 JSON 以及 CLI/MCP 调用命令。",
+    "snippet_en": "Auto-generated directly from the BeamWeft v1.9.9 backend registry. Expand any of the 65 deterministic studies to inspect exact field names, types, defaults, units, runnable minimal JSON, and CLI/MCP invocation syntax."
   },
   {
     "url": "/docs/solvers/#usage-syntax",
@@ -716,7 +726,7 @@
     "heading_zh": "5. 多级整机 SystemChain 返回 partial 或缺少输入端口",
     "heading_en": "5. Multi-Stage SystemChain partial Status & Missing Ports",
     "snippet": "现象 Symptom ： 整机运行后顶部显示 partial 诊断横幅，前级振荡器与放大器显示完成，但后级非线性转换或接收端未执行，提示缺少 waveform 或端口类型不匹配。 Chain execution ends in partial : upstream oscillator/amplifier nodes complete, while a downstream nonlinear or receiver stage reports a missing wavef",
-    "snippet_zh": "现象 ： 整机运行后顶部显示 partial 诊断横幅，前级振荡器与放大器显示完成，但后级非线性转换或接收端未执行，提示缺少 waveform 或端口类型不匹配。 原因 ： 纯几何光路（ABCD）仅输出复光束参数 q 与束腰，不包含脉冲能量/时域波形（ waveform ），直接连接 nonlinear_waveform_cascade 或 single_pass_shg 时缺少驱动功率。 后级非线性晶体温度超出标定外推区间，在 v1.",
+    "snippet_zh": "现象 ： 整机运行后顶部显示 partial 诊断横幅，前级振荡器与放大器显示完成，但后级非线性转换或接收端未执行，提示缺少 waveform 或端口类型不匹配。 原因 ： 纯几何光路（ABCD）仅输出复光束参数 q 与束腰，不包含脉冲能量/时域波形（ waveform ），直接连接 nonlinear_waveform_cascade 或 single_pass_shg 时缺少驱动功率。 上游晶体的温度超出标定范围时，检查该级的警告和",
     "snippet_en": "Symptom ： Chain execution ends in partial : upstream oscillator/amplifier nodes complete, while a downstream nonlinear or receiver stage reports a missing waveform or port mismatch. Cause ： A pure paraxial ABCD stage emi"
   },
   {
@@ -750,14 +760,24 @@
     "snippet_en": "Cause ： An internal ray in a tilted thick_lens exceeds the critical angle arcsin(1/n) , or grating parameters satisfy |sin θ_i − m λ N| >= 1 with no real diffraction angle. Resolution ： Reduce element tilt_deg , or adjus"
   },
   {
+    "url": "/docs/troubleshooting/#coating-angle",
+    "page": "常见报错与排障指南",
+    "heading": "6.3 镀膜查询提示 90° 时无法归一化 6.3 Coating power cannot be normalized at 90°",
+    "heading_zh": "6.3 镀膜查询提示 90° 时无法归一化",
+    "heading_en": "6.3 Coating power cannot be normalized at 90°",
+    "snippet": "用膜层参数计算功率时，入射角范围为 0° ≤ θ < 90°。如需查询已有测量值，可选用 vendor_curve 并填写实测波长与反射率或透射率。查询波长超出测量范围时，结果会留空。 For modelled coating power, use 0° ≤ θ < 90°. To query existing measurements, select vendor_curve and supply wavelengths with reflectance or transm",
+    "snippet_zh": "用膜层参数计算功率时，入射角范围为 0° ≤ θ < 90°。如需查询已有测量值，可选用 vendor_curve 并填写实测波长与反射率或透射率。查询波长超出测量范围时，结果会留空。",
+    "snippet_en": "For modelled coating power, use 0° ≤ θ < 90°. To query existing measurements, select vendor_curve and supply wavelengths with reflectance or transmittance. Values outside the measured range stay blank."
+  },
+  {
     "url": "/docs/troubleshooting/#material-extrapolation",
     "page": "常见报错与排障指南",
     "heading": "7. 材料 Sellmeier 区间外推与未知镀膜/库存匹配判定 7. Material Extrapolation & Inventory Coating Diagnostics",
     "heading_zh": "7. 材料 Sellmeier 区间外推与未知镀膜/库存匹配判定",
     "heading_en": "7. Material Extrapolation & Inventory Coating Diagnostics",
-    "snippet": "材料波长或温度外推 Wavelength or temperature extrapolation ： 先通过 beamweft_materials （或材料选择框提示）核查该材料的 in_range 区间。若工作点超出内置 Sellmeier 或晶体温度标定范围，v1.9.2 会在单次运行和 Toolkit 矩阵结果中显式保留外推标识；如需精确计算，请勾选显式折射率覆盖并输入来自厂商手册的实测 n 、 dn/dT （清除覆盖后自动恢复回所选材料预设）。 Check in_r",
-    "snippet_zh": "材料波长或温度外推 ： 先通过 beamweft_materials （或材料选择框提示）核查该材料的 in_range 区间。若工作点超出内置 Sellmeier 或晶体温度标定范围，v1.9.2 会在单次运行和 Toolkit 矩阵结果中显式保留外推标识；如需精确计算，请勾选显式折射率覆盖并输入来自厂商手册的实测 n 、 dn/dT （清除覆盖后自动恢复回所选材料预设）。 库存台账「未标注镀膜」与「裸面」区分 ： v1.9.2 将表",
-    "snippet_en": "Wavelength or temperature extrapolation ： Check in_range via beamweft_materials . Outside calibrated wavelength or temperature bounds, v1.9.2 surfaces extrapolation flags in both single runs and Toolkit matrices. Supply "
+    "snippet": "材料波长或温度外推 Wavelength or temperature extrapolation 使用 beamweft_materials 查看波长范围，并查阅材料数据来源中的标定温度。请单独核对这两项。工作点超出范围时，可使用已核实的实测折射率和热光系数。 Use beamweft_materials to inspect the wavelength range. Check the calibration temperature separately against",
+    "snippet_zh": "材料波长或温度外推 使用 beamweft_materials 查看波长范围，并查阅材料数据来源中的标定温度。请单独核对这两项。工作点超出范围时，可使用已核实的实测折射率和热光系数。 库存台账「未标注镀膜」与「裸面」区分 ： v1.9.9 将表格中缺少镀膜信息的元件归类为「待复核 / 需实测」，不再将其等同于未镀膜裸面；偏离目标波段或规格不完整的元件也会在匹配列表中标出原因，避免误装到高功率腔内。",
+    "snippet_en": "Wavelength or temperature extrapolation Use beamweft_materials to inspect the wavelength range. Check the calibration temperature separately against the source data. Outside those limits, use verified refractive indices "
   },
   {
     "url": "/docs/troubleshooting/#package-and-offline",

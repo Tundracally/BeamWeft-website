@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>版本更新日志 · BeamWeft 文档</title>
-  <meta name="description" content="BeamWeft 正式版本更新日志：v1.9.2 发布包校验值、物理与界面硬化修复、零胶水 Agent Toolkit Waves 0-3、自由实验台与 v1.9.1 / v1.9.0 变更记录。">
+  <meta name="description" content="BeamWeft 1.9.9 和 Agent Toolkit 0.3.1 的更新说明、Windows 安装包和 SHA-256 校验值，以及早期版本记录。">
   <link rel="canonical" href="https://beamweft.com/docs/changelog/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -24,7 +24,25 @@
         <span data-lang="en">Chronological release notes covering physics kernel updates, workbench hardening, Toolkit milestones, and official release checksums.</span>
       </p>
 
-      <h2 id="v1-9-2"><span data-lang="zh">v1.9.2（当前正式版 · 2026-12-26）</span><span data-lang="en">v1.9.2 (Current Release · 2026-12-26)</span></h2>
+      <h2 id="v1-9-9"><span data-lang="zh">v1.9.9（当前正式版）</span><span data-lang="en">v1.9.9 (Current Release)</span></h2>
+      <p><span data-lang="zh">桌面工作台和 Agent Toolkit 0.3.1 共用 1.9.9 版计算引擎。只需使用外部 Agent 或命令行时，可单独安装工具箱。</span><span data-lang="en">The desktop workbench and Agent Toolkit 0.3.1 share engine 1.9.9. For CLI or external agent use, the toolkit can be installed on its own.</span></p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th><span data-lang="zh">安装包</span><span data-lang="en">Download</span></th><th><span data-lang="zh">版本</span><span data-lang="en">Version</span></th><th>SHA-256</th></tr></thead>
+          <tbody>
+            <tr><td><a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Setup-x64.exe"><code>BeamWeft-Setup-x64.exe</code></a></td><td>1.9.9</td><td><code>f728767d0ef8635455e285be48cfe761209ea1321b7d701fe3770d0dc592ed9e</code></td></tr>
+            <tr><td><a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz"><code>BeamWeft-Agent.pyz</code></a></td><td>0.3.1</td><td><code>570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb4428b</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/SHA256SUMS.txt"><span data-lang="zh">下载完整校验清单</span><span data-lang="en">Download the checksum manifest</span></a></p>
+      <ul>
+        <li><span data-lang="zh">修复长膜系和吸收膜分层后可能误报数值相消的问题。强反射镜对造成的相消仍会触发精度检查。</span><span data-lang="en">Long coating stacks and subdivided absorbing films now get a tighter numerical check. Strong cancellation in mirror pairs still triggers a precision check.</span></li>
+        <li><span data-lang="zh">纯相位色散压缩会核对输入和输出脉冲能量。仅有舍入误差时保留输入能量，差异超出数值容差时标记为 <code>partial</code>，提示复核采样和输入。</span><span data-lang="en">Phase-only pulse compression now checks input and output energy. It preserves the input energy within rounding tolerance and marks larger discrepancies as <code>partial</code> for review.</span></li>
+        <li><span data-lang="zh">自动模式下，膜层参数不全时可以读取已提供的实测曲线，包括入射角标为 90° 的数据。按膜层模型计算功率时，入射角仍需小于 90°。</span><span data-lang="en">Auto mode can use a measured curve when a stack specification is incomplete, including measurements labelled 90°. Power calculations from a layer model still require an angle below 90°.</span></li>
+      </ul>
+
+      <h2 id="v1-9-2"><span data-lang="zh">v1.9.2（2026-12-26）</span><span data-lang="en">v1.9.2 (2026-12-26)</span></h2>
       <div class="doc-table-wrap">
         <table class="doc-table">
           <thead>
@@ -100,7 +118,7 @@
       <section class="see-also">
         <h3>See Also</h3>
         <div class="see-also-links">
-          <a href="https://github.com/Tundracally/BeamWeft/releases/tag/v1.9.2" target="_blank" rel="noreferrer">GitHub Release v1.9.2 ↗</a>
+          <a href="https://github.com/Tundracally/BeamWeft/releases/tag/v1.9.9" target="_blank" rel="noreferrer">GitHub Release v1.9.9 ↗</a>
           <a href="/docs/quickstart/"><span data-lang="zh">快速开始与安装</span><span data-lang="en">Quickstart &amp; Installation</span></a>
           <a href="/docs/architecture/"><span data-lang="zh">系统架构与源码结构</span><span data-lang="en">Architecture &amp; Source Map</span></a>
           <a href="/benchmarks/"><span data-lang="zh">独立物理验证基准</span><span data-lang="en">Verification Benchmarks</span></a>

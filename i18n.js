@@ -60,7 +60,7 @@ const DICT = {
   'nav.menu': 'Menu',
 
   // ── Homepage: Hero & 6-Chapter One Beam Narrative ───────────────────────────
-  'home.eyebrow': '<span class="pulse-mark" aria-hidden="true"></span>APACHE-2.0 OPEN SOURCE · v1.9.2 · 65 DETERMINISTIC LASER SOLVERS · 12 MCP TOOLS',
+  'home.eyebrow': '<span class="pulse-mark" aria-hidden="true"></span>APACHE-2.0 OPEN SOURCE · v1.9.9 · 65 DETERMINISTIC LASER SOLVERS · 12 MCP TOOLS',
   'home.lede': 'From a single beam to an entire optical system.',
   'home.desc': 'An open-source, general-purpose laser and optical simulation platform for arbitrary wavelengths and topologies — assemble single-pass trains, resonators, and multi-stage chains on an interactive bench, or let AI agents invoke 65 double-precision physics solvers completely offline.',
   'home.ctaDesktop': '<svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download for Windows',
@@ -135,7 +135,7 @@ const DICT = {
   'dl.desktopBtn': '<svg class="icon" aria-hidden="true"><use href="#download-icon"/></svg>Download Windows Installer',
   'dl.desktopDocs': 'Quickstart Guide',
   'dl.desktopSource': 'Browse GitHub Source ↗',
-  'dl.desktopFoot': 'Windows x64 installer · 42 native Cython-accelerated modules<br>100% free, no login/activation, pure local offline execution<br><a class="text-link" href="https://github.com/Tundracally/BeamWeft/releases/tag/v1.9.2" target="_blank" rel="noreferrer">v1.9.2 SHA256SUMS &amp; release notes</a>',
+  'dl.desktopFoot': 'Windows x64 installer · 42 native Cython-accelerated modules<br>100% free, no login/activation, pure local offline execution<br><a class="text-link" href="https://github.com/Tundracally/BeamWeft/releases/tag/v1.9.9" target="_blank" rel="noreferrer">v1.9.9 SHA256SUMS &amp; release notes</a>',
 
   'dl.kitTitle': 'BeamWeft <em>AI Toolkit</em>',
   'dl.kitDesc': 'Connect all 65 physics solvers, 12 MCP / 13 CLI tools, and publication dark/light plotting into Antigravity, Codex, Claude Code, WorkBuddy, TRAE, or DeepSeek Harness in one command—free, offline, and interoperable with desktop <code>.beamweft</code> files.',

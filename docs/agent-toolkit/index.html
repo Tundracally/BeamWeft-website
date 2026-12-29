@@ -25,7 +25,9 @@
       </p>
 
       <h2 id="install-toolkit"><span data-lang="zh">1. 安装 BeamWeft-toolkit 并接入外部 Agent</span><span data-lang="en">1. Install &amp; Connect BeamWeft-toolkit</span></h2>
-      <p><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.2/BeamWeft-Agent.pyz">v1.9.2 Release</a> 下载单文件 <code>BeamWeft-Agent.pyz</code>（3.00 MB，SHA-256：<code>d8de2c2d535d12d9da4a16189af1d1fa40d04fd744f052855db37f685c8ca96f</code>），按所用宿主选择配置方式：</span><span data-lang="en">Download <code>BeamWeft-Agent.pyz</code> (3.00 MB) from <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.2/BeamWeft-Agent.pyz">Release v1.9.2</a> and configure your host below:</span></p>
+      <p><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">BeamWeft 1.9.9 发布页下载 Agent Toolkit 0.3.1</a>。安装包 <code>BeamWeft-Agent.pyz</code> 包含 1.9.9 版引擎。运行前请比对 SHA-256。</span><span data-lang="en"><a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">Download Agent Toolkit 0.3.1</a> from BeamWeft release 1.9.9. The installer <code>BeamWeft-Agent.pyz</code> includes engine 1.9.9. Verify the SHA-256 value before running it.</span></p>
+      <pre><code>570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb4428b</code></pre>
+      <p><span data-lang="zh">以下示例使用 Windows PowerShell 和 Python 3.11 或更高版本。如需自动配置宿主，请使用<a href="/skills/beamweft-agent-toolkit/">对应宿主的安装命令</a>。</span><span data-lang="en">These examples use Windows PowerShell and Python 3.11 or later. See the <a href="/skills/beamweft-agent-toolkit/">host-specific setup commands</a> for automatic configuration.</span></p>
 
       <div class="doc-tabs">
         <div class="doc-tablist" role="tablist">
@@ -35,11 +37,11 @@
           <button type="button" role="tab" aria-selected="false">WorkBuddy / 终端 CLI</button>
         </div>
         <div class="doc-tabpanel" role="tabpanel">
-          <pre><code># 安装至 %LOCALAPPDATA%\BeamWeft\AgentToolkit 并自动写入 Skill 与验证测试
-python BeamWeft-Agent.pyz --non-interactive
+          <pre><code>if ((Get-FileHash .\BeamWeft-Agent.pyz -Algorithm SHA256).Hash -ne '570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb4428b') { throw 'SHA-256 mismatch' }
+py -3 .\BeamWeft-Agent.pyz --agent other
 
 # 核验引擎版本与 65 项求解器就绪状态
-python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
+py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
           <p><span data-lang="zh">在 Antigravity、Claude Desktop、Cursor 或任意支持 stdio MCP 的客户端配置中添加：</span><span data-lang="en">Add the following stdio server entry to Antigravity, Claude Desktop, Cursor, or any MCP host:</span></p>
@@ -54,7 +56,7 @@ python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
           <pre><code># Claude Code 注册 stdio MCP
-claude mcp add beamweft -- python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" mcp
+claude mcp add beamweft -- py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" mcp
 
 # Codex CLI 注册（位于 ~/.codex/config.toml）
 [mcp_servers.beamweft]
@@ -63,9 +65,9 @@ args = ["C:\\Users\\&lt;USER&gt;\\AppData\\Local\\BeamWeft\\AgentToolkit\\launch
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
           <p><span data-lang="zh">在不支持 MCP 或搭配轻量化模型的终端 Agent 中，直接通过 JSON 文件调用对等 CLI（Windows PowerShell 建议写入 <code>inputs.json</code> 文件传参，避免引号转义丢失）：</span><span data-lang="en">In terminal-only agents without MCP, call the identical CLI using JSON input files (recommended on Windows PowerShell to avoid quote-stripping):</span></p>
-          <pre><code>python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" schema coupled_laser_scan
-python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" study coupled_laser_scan inputs.json --output ./out
-python "%LOCALAPPDATA%\BeamWeft\AgentToolkit\launch.py" render ./out --kind overlay --measured-csv exp.csv</code></pre>
+          <pre><code>py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" schema coupled_laser_scan
+py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" study coupled_laser_scan inputs.json --output ./out
+py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" render ./out --kind overlay --measured-csv exp.csv</code></pre>
         </div>
       </div>
 
