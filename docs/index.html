@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BeamWeft 技术文档与手册 · Documentation Center (v1.9.9)</title>
-  <meta name="description" content="BeamWeft v1.9.9 官方技术文档与用户手册：涵盖新手快速开始、自由实验台操作指南、多级整机系统链、物理符号约定、65 项确定性求解器参考手册、MCP/CLI 工具箱与排障指南。">
+  <title>BeamWeft 技术文档与手册 · Documentation Center (v2.0.0)</title>
+  <meta name="description" content="BeamWeft v2.0.0 官方技术文档与用户手册：涵盖新手快速开始、自由实验台操作指南、多级整机系统链、物理符号约定、65 项确定性求解器参考手册、MCP/CLI 工具箱与排障指南。">
   <link rel="canonical" href="https://beamweft.com/docs/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -19,29 +19,26 @@
       <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/">BeamWeft</a> <span>/</span> <span data-lang="zh">技术文档</span><span data-lang="en">Documentation</span></nav>
 
       <h1><span data-lang="zh">BeamWeft 技术文档</span><span data-lang="en">BeamWeft Documentation</span></h1>
-      <p class="docs-lead">
-        <span data-lang="zh">BeamWeft v1.9.9 的操作手册、物理模型约定、65 项确定性求解器参考以及 MCP/CLI 编程接口文档。桌面工作台与独立 AI 工具箱共享同一套双精度物理内核，所有计算均在本地离线执行。</span>
-        <span data-lang="en">User guides, optical sign conventions, reference documentation for all 65 deterministic physics solvers, and MCP/CLI integration guides for BeamWeft v1.9.9. Desktop Workbench and Agent Toolkit share the same double-precision physics kernel and execute locally offline.</span>
-      </p>
+      <p class="docs-lead"><span data-lang="zh">BeamWeft 2.0.0 使用手册。学习独立谐振腔、多级整机、工作区和 Weft Agent，并按输入和单位查找 65 项物理方法。</span><span data-lang="en">BeamWeft 2.0.0 guides to resonators, multi-stage systems, project folders and Weft Agent, plus input fields and units for 65 physics studies.</span></p>
 
       <h2 id="start-by-task"><span data-lang="zh">按任务选择入口</span><span data-lang="en">Start by Task</span></h2>
       <div class="doc-grid-3">
         <a class="doc-card" href="/docs/quickstart/">
           <span class="doc-card-tag">GET STARTED</span>
           <h3><span data-lang="zh">首次使用：搭建第一个谐振腔</span><span data-lang="en">First Model: Two-Mirror Cavity</span></h3>
-          <p><span data-lang="zh">安装桌面版，加载内置平–凹腔模板，用属性滑轨与一维扫描观测束宽和稳区变化，保存并导出工程文件。</span><span data-lang="en">Install the desktop app, load a plano-concave resonator, tune lengths with scrub sliders and 1D sweeps, and export a project file.</span></p>
+          <p><span data-lang="zh">安装桌面版，打开钛宝石四镜 Z 形腔，检查两轴稳定性和束腰，保存与导出工程。</span><span data-lang="en">Install BeamWeft, open the Ti:sapphire Z cavity, check stability and waists on both axes, then save and export the project.</span></p>
           <span class="doc-card-foot"><span data-lang="zh">快速开始 →</span><span data-lang="en">Open Quickstart →</span></span>
         </a>
         <a class="doc-card" href="/docs/tutorials/">
           <span class="doc-card-tag">TUTORIALS</span>
           <h3><span data-lang="zh">实验对拍与复杂激光系统</span><span data-lang="en">Measured Data &amp; Complex Lasers</span></h3>
-          <p><span data-lang="zh">导入实测 CSV 拟合阈值与 M²，分析相机光斑图，或搭建端泵热腔、紫外三倍频与飞秒光栅 CPA 级联系统。</span><span data-lang="en">Fit measured power/caustic CSVs, compute camera D4σ moments, or build end-pumped thermal cavities, UV THG cascades, and grating CPA.</span></p>
+          <p><span data-lang="zh">使用实测 CSV 或相机图像，检查热腔稳定性、4f 中继倍率与飞秒脉冲压缩。</span><span data-lang="en">Work with measured CSVs or camera images and investigate hot cavity stability, 4f relay magnification and pulse compression.</span></p>
           <span class="doc-card-foot"><span data-lang="zh">查看 7 篇教程 →</span><span data-lang="en">View 7 Tutorials →</span></span>
         </a>
         <a class="doc-card" href="/docs/agent-toolkit/">
           <span class="doc-card-tag">MCP &amp; CLI</span>
-          <h3><span data-lang="zh">接入 AI Agent（MCP / CLI）</span><span data-lang="en">Connect AI Agents (MCP / CLI)</span></h3>
-          <p><span data-lang="zh">通过 12 项 MCP 工具或命令行将 65 项求解器接入 Claude Code、Codex、Antigravity 与 WorkBuddy，输出可编辑 .beamweft。</span><span data-lang="en">Expose all 65 solvers to Claude Code, Codex, Antigravity, or WorkBuddy via 12 MCP tools or CLI, exporting editable .beamweft files.</span></p>
+          <h3><span data-lang="zh">Weft Agent 与外部工具箱</span><span data-lang="en">Weft Agent & external tools</span></h3>
+          <p><span data-lang="zh">在桌面工作区读取资料、补充要求并核对计算。外部助手可通过 MCP 或 CLI 调用同一套求解器。</span><span data-lang="en">Use project files, steer a run and inspect results. External assistants can call the same solvers through MCP or the CLI.</span></p>
           <span class="doc-card-foot"><span data-lang="zh">工具箱手册 →</span><span data-lang="en">Agent &amp; MCP Guide →</span></span>
         </a>
       </div>
@@ -51,12 +48,12 @@
         <a class="doc-card" href="/docs/bench-guide/">
           <span class="doc-card-tag">USER GUIDE · 01</span>
           <h3><span data-lang="zh">自由实验台手册</span><span data-lang="en">Free Optical Bench Guide</span></h3>
-          <p><span data-lang="zh">单程、驻波、环形与 2D 端口网络光路；27 类元件与模板；滑轨、旁路、组件库、方案分叉、库存绑定与导出中心。</span><span data-lang="en">Single-pass, standing-wave, ring, and 2D port-network layouts; 27 optics, scrubbers, bypass, variants, stock binding, and exports.</span></p>
+          <p><span data-lang="zh">建立单程、驻波或环形光路，编辑元件参数，比较不同方案，绑定库存并导出。</span><span data-lang="en">Build single-pass, standing-wave or ring paths, adjust optics, compare variants and link items to inventory.</span></p>
         </a>
         <a class="doc-card" href="/docs/multistage-chain/">
           <span class="doc-card-tag">USER GUIDE · 02</span>
           <h3><span data-lang="zh">多级整机系统链（SystemChain）</span><span data-lang="en">Multi-Stage SystemChain</span></h3>
-          <p><span data-lang="zh">将振荡源、MOPA 放大、SHG/THG/拉曼频率转换、色散压缩与远场接收面按强类型端口拓扑级联，并查看光路图与接线图。</span><span data-lang="en">Connect oscillator, MOPA, SHG/THG/Raman, dispersion compressor, and receiver stages via typed ports across optical and wiring views.</span></p>
+          <p><span data-lang="zh">跟随 940 nm 泵浦、1030 nm 热腔及 4f 中继，检查各级之间的连接与参考面。</span><span data-lang="en">Follow the 940 nm pump, 1030 nm hot cavity and 4f relay. Check the connections and reference planes between stages.</span></p>
         </a>
         <a class="doc-card" href="/docs/physics-conventions/">
           <span class="doc-card-tag">CONCEPTS &amp; CONVENTIONS</span>
@@ -76,7 +73,7 @@
         <a class="doc-card" href="/docs/architecture/">
           <span class="doc-card-tag">PLATFORM · SOURCE MAP</span>
           <h3><span data-lang="zh">系统架构与源码结构</span><span data-lang="en">Architecture &amp; Source Map</span></h3>
-          <p><span data-lang="zh">了解共享确定性物理内核、内置 ReAct Agent Harness、Toolkit 零胶水封装、.beamweft 工件格式与完整目录地图（附 PDF 白皮书）。</span><span data-lang="en">Inspect the shared deterministic physics kernel, built-in ReAct harness, Toolkit zero-glue layer, .beamweft format, and PDF whitepaper.</span></p>
+          <p><span data-lang="zh">了解物理引擎、Weft Agent、独立工具箱和 .beamweft 工程文件的数据流。</span><span data-lang="en">Follow data between the physics engine, Weft Agent, the standalone toolkit and .beamweft project files.</span></p>
         </a>
       </div>
 
@@ -131,7 +128,7 @@
           <a href="/kb/"><span data-lang="zh">激光工程深度算例百科 (/kb/)</span><span data-lang="en">Worked Case Notes (/kb/)</span></a>
           <a href="/benchmarks/"><span data-lang="zh">独立物理精度基准 (/benchmarks/)</span><span data-lang="en">Verification Benchmarks (/benchmarks/)</span></a>
           <a href="/tools/"><span data-lang="zh">浏览器免费在线计算器 (/tools/)</span><span data-lang="en">Online Calculators (/tools/)</span></a>
-          <a href="/docs/changelog/"><span data-lang="zh">v1.9.9 更新日志</span><span data-lang="en">v1.9.9 Release Notes</span></a>
+          <a href="/docs/changelog/"><span data-lang="zh">v2.0.0 更新日志</span><span data-lang="en">v2.0.0 Release Notes</span></a>
         </div>
       </section>
     </article>

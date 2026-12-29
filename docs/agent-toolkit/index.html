@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>内置 Agent 与 MCP/CLI 工具箱手册 · BeamWeft 文档</title>
-  <meta name="description" content="BeamWeft 双轨 AI Agent 接入指南：桌面端内置 ReAct Agent 抽屉与防幻觉护栏，以及 BeamWeft-toolkit 12 项 MCP 工具 / 13 条 CLI 命令接入 Claude Code、Codex、Antigravity 与 WorkBuddy。">
+  <title>Weft Agent 与 MCP/CLI 工具箱手册 · BeamWeft 文档</title>
+  <meta name="description" content="Weft Agent 在工程工作区读取资料、运行仿真并复核结果。外部助手可通过独立工具箱接入 12 项 MCP 工具与 13 条 CLI 命令。">
   <link rel="canonical" href="https://beamweft.com/docs/agent-toolkit/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -18,15 +18,12 @@
     <article class="docs-article">
       <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/">BeamWeft</a> <span>/</span> <a href="/docs/"><span data-lang="zh">技术文档</span><span data-lang="en">Docs</span></a> <span>/</span> <span data-lang="zh">Agent 与 MCP/CLI</span><span data-lang="en">Agent &amp; MCP/CLI</span></nav>
 
-      <h1><span data-lang="zh">内置 Agent 与 MCP/CLI 工具箱手册</span><span data-lang="en">Built-in Agent &amp; MCP/CLI Toolkit</span></h1>
-      <p class="docs-lead">
-        <span data-lang="zh">BeamWeft 提供两套共享同一物理内核的 Agent 接口：桌面端内置交互式 Agent 抽屉，以及面向外部编程智能体的独立零胶水工具箱（<code>BeamWeft-toolkit</code>，12 项 MCP 工具与 13 条 CLI 命令 1:1 对等）。</span>
-        <span data-lang="en">BeamWeft exposes two Agent harnesses backed by the same physics kernel: the built-in desktop Agent drawer and the standalone BeamWeft-toolkit (12 MCP tools with 1:1 CLI parity).</span>
-      </p>
+      <h1><span data-lang="zh">Weft Agent 与 MCP/CLI 工具箱手册</span><span data-lang="en">Weft Agent &amp; MCP/CLI Toolkit</span></h1>
+      <p class="docs-lead"><span data-lang="zh">在工作台右侧使用 <a href="#desktop-agent">Weft Agent</a>，可以结合项目资料设计、计算和复核。若已有编程助手，可单独安装工具箱，通过 MCP 或 CLI 调用同一套求解器。</span><span data-lang="en">Use <a href="#desktop-agent">Weft Agent</a> in the right panel to design, simulate and review a system with your project files. To work in an external assistant, install the toolkit and call the same solvers through MCP or the CLI.</span></p>
 
       <h2 id="install-toolkit"><span data-lang="zh">1. 安装 BeamWeft-toolkit 并接入外部 Agent</span><span data-lang="en">1. Install &amp; Connect BeamWeft-toolkit</span></h2>
-      <p><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">BeamWeft 1.9.9 发布页下载 Agent Toolkit 0.3.1</a>。安装包 <code>BeamWeft-Agent.pyz</code> 包含 1.9.9 版引擎。运行前请比对 SHA-256。</span><span data-lang="en"><a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">Download Agent Toolkit 0.3.1</a> from BeamWeft release 1.9.9. The installer <code>BeamWeft-Agent.pyz</code> includes engine 1.9.9. Verify the SHA-256 value before running it.</span></p>
-      <pre><code>570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb4428b</code></pre>
+      <p><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Agent.pyz">BeamWeft 2.0.0 发布页下载 Agent Toolkit 0.3.2</a>。安装包 <code>BeamWeft-Agent.pyz</code> 包含 2.0.0 版引擎。运行前请比对 SHA-256。</span><span data-lang="en"><a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Agent.pyz">Download Agent Toolkit 0.3.2</a> from BeamWeft release 2.0.0. The installer <code>BeamWeft-Agent.pyz</code> includes engine 2.0.0. Verify the SHA-256 value before running it.</span></p>
+      <pre><code>ddf0e6885ee02478f8229d860464e6a7cc9317e268720332672c289e229ca839</code></pre>
       <p><span data-lang="zh">以下示例使用 Windows PowerShell 和 Python 3.11 或更高版本。如需自动配置宿主，请使用<a href="/skills/beamweft-agent-toolkit/">对应宿主的安装命令</a>。</span><span data-lang="en">These examples use Windows PowerShell and Python 3.11 or later. See the <a href="/skills/beamweft-agent-toolkit/">host-specific setup commands</a> for automatic configuration.</span></p>
 
       <div class="doc-tabs">
@@ -37,7 +34,7 @@
           <button type="button" role="tab" aria-selected="false">WorkBuddy / 终端 CLI</button>
         </div>
         <div class="doc-tabpanel" role="tabpanel">
-          <pre><code>if ((Get-FileHash .\BeamWeft-Agent.pyz -Algorithm SHA256).Hash -ne '570c30701fd5c8a9c224a82527fd1cd368ed2ad97d49bbdc7647567c4cb4428b') { throw 'SHA-256 mismatch' }
+          <pre><code>if ((Get-FileHash .\BeamWeft-Agent.pyz -Algorithm SHA256).Hash -ne 'ddf0e6885ee02478f8229d860464e6a7cc9317e268720332672c289e229ca839') { throw 'SHA-256 mismatch' }
 py -3 .\BeamWeft-Agent.pyz --agent other
 
 # 核验引擎版本与 65 项求解器就绪状态
@@ -117,13 +114,15 @@ python launch.py matrix sweep.json --output ./sweep_out
 # 将单次扫描结果与实验功率计 CSV 直接叠加并输出 RMSE / R²
 python launch.py render ./study_out --kind overlay --measured-csv lab_power_mw.csv --theme light</code></pre>
 
-      <h2 id="desktop-agent"><span data-lang="zh">4. 桌面端内置 Agent 抽屉与安全护栏</span><span data-lang="en">4. Built-in Desktop Agent Drawer &amp; Guardrails</span></h2>
-      <ul>
-        <li><strong><span data-lang="zh">配置方式</span><span data-lang="en">Provider setup</span></strong>：<span data-lang="zh">在桌面端顶部菜单 <strong>设置 → 模型设置</strong> 中配置 OpenAI / Anthropic / OpenAI-Compatible API Key 或本机 Codex CLI；留空时系统以纯离线物理工作台模式运行。</span><span data-lang="en">Configure OpenAI, Anthropic, OpenAI-Compatible API keys, or local Codex CLI under <strong>Settings → Model Settings</strong>. Leave empty for pure offline physics mode.</span></li>
-        <li><strong><span data-lang="zh">显式上下文绑定</span><span data-lang="en">Explicit context references</span></strong>：<span data-lang="zh">在画布选中元件、附件或历史记录后点击「引用所选元件问 Agent」，工具调用会严格绑定当前 <code>revision_id</code> 与 <code>attachment_ids</code>。</span><span data-lang="en">Select elements, revisions, or attachments to bind exact <code>revision_id</code> and <code>attachment_ids</code> into the Agent turn.</span></li>
-        <li><strong><span data-lang="zh">主机侧防幻觉与写保护</span><span data-lang="en">Host-side verification &amp; write guards</span></strong>：<span data-lang="zh">内置 Agent 在有界 24 轮 / 48 次工具预算内运行，所有数值必须引用真实成功的 <code>tool_call_id</code>；主机代码 <code>validate_finish()</code> 自动校验工具状态并对未完成/失败计算保守降级，且模型提出的新光路先作为独立草稿分叉保存，经用户审阅确认后才采纳写入主工程。</span><span data-lang="en">Bounded to 24 rounds / 48 tool calls; <code>validate_finish()</code> verifies cited <code>tool_call_id</code> statuses and conservatively downgrades incomplete claims. Model-proposed layouts are saved as separate draft variants pending user adoption.</span></li>
-      </ul>
-
+      <h2 id="desktop-agent"><span data-lang="zh">4. 在项目工作区使用 Weft Agent</span><span data-lang="en">4. Use Weft Agent with a project folder</span></h2>
+      <p><span data-lang="zh">点右侧 Weft Agent 头像，选择模型服务或 Codex exec。在工作区启用项目文件夹，放入论文或测量数据，也可从工程归档复制。外部模型可能收到与任务相关的材料。</span><span data-lang="en">Click the Weft Agent avatar on the right and choose a model provider or Codex exec. Enable the project folder to add papers, measurements or files from the archive. External model providers may receive the materials used in a task.</span></p>
+      <div class="admon"><p><span data-lang="zh">“帮我跑一下，看看光过了后面这两片镜子，光斑变大了还是变小了？”</span><span data-lang="en">“Can you run this and see if the spot gets bigger or smaller after those last two lenses?”</span></p></div>
+      <figure class="doc-figure">
+        <img src="/assets/workbench-2/weft-agent.png" alt="Weft Agent · Yb:YAG" loading="lazy" decoding="async">
+        <figcaption><span data-lang="zh">Weft Agent 跑完整套光路后，发现光斑大小基本不变。它比较了中继入口和第二片透镜后 100 mm 的观察面。两处的切向半径都是 0.4171 mm，弧矢半径都是 0.4438 mm。 图中的 3.579 nJ 对应连续输出的 1 ns 取样窗。</span><span data-lang="en">Weft Agent ran the full system and found that the spot size was essentially unchanged. It compared the relay entrance with the observation plane 100 mm beyond the second lens. Both planes gave a tangential radius of 0.4171 mm and a sagittal radius of 0.4438 mm. The 3.579 nJ readout integrates 1 ns of continuous output.</span></figcaption>
+      </figure>
+      <p><span data-lang="zh">执行期间可用<strong>补充本轮</strong>加入新要求，再展开记录核对输入和输出。需要交给同事的资料，请在导出工程前先归档。</span><span data-lang="en">Use <strong>Steer</strong> to add instructions during execution. Review the recorded inputs and outputs. Archive the files you want to share before exporting the project.</span></p>
+      <p><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download><span data-lang="zh">下载 1030 nm Yb:YAG 整机</span><span data-lang="en">Download the 1030 nm Yb:YAG system</span></a></p>
       <h2 id="handoff"><span data-lang="zh">5. Toolkit 与桌面端双向 <code>.beamweft</code> 接力</span><span data-lang="en">5. Round-Trip <code>.beamweft</code> Handoff</span></h2>
       <p><span data-lang="zh">Toolkit 每次执行 <code>run</code>、<code>study</code>（含 <code>coupled_laser_scan</code> 与 <code>fiber_pump_imaging</code>）或 <code>chain</code> 时，均会在输出目录生成 <code>project.beamweft</code>。双击该文件（或在桌面端点击 <strong>打开工程文件…</strong>）即可在自由实验台或多级整机画布中交互拖动微调；修改后点击 <strong>保存工程文件</strong>，外部 Agent 再通过 <code>beamweft_inspect_package</code> 读回继续批量扫参或验证。</span><span data-lang="en">Every Toolkit <code>run</code>, <code>study</code>, or <code>chain</code> writes an editable <code>project.beamweft</code>. Open it in BeamWeft Desktop to fine-tune interactively, save a new <code>.beamweft</code>, and inspect it again with <code>beamweft_inspect_package</code>.</span></p>
     </article>

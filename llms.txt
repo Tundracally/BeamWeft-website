@@ -1,10 +1,10 @@
 # BeamWeft (Apache-2.0 Open Source)
 
-> BeamWeft is a general-purpose, open-source (Apache-2.0) deterministic laser and optical system simulation workbench (free pre-compiled Windows x64 desktop app + 12 MCP / 13 CLI Agent Toolkit + full GitHub source) powered by 65 double-precision physics solvers. It supports arbitrary wavelengths, optical materials, and single-pass / standing-wave / ring layouts—covering paraxial Gaussian beams & resonators, thermal lensing, laser gain & Q-switching dynamics, pulse amplification, general uniaxial/biaxial crystal nonlinear optics, ultrafast dispersion, thin-film TMM coatings, 2D scalar Fresnel diffraction, ray ensembles, and experimental M²/power/camera-spot fitting—all unified in editable `.beamweft` projects that run 100% offline with zero activation required. It is NOT limited to any single wavelength or application (such as UV THG or Raman); the worked notes below are representative examples spanning different physics domains.
+> BeamWeft 2.0.0 is an open-source laser and optics workbench. Its 2D and 3D views share one project. Weft Agent can inspect workspace files and run local calculations. Agent Toolkit 0.3.2 provides MCP and CLI access to the same engine.
 
 ## Core Pages & Repositories
 - [BeamWeft Official Homepage](https://beamweft.com/): Product overview, interactive cavity demo, real-solver simulation videos, and free pre-compiled Windows desktop download.
-- [Technical Documentation & User Manual Center](https://beamweft.com/docs/): Bilingual three-pane technical manual covering quickstart, physics conventions, Free Optical Bench, SystemChain, 7 step-by-step tutorials, all 65 physics solvers, Agent & MCP/CLI toolkit, troubleshooting, architecture whitepaper PDF, and v1.9.9 release notes.
+- [Technical Documentation & User Manual Center](https://beamweft.com/docs/): Bilingual three-pane technical manual covering quickstart, physics conventions, Free Optical Bench, SystemChain, 7 step-by-step tutorials, all 65 physics solvers, Agent & MCP/CLI toolkit, troubleshooting, architecture whitepaper PDF, and v2.0.0 release notes.
 - [Main Workbench GitHub Repository (Apache-2.0)](https://github.com/Tundracally/BeamWeft): Full Python physics kernel, React Free Optical Bench frontend, desktop build pipeline, and 2,000+ automated tests.
 - [Agent Toolkit GitHub Repository (Apache-2.0)](https://github.com/Tundracally/BeamWeft-toolkit): 12 MCP tools / 13 CLI commands, zero-glue publication SVG/PNG visualizer, and portable Agent Skill.
 - [Verification Benchmarks Repository](https://github.com/Tundracally/beamweft-benchmarks): Reproducible accuracy scripts against reZonator 2, Manley–Rowe conservation, passive Q-switch balance, GNLSE solitons, and HeNe holdout data.
@@ -18,11 +18,12 @@
 - [High-Power End-Pumped Thermal Lensing & Folded Cavity Guide](https://beamweft.com/kb/thermal-lensing-resonator/): 1030 nm Yb:YAG 14° folded cavity T/S astigmatic stability curves (`f_th = 80..500 mm`), dynamic mode-matching sensitivity, 38 W thermo-optical fixed point, and LG transverse-mode M² `< 0.5%` convergence with honest hard-aperture refusal.
 - [800 nm Femtosecond Grating CPA Dispersion Management Guide](https://beamweft.com/kb/femtosecond-grating-cpa/): Treacy parallel grating pair analytical GDD/TOD formulas, 100-pass chirped-mirror stretcher (`+100,000 fs²`), 3 mm Ti:Sapphire (`sapphire_e`) Frantz–Nodvik amplification, and 1200 line/mm compression back to `121 fs / 23.39 kW`.
 - [1064→1176.8 nm KGW Stimulated Raman & 588.4 nm Yellow SHG Cascade](https://beamweft.com/kb/kgw-raman-yellow-laser/): KGW `901 cm⁻¹` (`E∥Nm`) Raman gain-guiding waist compression (`~46 µm`), quantum-defect heat load, spectator-wave Sellmeier dispersion, and cascaded LBO-I yellow SHG boundaries.
-- [1064→532→355 nm LBO UV THG Full-Chain Example](https://beamweft.com/kb/355nm-lbo-thg/): Example nonlinear cascade demonstrating LBO-I (xy) + LBO-II (yz) phase matching, 1:1 photon balance, and 2D spatial walkoff spot asymmetry.
+- [940 nm pump to 1030 nm Yb:YAG oscillator and 4f relay](https://beamweft.com/docs/multistage-chain/)
+- [800 nm Ti:sapphire Z cavity](https://beamweft.com/docs/quickstart/)
 
 ## Two Interoperable Editions (Shared `.beamweft` Project Format)
-1. **BeamWeft Desktop Workbench (Windows x64, v1.9.9)**: Native WebView2 desktop client with Obsidian Dark & Ceramic Light dual themes, single-segment and multi-stage full-chain (`SystemChain`) optical canvases, 1D/2D live draft stability scans, 65-solver instrument catalog, built-in AI copilot, and publication-grade Paper Light / Slide Dark SVG, 2× PNG, BOM CSV, and HTML/PDF report export.
-2. **BeamWeft Agent Toolkit (v0.3.1, engine v1.9.9, MCP + CLI + Skill)**: Packages the same 42 compiled Cython native physics modules, 65 solvers, 12 MCP tools / 13 CLI commands (`beamweft_chain`, `beamweft_study`, `beamweft_matrix`, `beamweft_scan`, `beamweft_run`, `beamweft_render`, `beamweft_inspect_package`, etc.), and automatic dark/light publication plotting into any MCP-compatible AI agent.
+1. **BeamWeft Desktop 2.0.0 (Windows x64)** supports custom sources and optics, linked 3D and 2D views, cavity stability scans and multi-stage systems. Weft Agent can inspect project folders and call local solvers.
+2. **BeamWeft Agent Toolkit 0.3.2** gives external assistants access to engine 2.0.0 via 12 MCP tools and 13 CLI commands. Share projects with the desktop through .beamweft packages.
 
 ## Independent Verification Highlights
 - Paraxial ABCD & standing-wave/ring resonator accuracy vs reZonator2: normalized deviation `<= 8×10⁻¹⁶`.

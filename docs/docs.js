@@ -30,7 +30,7 @@
       zh: '参考与接口 · Reference', en: 'Reference',
       items: [
         { href: '/docs/solvers/', zh: '确定性物理求解器目录', en: 'Physics Solvers Reference', count: '65' },
-        { href: '/docs/agent-toolkit/', zh: '内置 Agent 与 MCP/CLI 工具箱', en: 'Agent & MCP/CLI Toolkit', count: '12' },
+        { href: '/docs/agent-toolkit/', zh: 'Weft Agent 与工具箱', en: 'Weft Agent & Toolkit', count: '12' },
         { href: '/docs/troubleshooting/', zh: '常见报错与排障指南', en: 'Troubleshooting & FAQ' },
       ],
     },
@@ -38,7 +38,7 @@
       zh: '架构与版本 · Platform', en: 'Platform',
       items: [
         { href: '/docs/architecture/', zh: '系统架构与源码结构', en: 'Architecture & Source Map' },
-        { href: '/docs/changelog/', zh: '版本更新日志', en: 'Release Notes (v1.9.9)' },
+        { href: '/docs/changelog/', zh: '版本更新日志', en: 'Release Notes (v2.0.0)' },
       ],
     },
   ];
@@ -107,7 +107,7 @@
           <div class="docs-header-in">
             <button type="button" class="docs-ctrl-btn docs-menu-btn" id="docs-menu-btn" aria-label="Toggle navigation">☰</button>
             <a class="docs-brand" href="/"><img src="/assets/icon-192.png" alt="BeamWeft" width="26" height="26"><span>BeamWeft</span></a>
-            <a class="docs-ver-badge" href="/docs/changelog/">v1.9.9</a>
+            <a class="docs-ver-badge" href="/docs/changelog/">v2.0.0</a>
             <nav class="docs-topnav" aria-label="Site navigation">
               <a href="/" data-t="navHome"></a>
               <a href="/docs/" aria-current="page" data-t="navDocs"></a>

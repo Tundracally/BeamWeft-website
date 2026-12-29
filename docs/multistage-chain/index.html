@@ -31,30 +31,22 @@
           <tbody>
             <tr><td><span data-lang="zh">单段光束整形、单腔冷腔模式、1D/2D 稳区扫参、泵浦耦合模式匹配</span><span data-lang="en">Single-pass beam shaping, cold cavity eigenmodes, 1D/2D stability scans, pump mode matching</span></td><td><strong><span data-lang="zh">自由实验台</span><span data-lang="en">Free Optical Bench</span></strong></td></tr>
             <tr><td><span data-lang="zh">单腔热透镜、调 Q 输出、单次相位匹配、单个薄膜或实测 CSV/图像拟合</span><span data-lang="en">Single thermal cavity scan, rate equations, phase matching, TMM stack, CSV/image fitting</span></td><td><strong><span data-lang="zh">物理计算（65 项研究）</span><span data-lang="en">Solvers (65 Studies)</span></strong></td></tr>
-            <tr><td><span data-lang="zh">跨波长或多物理级联（如 1064 nm 振荡源 → MOPA → 532 nm SHG → 355 nm THG → 接收面光斑）</span><span data-lang="en">Cross-wavelength or multi-physics cascades (e.g., 1064 nm oscillator → MOPA → SHG → THG → receiver spot)</span></td><td><strong><span data-lang="zh">多级整机（SystemChain）</span><span data-lang="en">Multi-Stage SystemChain</span></strong></td></tr>
+            <tr><td><span data-lang="zh">泵浦、热腔、近场监测和中继成像等多段耦合</span><span data-lang="en">Coupled stages such as pump imaging, a hot cavity, near-field monitoring and relay optics</span></td><td><span data-lang="zh">多级整机</span><span data-lang="en">Multi-stage system</span></td></tr>
           </tbody>
         </table>
       </div>
 
-      <h2 id="building-a-chain"><span data-lang="zh">2. 搭建多级整机的两种起点</span><span data-lang="en">2. Starting a Multi-Stage Chain</span></h2>
+      <h2 id="building-a-chain"><span data-lang="zh">2. 组装与检查多级整机</span><span data-lang="en">2. Assemble and inspect the system</span></h2>
       <ol>
-        <li><strong><span data-lang="zh">使用功能级一键追加</span><span data-lang="en">Append functional stages</span></strong>：<span data-lang="zh">在顶部切换至 <strong>多级整机</strong>，通过工具栏 <strong>＋ 添加功能级</strong> 依次选择 <code>振荡源</code>、<code>MOPA 放大级</code>、<code>频率转换级</code>、<code>色散压缩级</code> 或 <code>准直探测级</code>。系统自动生成对应光路段、物理计算节点、相位匹配晶体参数与上下游端口连线。</span><span data-lang="en">Switch to <strong>Multi-stage</strong> and use <strong>+ Add stage</strong> to append Oscillator, MOPA Amplifier, Frequency Converter, Pulse Compressor, or Delivery/Receiver stages with pre-wired ports.</span></li>
-        <li><strong><span data-lang="zh">从自由实验台晋升第 1 级</span><span data-lang="en">Promote the Free Optical Bench</span></strong>：<span data-lang="zh">在自由实验台点击 <strong>▶ 多级链路</strong>（或在空白整机页点击 <strong>导入当前自由实验台作为第 1 级</strong>），将当前顺序光路直接作为整机首段，再向后追加其他功能级。</span><span data-lang="en">Click <strong>Multi-Stage</strong> on the bench toolbar (or <strong>Import Free Bench as Stage 1</strong>) to promote an existing bench layout into Stage 1.</span></li>
+        <li><span data-lang="zh"><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download><span data-lang="zh">下载 1030 nm Yb:YAG 整机</span><span data-lang="en">Download the 1030 nm Yb:YAG system</span></a>。在桌面端选择<strong>文件</strong>打开工程，查看多级链路。也可新建工程，用<strong>添加功能级</strong>建立各段。</span><span data-lang="en"><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download><span data-lang="zh">下载 1030 nm Yb:YAG 整机</span><span data-lang="en">Download the 1030 nm Yb:YAG system</span></a>. Open the project from the <strong>File</strong> menu. To begin from scratch, create a project and use <strong>Add stage</strong> to assemble the stages.</span></li>
+        <li><span data-lang="zh">泵浦段为 940 nm、35 W 的等效高斯光束，经两片透镜进入 Yb:YAG。每片功率透过率设为 99.5%，晶体入射泵浦功率约为 34.65 W。</span><span data-lang="en">A 940 nm, 35 W Gaussian pump passes through two lenses into Yb:YAG. With each lens set to 99.5% power transmission, about 34.65 W reaches the crystal.</span></li>
+        <li><span data-lang="zh">切到 3D 检查 V 形腔折叠方向，再切到 2D 检查 1030 nm 输出、近场监测和 4f 中继像面。</span><span data-lang="en">Inspect the V-fold orientation in 3D. Return to 2D to check the 1030 nm output, near-field monitor and 4f relay image plane.</span></li>
       </ol>
-
-      <div class="admon">
-        <div class="admon-title"><span data-lang="zh">v1.9.9 自动级联行为 · SHG 后追加 THG</span><span data-lang="en">v1.9.9 Default · Chained SHG to THG</span></div>
-        <p><span data-lang="zh">在 1064 nm 振荡源后首次追加 <strong>频率转换级</strong> 默认配置为 532 nm 倍频（SHG）；紧接着第二次点击追加 <strong>频率转换级</strong> 时，系统自动识别上游残余 1064 nm 基频通道与 532 nm 倍频通道，配置为 <code>1064 + 532 → 354.67 nm</code> 三倍频和频（THG），无需手动改写通道标识。</span><span data-lang="en">Appending a second <strong>Frequency converter</strong> stage directly after a 532 nm SHG stage automatically configures <code>1064 + 532 → 354.67 nm</code> THG sum-frequency mixing using the residual fundamental channel.</span></p>
-      </div>
-
       <figure class="doc-figure">
-        <img src="/docs/assets/chain-shg-thg-355nm-light.png" alt="BeamWeft 多级整机 1064 → 532 → 354.67 nm 三倍频全链路计算完成状态">
-        <figcaption>
-          <span data-lang="zh">图 1：1064 nm 振荡源 → 532 nm SHG → 354.67 nm THG 全链路执行完成回执（7 个节点全部完成，画布同步绘制红外/绿光/紫外包络与横向场复算状态）。</span>
-          <span data-lang="en">Figure 1: Completed 1064 → 532 → 354.67 nm THG multi-stage chain showing all 7 stages completed and multi-wavelength transverse envelopes.</span>
-        </figcaption>
+        <img src="/assets/workbench-2/system-2d.png" alt="Yb:YAG · 940 nm pump and 1030 nm 4f relay" loading="lazy" decoding="async">
+        <figcaption><span data-lang="zh">图中下方为泵浦支路，上方为谐振腔和中继。所示工况为连续波，顶部能量对应 1 ns 取样窗。</span><span data-lang="en">The lower path is the pump. The upper path contains the resonator and relay. In this continuous-wave example, the header energy covers a 1 ns sampling window.</span></figcaption>
       </figure>
-
+      <div class="admon"><p><span data-lang="zh">连续输出约 3.58 W。取样窗内能量约 3.58 nJ，不能当作激光单脉冲能量。</span><span data-lang="en">The simulated CW output is 3.58 W. The 3.58 nJ integral describes the sampling window and does not identify a laser pulse.</span></p></div>
       <h2 id="dual-views"><span data-lang="zh">3. 光路图与计算接线图双视图</span><span data-lang="en">3. Optical View vs. Calculation Wiring View</span></h2>
       <ul>
         <li><strong><span data-lang="zh">光路图（默认）</span><span data-lang="en">Optical layout (default)</span></strong>：<span data-lang="zh">按物理轴向比例展示各段光路、晶体、镜片与多波长束宽包络，支持 <code>Ctrl/⌘ + 滚轮</code> 缩放、拖空白平移与 <code>← / →</code> 微调所选元件。</span><span data-lang="en">Displays unfolded physical sections, elements, and multi-wavelength envelopes with zoom, pan, and arrow-key nudging.</span></li>
@@ -68,13 +60,6 @@
         <li><code>部分完成</code>（Partial）：<span data-lang="zh">上游节点已成功计算并落库，但有下游节点因缺参或上游未提供所需端口而失败或受阻；顶部琥珀色横幅会精确提示失败/受阻节点数，并自动展开底部结果页签列出具体报错原因。</span><span data-lang="en">Upstream stages succeeded while one or more downstream nodes failed or were blocked; the amber banner shows exact failed/blocked counts and opens the results dock.</span></li>
         <li><code>失败</code>（Failed）：<span data-lang="zh">存在阻断性图结构问题或首级求解失败。</span><span data-lang="en">Graph validation issue or root-stage failure.</span></li>
       </ul>
-      <figure class="doc-figure">
-        <img src="/docs/assets/chain-partial-diagnostic-dark.png" alt="多级整机部分完成告警横幅与失败节点徽章">
-        <figcaption>
-          <span data-lang="zh">图 2：将纯冷腔 ABCD 光路直接接入 MOPA 放大级时，因缺少时域功率波形输入，顶部准确提示「全链路部分完成（1 个节点失败/受阻）」并在结果区给出补充振荡源或手动填写波形的修复提示。</span>
-          <span data-lang="en">Figure 2: Partial execution banner and node failure badge when a passive ABCD section feeds an amplifier without a temporal waveform.</span>
-        </figcaption>
-      </figure>
 
       <h2 id="versioning-json"><span data-lang="zh">5. 版本回滚与 JSON / 命令行互通</span><span data-lang="en">5. Revision Rollback &amp; JSON / CLI Parity</span></h2>
       <p><span data-lang="zh">每次保存都会生成不可变系统修订号（<code>#id</code>），通过左上角版本下拉框可随时切回任意历史版本；在底部 <strong>保存、版本与导入导出</strong> 页签可导出或粘贴完整系统图 JSON，该 JSON 与命令行 <code>beamweft_chain</code> 格式完全兼容。</span><span data-lang="en">Each save creates an immutable system revision (<code>#id</code>) selectable from the top-left revision picker. Export or import complete graph JSON under <strong>Save, revisions &amp; JSON</strong>; the format is directly compatible with CLI/MCP <code>beamweft_chain</code>.</span></p>
@@ -82,7 +67,7 @@
       <section class="see-also">
         <h3>See Also</h3>
         <div class="see-also-links">
-          <a href="/docs/tutorials/#tut-thg"><span data-lang="zh">教程：1064→532→355 nm 紫外三倍频</span><span data-lang="en">Tutorial: 355 nm UV THG Cascade</span></a>
+          <a href="/docs/tutorials/#tut-relay"><span data-lang="zh">复核 4f 中继</span><span data-lang="en">Verify the 4f relay</span></a>
           <a href="/docs/agent-toolkit/#mcp-table"><span data-lang="zh">CLI / MCP: beamweft_chain</span><span data-lang="en">CLI / MCP: beamweft_chain</span></a>
           <a href="/kb/kgw-raman-yellow-laser/"><span data-lang="zh">算例：KGW 拉曼与黄光倍频级联</span><span data-lang="en">Case Note: KGW Raman Cascade</span></a>
         </div>

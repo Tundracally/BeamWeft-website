@@ -28,127 +28,83 @@ applyMotion();
 if (document.readyState !== 'complete') window.addEventListener('load', applyMotion, {once:true});
 
 const views = {
-  raman: {
-    video: './assets/demo-raman.mp4',
-    poster: './assets/demo-raman.webp',
-    caption: {
-      zh: '拉曼全链路 · 1064→1176.8 nm KGW 主动调 Q 热腔、受激拉曼转换与二维 Stokes 接收光斑',
-      en: 'Raman SystemChain · 1064→1176.8 nm KGW active Q-switched thermal cavity, SRS conversion & 2D Stokes spot',
-    },
-    alt: {
-      zh: '1064 到 1176.8 nm KGW 受激拉曼激光全链路多段光路、沿程光斑半径与接收面二维光斑动态演示',
-      en: '1064 to 1176.8 nm KGW stimulated Raman multi-stage optical schematic, beam envelope & 2D receiver spot demo',
-    },
-  },
-  thermal: {
-    video: './assets/demo-thermal.mp4',
-    poster: './assets/demo-thermal.webp',
-    caption: {
-      zh: '热透镜 2D 稳定区 · 1030 nm Yb:YAG 折叠热腔像散演化、双稳区参数图与输出光斑热漂移',
-      en: 'Thermal 2D Stability · 1030 nm Yb:YAG folded cavity T/S astigmatism, dual stability zones & thermal spot drift',
-    },
-    alt: {
-      zh: '1030 nm Yb:YAG 折叠热腔随热透镜焦距扫描的 T/S 像散光束包络与 2D 稳定区实时动态演示',
-      en: '1030 nm Yb:YAG folded thermal cavity scanning f_th with T/S beam envelopes and 2D stability map',
-    },
-  },
-  pulse: {
-    video: './assets/demo-pulse-tmm.mp4',
-    poster: './assets/demo-pulse-tmm.webp',
-    caption: {
-      zh: '调Q放大 × 镀膜 · 10 kHz 主动调 Q 速率方程与 Frantz–Nodvik 饱和放大 + 21 层介质膜 TMM 偏振分光',
-      en: 'Q-Switch × TMM · 10 kHz active Q-switch rate equations, Frantz–Nodvik amplification & 21-layer TMM s/p spectra',
-    },
-    alt: {
-      zh: '主动调 Q 脉冲放大波形演化与 21 层 Ta2O5/SiO2 介质膜随入射角扫描的 TMM s/p 偏振反射谱动态演示',
-      en: 'Active Q-switch pulse amplification waveform and 21-layer Ta2O5/SiO2 TMM s/p reflectance spectrum scan',
-    },
-  },
-  fresnel: {
-    video: './assets/demo-fresnel.mp4',
-    poster: './assets/demo-fresnel.webp',
-    caption: {
-      zh: '2D 菲涅耳衍射 · 515 nm 硬边圆孔 2D 标量 FFT 传播：近场衍射波纹 → 焦面艾里斑 → 远场旁瓣环',
-      en: '2D Fresnel FFT · 515 nm hard circular aperture propagation: near-field ripples → focal Airy disk → far-field rings',
-    },
-    alt: {
-      zh: '515 nm 硬边圆孔 2D 菲涅耳标量衍射沿程光强热图、横向截面与焦散包络动态演示',
-      en: '515 nm hard-aperture 2D Fresnel scalar diffraction intensity map, cross-section & caustic evolution',
-    },
-  },
+  'system-3d': [
+    '检查 940 nm 泵浦与 Yb:YAG 折叠腔。1030 nm 连续输出，顶部能量对应 1 ns 窗。',
+    'Inspect the 940 nm pump and 1030 nm Yb:YAG laser. CW energy is integrated over 1 ns.',
+  ],
+  'system-2d': [
+    '对照近场和 4f 中继像面。连续输出约 3.58 W，顶部能量按 1 ns 时间窗积分。',
+    'Compare the near field with the 4f image. CW output is 3.58 W. Header energy covers a 1 ns window.',
+  ],
+  cavity: [
+    '单独计算 800 nm 钛宝石四镜 Z 形腔的稳定性与束腰，无需搭建泵浦段。',
+    'Check stability and waist size in a four-mirror, 800 nm Ti:sapphire Z cavity without a pump model.',
+  ],
+  'weft-agent': [
+    "“帮我跑一下，看看光过了后面这两片镜子，光斑变大了还是变小了？”",
+    "“Can you run this and see if the spot gets bigger or smaller after those last two lenses?”",
+  ],
 };
-const viewCaption = v => t(v.caption.zh, v.caption.en);
-const viewAlt = v => t(v.alt.zh, v.alt.en);
 const buttons = [...document.querySelectorAll('[data-view]')];
-document.querySelector('.views').hidden = false;
-const video = document.querySelector('[data-work-video]');
+const image = document.querySelector('[data-work-image]');
 const caption = document.querySelector('[data-caption]');
+const sample = document.querySelector('[data-sample]');
 const full = document.querySelector('[data-enlarge]');
 const dialog = document.querySelector('.lightbox');
-const expandedVideo = dialog.querySelector('[data-light-video]');
-let active = views.thermal;
+const expanded = dialog.querySelector('[data-light-image]');
+let selected = buttons[0];
 
-function syncWorkVideo() {
-  if (!video) return;
-  if (document.documentElement.dataset.motion === 'off') {
-    video.pause();
-  } else {
-    video.play().catch(() => {});
+function syncView() {
+  const key = selected.dataset.view;
+  const text = t(...views[key]);
+  const source = './assets/workbench-2/' + key + '.png';
+  buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn === selected)));
+  if (image.getAttribute('src') !== source) image.src = source;
+  image.alt = text;
+  full.href = source;
+  full.setAttribute('aria-label', t('放大查看。', 'Expand. ') + text);
+  caption.textContent = text;
+  const resonator = key === 'cavity';
+  sample.href = './assets/workbench-2/' + (resonator ? 'Ti-Sapphire-800' : 'Yb-YAG-1030') + '.beamweft';
+  sample.textContent = resonator ? t('下载单腔工程 ↓', 'Download cavity ↓') : t('下载整机工程 ↓', 'Download system ↓');
+  if (dialog.open) {
+    expanded.src = source;
+    expanded.alt = text;
+    expanded.parentElement.href = source;
+    expanded.parentElement.title = t('打开原图', 'Open full resolution');
+    dialog.querySelector('[data-light-caption]').textContent = text;
   }
 }
 
-function syncViewCopy() {
-  if (video) video.setAttribute('aria-label', viewAlt(active));
-  full.setAttribute('aria-label', t('放大查看动态演示，', 'Expand live simulation demo: ') + viewCaption(active));
-  caption.textContent = viewCaption(active);
+function navigateView(event) {
+  if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const step = ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1;
+  selected = buttons[(buttons.indexOf(selected) + step + buttons.length) % buttons.length];
+  syncView();
+  if (!dialog.open) selected.focus();
 }
 
-function selectView(key) {
-  if (!views[key] || views[key] === active) return;
-  active = views[key];
-  buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.view === key)));
-  if (video) {
-    video.poster = active.poster;
-    video.src = active.video;
-    video.load();
-    syncWorkVideo();
-  }
-  full.href = active.video;
-  syncViewCopy();
-}
-window.addEventListener('beamweft:motion', syncWorkVideo);
+document.querySelector('.views').hidden = false;
 window.addEventListener('beamweft:lang', () => {
   applyMotion();
-  syncViewCopy();
+  syncView();
 });
-syncWorkVideo();
-syncViewCopy();
-
-for (const [index, button] of buttons.entries()) {
-  button.addEventListener('click', () => selectView(button.dataset.view));
-  button.addEventListener('keydown', event => {
-    if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
-    event.preventDefault();
-    const step = ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1;
-    const next = buttons[(index + step + buttons.length) % buttons.length];
-    next.focus();
-    next.click();
+syncView();
+for (const button of buttons) {
+  button.addEventListener('click', () => {
+    selected = button;
+    syncView();
   });
+  button.addEventListener('keydown', navigateView);
 }
 full.addEventListener('click', event => {
-  if (typeof dialog.showModal !== 'function' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  if (expandedVideo) {
-    expandedVideo.poster = active.poster;
-    expandedVideo.src = active.video;
-    expandedVideo.setAttribute('aria-label', viewAlt(active));
-    expandedVideo.load();
-    if (document.documentElement.dataset.motion !== 'off') expandedVideo.play().catch(() => {});
-  }
-  dialog.querySelector('p').textContent = viewCaption(active);
   dialog.showModal();
+  syncView();
 });
-dialog.addEventListener('close', () => { expandedVideo?.pause(); });
+dialog.addEventListener('keydown', navigateView);
 dialog.querySelector('button').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;

@@ -90,10 +90,6 @@
         <li><strong><span data-lang="zh">原因</span><span data-lang="en">Cause</span></strong>：<span data-lang="zh">BeamWeft 全部长度字段统一以毫米（<code>mm</code>）为基准单位（仅波长使用 <code>nm</code>，部分探针输出直径字段显式标注 <code>_um</code>）。将常见 <code>200 µm</code> 光斑直接填为 <code>200</code> 会被解释为 <code>200 mm</code>。</span><span data-lang="en">All spatial inputs in BeamWeft use millimeters (<code>mm</code>); wavelengths use <code>nm</code>, and micrometer outputs carry an explicit <code>_um</code> suffix. Entering <code>200</code> for a 200 µm spot is parsed as <code>200 mm</code>.</span></li>
         <li><strong><span data-lang="zh">处理步骤</span><span data-lang="en">Resolution</span></strong>：<span data-lang="zh">将所有光斑半径、孔径与晶体尺寸换算为 <code>mm</code>（例如 <code>200 µm → 0.20 mm</code>，<code>Ø3 mm 晶体棒 → rod_radius_mm = 1.5</code>）后重新计算。若实验确实使用过填充泵浦（如侧面/广角泵浦），该警告为非阻断提示，确认物理意图后可保留结果。</span><span data-lang="en">Convert spot radii and crystal dimensions to <code>mm</code> (e.g., <code>200 µm → 0.20</code>; Ø3 mm rod → <code>rod_radius_mm = 1.5</code>) and re-run. If overfilled pumping is intentional, treat the non-blocking banner as confirmation.</span></li>
       </ul>
-      <figure class="doc-figure">
-        <img src="/docs/assets/study-thermal-warning-light.png" alt="BeamWeft 端泵热腔研究中的非阻断单位与物理越界提示横幅（陶瓷亮色模式）" loading="lazy">
-        <figcaption><span data-lang="zh">图 1：当输入参数触发 <code>pump_radius_mm &gt; rod_radius_mm</code> 或口径越界时，科学计算面板在结果顶部显式列出具体诊断与建议，不静默截断。</span><span data-lang="en">Figure 1: Non-blocking unit and aperture diagnostics rendered at the top of the scientific study result panel.</span></figcaption>
-      </figure>
 
       <h2 id="csv-import"><span data-lang="zh">4. 实测 CSV / 相机数据导入与列映射失败</span><span data-lang="en">4. Measured CSV / Camera Import &amp; Column Mapping Errors</span></h2>
       <ul>
@@ -131,10 +127,6 @@
           </ol>
         </li>
       </ul>
-      <figure class="doc-figure">
-        <img src="/docs/assets/chain-partial-diagnostic-dark.png" alt="多级整机 SystemChain 部分成功时的节点级诊断横幅" loading="lazy">
-        <figcaption><span data-lang="zh">图 2：SystemChain 返回 <code>partial</code> 时保留全部已成功上游节点的计算结果，并在横幅中精确定位阻塞级与缺失端口原因。</span><span data-lang="en">Figure 2: A <code>partial</code> SystemChain run preserves upstream results while isolating the blocking stage and missing port diagnostics.</span></figcaption>
-      </figure>
 
 <h2 id="m2-unconverged"><span data-lang="zh">6. 热球差 M² 提示 <code>unconverged</code> 或倾斜元件全反射 / 掠射报错</span><span data-lang="en">6. Unconverged Thermal M², Oblique Lens TIR &amp; Grazing Grating Errors</span></h2>
       <h3><span data-lang="zh">6.1 硬边孔径截断下的 M² 不收敛</span><span data-lang="en">6.1 Hard-Aperture Truncation &amp; M² Non-Convergence</span></h3>
@@ -155,7 +147,7 @@
             <h2 id="material-extrapolation"><span data-lang="zh">7. 材料 Sellmeier 区间外推与未知镀膜/库存匹配判定</span><span data-lang="en">7. Material Extrapolation &amp; Inventory Coating Diagnostics</span></h2>
       <ul>
         <li><strong><span data-lang="zh">材料波长或温度外推</span><span data-lang="en">Wavelength or temperature extrapolation</span></strong> <span data-lang="zh">使用 <code>beamweft_materials</code> 查看波长范围，并查阅材料数据来源中的标定温度。请单独核对这两项。工作点超出范围时，可使用已核实的实测折射率和热光系数。</span><span data-lang="en">Use <code>beamweft_materials</code> to inspect the wavelength range. Check the calibration temperature separately against the source data. Outside those limits, use verified refractive indices and thermo-optic coefficients.</span></li>
-        <li><strong><span data-lang="zh">库存台账「未标注镀膜」与「裸面」区分</span><span data-lang="en">Inventory missing coating vs. bare surface</span></strong>：<span data-lang="zh">v1.9.9 将表格中缺少镀膜信息的元件归类为「待复核 / 需实测」，不再将其等同于未镀膜裸面；偏离目标波段或规格不完整的元件也会在匹配列表中标出原因，避免误装到高功率腔内。</span><span data-lang="en">v1.9.9 distinguishes missing coating fields from uncoated bare surfaces and flags off-band or inconclusive inventory items for physical verification.</span></li>
+        <li><strong><span data-lang="zh">库存台账「未标注镀膜」与「裸面」区分</span><span data-lang="en">Inventory missing coating vs. bare surface</span></strong>：<span data-lang="zh">工作台将表格中缺少镀膜信息的元件归类为「待复核 / 需实测」，不再将其等同于未镀膜裸面；偏离目标波段或规格不完整的元件也会在匹配列表中标出原因，避免误装到高功率腔内。</span><span data-lang="en">BeamWeft distinguishes missing coating fields from uncoated bare surfaces and flags off-band or inconclusive inventory items for physical verification.</span></li>
       </ul>
 
       <h2 id="package-and-offline"><span data-lang="zh">8. <code>.beamweft</code> 文件导入、缓存损坏与纯离线运行</span><span data-lang="en">8. <code>.beamweft</code> Recovery &amp; Offline Mode Without LLM</span></h2>
@@ -163,7 +155,7 @@
         <li><strong><span data-lang="zh">重新导入同名 <code>.beamweft</code> 或恢复历史版本</span><span data-lang="en">Re-importing <code>.beamweft</code> archives</span></strong>：<span data-lang="zh"><code>.beamweft</code> 是标准 ZIP 压缩归档（内含 <code>manifest.json</code>、修订快照、计算收据与附件）。若导入时提示归档不完整或被外部软件截断，可用系统解压工具检查 <code>manifest.json</code> 是否可读；正常修改后若误删元件，直接使用 <code>Ctrl+Z</code> 或在工程历史栏切回上一修订版本。</span><span data-lang="en">A <code>.beamweft</code> file is a standard ZIP archive containing <code>manifest.json</code>, revisions, solver receipts, and attachments. Verify archive integrity by inspecting <code>manifest.json</code> if an external tool truncated the file; for local editing mistakes, use <code>Ctrl+Z</code> or switch back in the revision history list.</span></li>
         <li><strong><span data-lang="zh">旁路元件跨工程隔离</span><span data-lang="en">Bypassed element isolation</span></strong>：<span data-lang="zh">使用 <code>⊘ 旁路移出</code> 临时移除的元件仅绑定于当前工程 ID，切换或新建工程后不会误恢复到其他工程中。</span><span data-lang="en">Temporarily bypassed elements are scoped to the originating project ID and are never restored into a different project.</span></li>
         <li><strong><span data-lang="zh">未配置大模型或无网络环境</span><span data-lang="en">Running without an LLM or internet connection</span></strong>：<span data-lang="zh">BeamWeft 全部 65 项物理求解器、2D 稳区扫参、多级整机与出版级图表导出均在本地纯离线执行，不依赖任何云端模型或 Codex CLI。在 <strong>设置 → 模型设置</strong> 保持为空即可静默使用，不会出现全局报错阻断。</span><span data-lang="en">All 65 physics solvers, 2D scans, SystemChain runs, and publication exports run 100% locally offline. Leaving <strong>Settings → Model Settings</strong> blank disables optional AI chat cleanly without blocking errors.</span></li>
-        <li><strong><span data-lang="zh">前后端版本不匹配提示</span><span data-lang="en">Backend version mismatch banner</span></strong>：<span data-lang="zh">升级桌面端后若旧版本后台进程仍占用端口，关闭所有 BeamWeft 窗口并重新通过 <code>Launch-BeamWeft.bat</code> 或桌面快捷方式启动；启动器会自动接管旧端口并同步至 <code>v1.9.9</code>。</span><span data-lang="en">If a stale backend process from an older release remains bound to the local port, close all BeamWeft windows and relaunch via the desktop shortcut or <code>Launch-BeamWeft.bat</code> so the launcher reclaims the port on <code>v1.9.9</code>.</span></li>
+        <li><span data-lang="zh">若前后端版本不匹配，先保存工程、结束任务并关闭旧版服务，再从新版本的快捷方式或启动器重新打开。</span><span data-lang="en">For a version mismatch, save your project, finish active tasks and close older services before opening the updated shortcut or launcher.</span></li>
       </ul>
 
       <section class="see-also">

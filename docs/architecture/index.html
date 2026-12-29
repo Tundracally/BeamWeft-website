@@ -19,22 +19,19 @@
       <nav class="docs-crumb" aria-label="Breadcrumb"><a href="/">BeamWeft</a> <span>/</span> <a href="/docs/"><span data-lang="zh">技术文档</span><span data-lang="en">Docs</span></a> <span>/</span> <span data-lang="zh">系统架构与源码结构</span><span data-lang="en">Architecture &amp; Source Map</span></nav>
 
       <h1><span data-lang="zh">系统架构与源码结构</span><span data-lang="en">System Architecture &amp; Source Map</span></h1>
-      <p class="docs-lead">
-        <span data-lang="zh">BeamWeft 采用「单一共享确定性物理内核 + 双轨执行外壳」架构：Windows 桌面工作台（<code>BeamWeft</code>）与独立零胶水工具箱（<code>BeamWeft-toolkit</code>）调用同一套 65 项双精度求解器与 42 个 Cython 编译加速模块，并通过标准化 <code>.beamweft</code> 工程归档实现双向无损接力。</span>
-        <span data-lang="en">BeamWeft uses a single shared deterministic physics kernel with two execution harnesses: BeamWeft Desktop and standalone BeamWeft-toolkit invoke the same 65 double-precision solvers (42 Cython-compiled modules) and exchange complete project state via <code>.beamweft</code> archives.</span>
-      </p>
+      <p class="docs-lead"><span data-lang="zh">桌面版与 Agent Toolkit 共用 65 项物理研究方法。手工编辑和 Weft Agent 操作均作用于当前工程。导出 <code>.beamweft</code> 可交换模型和结果，本机工作区路径保留在原电脑。</span><span data-lang="en">Desktop and Agent Toolkit share 65 physics studies. Manual edits and Weft Agent operate on the current project. Export <code>.beamweft</code> to transfer models and results. Local workspace paths stay on the original machine.</span></p>
 
       <div class="admon">
-        <div class="admon-title"><span data-lang="zh">完整架构白皮书（PDF，11 页）</span><span data-lang="en">Full Architecture Whitepaper (PDF, 11 Pages)</span></div>
+        <div class="admon-title"><span data-lang="zh">架构白皮书（早期版本，PDF）</span><span data-lang="en">Full Architecture Whitepaper (PDF, 11 Pages)</span></div>
         <p>
           <span data-lang="zh">需要阅读含完整数据流图、Agent 防幻觉状态机、求解器编译链与源码模块职责清单的离线 PDF 文档，请直接下载：</span>
-          <span data-lang="en">Download the complete 11-page technical whitepaper covering full dataflow diagrams, Agent guardrail state machines, compilation pipeline, and source module ownership:</span>
+          <span data-lang="en">Download an earlier technical whitepaper covering full dataflow diagrams, Agent guardrail state machines, compilation pipeline, and source module ownership:</span>
           <a href="/docs/assets/BeamWeft-Architecture-Whitepaper.pdf" target="_blank" rel="noreferrer"><strong>BeamWeft-Architecture-Whitepaper.pdf</strong></a>
         </p>
       </div>
 
       <h2 id="system-diagram"><span data-lang="zh">1. 系统分层拓扑图</span><span data-lang="en">1. Layered System Topology</span></h2>
-      <p><span data-lang="zh">下图展示交互式桌面前端、FastAPI 本地服务、内置 ReAct Agent Harness、外部 MCP/CLI Harness 以及底层物理计算内核之间的边界与数据流：</span><span data-lang="en">The diagram below maps the boundaries and data paths across the Desktop UI, local FastAPI backend, built-in ReAct Agent harness, external MCP/CLI harness, and shared physics kernel:</span></p>
+      <p><span data-lang="zh">下图展示交互式桌面前端、FastAPI 本地服务、Weft Agent、外部 MCP/CLI Harness 以及底层物理计算内核之间的边界与数据流：</span><span data-lang="en">The diagram below maps the boundaries and data paths across the Desktop UI, local FastAPI backend, Weft Agent, external MCP/CLI harness, and shared physics kernel:</span></p>
 
       <figure class="doc-figure" style="padding:16px;background:var(--surface);">
         <svg viewBox="0 0 820 390" width="820" height="390" role="img" aria-label="BeamWeft and BeamWeft-toolkit layered architecture diagram" style="width:100%;height:auto;display:block;border-bottom:0;">
@@ -54,8 +51,8 @@
             <text x="38" y="99" fill="var(--muted)" font-size="11">1D/2D Scan · ExportHub</text>
 
             <rect x="214" y="46" width="168" height="62" rx="6" fill="var(--surface-2)" stroke="var(--hair-strong)"/>
-            <text x="224" y="67" fill="var(--text)" font-weight="600">Built-in Agent Harness</text>
-            <text x="224" y="84" fill="var(--muted)" font-size="11">24-round ReAct · 48 tools</text>
+            <text x="224" y="67" fill="var(--text)" font-weight="600">Weft Agent</text>
+            <text x="224" y="84" fill="var(--muted)" font-size="11">Project files · Tools</text>
             <text x="224" y="99" fill="var(--muted)" font-size="11">validate_finish() · Draft fork</text>
 
             <rect x="28" y="132" width="354" height="68" rx="6" fill="var(--inset)" stroke="var(--hair-strong)"/>
@@ -126,8 +123,8 @@
             </tr>
             <tr>
               <td><code>workbench/backend/app/agent/</code> &amp; <code>app/providers/</code></td>
-              <td><span data-lang="zh">内置 Agent Harness</span><span data-lang="en">Built-in Agent Harness</span></td>
-              <td><span data-lang="zh">管理有界 24 轮 / 48 次工具调用循环、多供应商协议适配（OpenAI / Anthropic / OpenAI-Compatible / Codex CLI）、上下文修订绑定、草稿分叉写保护及 <code>validate_finish()</code> 工具状态核验。</span><span data-lang="en">Bounded 24-round / 48-tool ReAct loop, provider adapters (OpenAI, Anthropic, Compatible, Codex CLI), explicit revision binding, draft-branch isolation, and <code>validate_finish()</code> evidence auditing.</span></td>
+              <td><span data-lang="zh">Weft Agent</span><span data-lang="en">Weft Agent</span></td>
+              <td><span data-lang="zh">管理工作区访问、执行中的补充要求、工具调用和多供应商协议适配（OpenAI / Anthropic / OpenAI-Compatible / Codex CLI）、上下文修订绑定、草稿分叉写保护及 <code>validate_finish()</code> 工具状态核验。</span><span data-lang="en">Workspace access, mid-run instructions, tool use, provider adapters (OpenAI, Anthropic, Compatible, Codex CLI), explicit revision binding, draft-branch isolation, and <code>validate_finish()</code> evidence auditing.</span></td>
             </tr>
             <tr>
               <td><code>workbench/backend/app/knowledge/</code> &amp; <code>app/inventory/</code></td>
@@ -137,7 +134,7 @@
             <tr>
               <td><code>workbench/frontend/src/</code></td>
               <td><span data-lang="zh">交互式前端</span><span data-lang="en">Frontend UI</span></td>
-              <td><span data-lang="zh">React 单页应用，实现自由实验台、6 类 27 器件可视化面板、1D/2D 扫参热图、SystemChain 节点编辑器、65 项科学计算表单、ExportHub 与曜石暗/陶瓷亮双主题。</span><span data-lang="en">React SPA implementing the Free Optical Bench, 27-optic catalog palette, 1D/2D stability maps, SystemChain editor, 65-study forms, ExportHub, and Obsidian Dark / Ceramic Light themes.</span></td>
+              <td><span data-lang="zh">React 前端提供 3D 实验台、2D 光路、元件参数和观察面。用户也可查看稳定性扫描、管理多级链路、切换配色和导出结果。</span><span data-lang="en">The React interface provides the 3D table, 2D optical paths, component controls and observation planes. It also displays stability scans and supports stage editing, light and dark themes, and exports.</span></td>
             </tr>
             <tr>
               <td><code>workbench/desktop/windows/</code></td>
@@ -159,14 +156,14 @@
 │   ├── app/
 │   │   ├── physics/                   # 纯数值双精度物理引擎（42 个模块支持 Cython 编译）
 │   │   ├── workbench/                 # 65 项研究注册表、SystemChain 编排与 .beamweft 打包
-│   │   ├── agent/                     # 内置 ReAct Agent 调度器与 validate_finish() 防幻觉校验
+│   │   ├── agent/                     # Weft Agent 任务调度与 validate_finish() 结果校验
 │   │   ├── providers/                 # OpenAI / Anthropic / Compatible / Codex CLI 适配层
 │   │   ├── api/                       # FastAPI REST 路由（项目、扫描、研究、附件、库存、导出）
 │   │   ├── inventory/                 # 实验室镜片/晶体台账解析与 L1 规格匹配器
 │   │   ├── knowledge/                 # 本地附件与历史结论检索索引
 │   │   ├── literature/                # OpenAlex + arXiv 元数据确定性检索服务
 │   │   ├── design/                    # 端泵耦合评估与光路初始设计器
-│   │   └── version.py                 # 单一版本号真相源 (APP_VERSION = "1.9.9")
+│   │   └── version.py                 # 单一版本号真相源 (APP_VERSION = "2.0.0")
 │   └── tests/                         # 后端物理守恒、材料溯源与 API 自动化回归测试
 ├── frontend/
 │   └── src/

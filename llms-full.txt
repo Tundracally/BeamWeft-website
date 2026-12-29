@@ -1,6 +1,6 @@
-# BeamWeft — Complete Technical & Physics Reference (v1.9.9)
+# BeamWeft — Complete Technical & Physics Reference (v2.0.0)
 
-> License: Apache-2.0 (Open Source, Free to Download & Use Offline)
+> BeamWeft 2.0.0 is an open-source laser and optics workbench. Its 2D and 3D views share one project. Weft Agent can inspect workspace files and run local calculations. Agent Toolkit 0.3.2 provides MCP and CLI access to the same engine.
 > Main Source Repo: https://github.com/Tundracally/BeamWeft
 > Agent Toolkit Repo: https://github.com/Tundracally/BeamWeft-toolkit
 > Verification Benchmarks Repo: https://github.com/Tundracally/beamweft-benchmarks
@@ -16,7 +16,7 @@
 > Platform: Windows 10 / 11 x64 pre-compiled binaries + cross-platform Python/React source (100% local offline execution, zero activation required)
 
 ## 1. What BeamWeft Solves
-BeamWeft is a general-purpose, open-source (Apache-2.0) laser and optical system simulation workbench—NOT a single-purpose frequency-tripling or single-laser calculator. It bridges the gap between lightweight paraxial cavity tools (e.g., reZonator), expensive legacy single-domain suites (e.g., LASCAD), imaging-centric ray tracers (e.g., Zemax OpticStudio), and ad-hoc Python scripts. Every calculation runs on a unified double-precision deterministic physics engine (65 solvers across paraxial optics, resonators, thermo-optics, laser dynamics, nonlinear optics, ultrafast pulses, thin-film TMM coatings, 2D Fresnel diffraction, ray ensembles, and experimental data fitting) accessible both visually in the Free Optical Bench Windows Desktop app (Obsidian Dark & Ceramic Light dual themes) and programmatically through 12 MCP tools / 13 symmetric CLI commands for AI agents (Claude Code, Codex, Antigravity, Cursor, WorkBuddy, TRAE, DeepSeek Harness).
+Start with a source, an optic or a resonator. Check physical placement in 3D and inspect profiles or stability in 2D. A multi-stage system connects pump optics, a laser oscillator and receiving planes. In the project folder, Weft Agent can use files, run studies and save a report.
 
 Both modes read and write the exact same `.beamweft` archive format—preserving geometry, material dispersion, observation planes, solver receipts, transverse field snapshots, and version history for reproducible peer handoff.
 
@@ -30,7 +30,7 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 - **Measured Lab Benchmarks**: Public 12-station HeNe caustic fit / 4-station holdout achieves `7.12 µm` / `8.51 µm` RMS radius error; public Cambridge Fourier-plane diffraction holdout achieves `0.9407` relative pattern correlation.
 - **Honest Physical Boundaries**: BeamWeft never fabricates missing inputs, suppresses unconverged transverse/aperture states, or extrapolates silently. It is built for laser resonators, beam propagation, nonlinear frequency conversion, ultrafast pulses, thin films, and scalar diffraction—it does NOT replace Zemax/CODE V for wide-FOV imaging lens aberration optimization or non-sequential stray-light CAD rendering, and it never directly controls physical laser hardware.
 
-## 3. All 12 MCP Tools / 13 CLI Commands (`BeamWeft Agent Toolkit v0.3.1, engine v1.9.9`)
+## 3. All 12 MCP Tools / 13 CLI Commands (`BeamWeft Agent Toolkit v0.3.2, engine v2.0.0`)
 1. `beamweft_capabilities` — Report toolkit version, engine version, solver count, and global unit conventions.
 2. `beamweft_catalog` — Search and filter all 65 deterministic solvers by category or keyword.
 3. `beamweft_schema` — Inspect compact JSON input/output schemas and runnable `minimal_example` payloads for any solver, optical layout, matrix spec, or chain stage.
@@ -85,7 +85,7 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 - `compute_phase_match` — Birefringent (Type I/II, principal & general planes) and QPM crystal phase-matching angles/temperatures, walkoff, acceptance bandwidths, and `d_eff`.
 - `crystal_directional_conversion` — Tensor projection along crystal axes and single-pass conversion efficiency.
 - `single_pass_shg` — Single-pass second-harmonic generation (SHG) with pump depletion.
-- `single_pass_sfg` — Single-pass sum-frequency generation (SFG, e.g., 1064+532→355 nm THG) with depletion.
+- `single_pass_sfg` — Single-pass sum-frequency generation (SFG) with depletion.
 - `single_pass_dfg_opa` — Single-pass difference-frequency generation (DFG) and optical parametric amplification (OPA).
 - `single_pass_raman` — Single-pass stimulated Raman scattering (SRS, e.g., KGW 901 cm⁻¹) with phonon heat load.
 - `intracavity_shg_cw` — Continuous-wave intracavity frequency doubling equilibrium.
@@ -134,7 +134,8 @@ Both modes read and write the exact same `.beamweft` archive format—preserving
 
 ## 6. Public Knowledge Base, Benchmarks & Free Online Calculators
 - **Knowledge Base Hub** (`https://beamweft.com/kb/`): Worked engineering case notes with real BeamWeft solver plots (dark & paper-light themes).
-  - `https://beamweft.com/kb/355nm-lbo-thg/` — 1064→532→355 nm LBO-I/LBO-II UV THG phase matching, 1:1 photon balance, 2D spatial walkoff spot (`733.9 µJ`, `w = 146.1 µm`), and folded-cavity THG (`709.7 µJ / 105.8 kW`).
+- [940 nm pump to 1030 nm Yb:YAG oscillator and 4f relay](https://beamweft.com/docs/multistage-chain/)
+- [800 nm Ti:sapphire Z cavity](https://beamweft.com/docs/quickstart/)
   - `https://beamweft.com/kb/thermal-lensing-resonator/` — 1030 nm Yb:YAG 14° folded thermal cavity T/S stability curves (`f_th = 80..500 mm`), dynamic mode-matching, and 38 W end-pumped LG M² `< 0.5%` convergence.
   - `https://beamweft.com/kb/kgw-raman-yellow-laser/` — 1064→1176.82 nm KGW (`901 cm⁻¹`, `E∥Nm`) Raman gain-guiding waist compression (`~46 µm`) and cascaded 588.41 nm LBO-I yellow SHG boundaries.
   - `https://beamweft.com/kb/femtosecond-grating-cpa/` — 800 nm 120 fs → 2.31 ps → 121 fs / 23.39 kW Ti:Sapphire Treacy grating CPA (`1200 line/mm @ 34°`) dispersion budget.

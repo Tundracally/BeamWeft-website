@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>自由实验台手册 · BeamWeft 文档</title>
-  <meta name="description" content="BeamWeft 自由实验台操作手册：单程/驻波/环形/2D 端口网络光路搭建、27 类元件与模板、滑轨微调、1D/2D 扫描应用、泵浦耦合臂、旁路移出、组件库、方案分叉、库存绑定与导出中心。">
+  <meta name="description" content="BeamWeft 自由实验台操作手册：单程/驻波/环形/2D 端口网络光路搭建、自定义元件与模板、滑轨微调、1D/2D 扫描应用、泵浦耦合臂、旁路移出、组件库、方案分叉、库存绑定与导出中心。">
   <link rel="canonical" href="https://beamweft.com/docs/bench-guide/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -32,21 +32,12 @@
         <li><strong><span data-lang="zh">环形腔 · 展开一周（<code>ring</code>）</span><span data-lang="en">Ring cavity · one round trip (<code>ring</code>)</span></strong>：<span data-lang="zh">按单向循环一周展开顺序元件（建议至少包含 2 面反射镜，否则画布显示建模警告），斜入射凹面镜自动计算 T/S 分轴像散与探针环路传播。</span><span data-lang="en">Unfolds one closed round trip; tilted curved mirrors split T and S eigenmodes automatically (warns if fewer than 2 mirrors exist).</span></li>
       </ul>
 
-      <h2 id="palette"><span data-lang="zh">2. 光学器件库、模板与「我的组合」</span><span data-lang="en">2. Optic Catalog, Templates &amp; Saved Modules</span></h2>
-      <p><span data-lang="zh">点击工具栏 <strong>＋ 器件与模板</strong> 打开器件面板（展开时会自动收起右侧属性与模型抽屉，避免按钮遮挡），内含三个页签：</span><span data-lang="en">Click <strong>+ Optics &amp; Templates</strong> to open the catalog drawer (automatically dismisses overlapping right-side drawers), organized into three tabs:</span></p>
-      <figure class="doc-figure">
-        <img src="/docs/assets/bench-palette-dark.png" alt="BeamWeft 光学器件库面板，展示 27 类光学器件与分类检索">
-        <figcaption>
-          <span data-lang="zh">图 1：光学器件库面板支持按分类筛选与中英文别名检索（例如输入「反射镜」可同时匹配平面镜、凹面腔镜、凸面补偿镜、输出耦合镜与二向色折转镜）。</span>
-          <span data-lang="en">Figure 1: Optic catalog drawer supporting category filtering and bilingual keyword aliases (e.g., searching "mirror" or "反射镜").</span>
-        </figcaption>
-      </figure>
+      <h2 id="palette"><span data-lang="zh">2. 添加光源、器件和组合</span><span data-lang="en">2. Add sources, optics and groups</span></h2>
       <ul>
-        <li><strong><span data-lang="zh">光学器件（27 项）</span><span data-lang="en">Optics (27 items)</span></strong>：<span data-lang="zh">涵盖激光光源、前端泵浦耦合组、观察面、光阑/孔径、平面/凹面/凸面/输出耦合/二向色镜、薄透镜、等效热透镜、柱面/双轴像散镜、厚透镜、GRIN 梯度透镜、激光增益晶体、非线性/拉曼晶体、平行介质/窗口片（含 <code>aoi_deg</code> 入射角）、布儒斯特片、自由空间、电光/声光调 Q、Cr:YAG 被动调 Q、波片/PBS、法拉第隔离器、2f–2f 扩束组、LBO 三倍频组合以及自定义 ABCD 黑盒器件。</span><span data-lang="en">Covers sources, pump couplers, probes, apertures, flat/concave/convex/OC/dichroic mirrors, thin/thermal/cylindrical/thick/GRIN lenses, gain and nonlinear crystals, parallel plates (with <code>aoi_deg</code>), Brewster plates, air spaces, active/passive Q-switches, PBS/waveplates, isolators, beam expanders, and custom ABCD elements.</span></li>
-        <li><strong><span data-lang="zh">整机模板</span><span data-lang="en">Templates</span></strong>：<span data-lang="zh">一键载入常见基准光路（平–凹基础谐振腔、折叠热透镜腔、单程扩束整形、环形蝴蝶结腔等）并直接在此基础上改参。</span><span data-lang="en">Load starter systems (plano-concave cavity, folded thermal cavity, single-pass expander, bow-tie ring) directly onto the bench.</span></li>
-        <li><strong><span data-lang="zh">我的组合</span><span data-lang="en">My Modules</span></strong>：<span data-lang="zh">将当前画布已搭好的透镜组或子光路命名保存，跨工程反复一键插入复用。</span><span data-lang="en">Save the current optical train as a reusable module and insert it into other projects.</span></li>
+        <li><span data-lang="zh">点击<strong>添加器件 / 组合 / 模板</strong>或<strong>器件与模板</strong>，用类别或搜索框选择器件。按实验填写波长、半径、曲率或焦距等条件，先检查默认值的单位。</span><span data-lang="en">Choose <strong>Add optic / combo / template</strong> or <strong>Optics &amp; Templates</strong>. Search the catalog or browse categories. Check units before accepting defaults for wavelength, radius, curvature or focal length.</span></li>
+        <li><span data-lang="zh">独立泵浦源可以先给出发射条件，再自行添加耦合镜或传播段。需要预测激光输出时，再建立增益与损耗模型。</span><span data-lang="en">Start with a pump source and its launch conditions, then add coupling optics or propagation sections. Include gain and losses when predicting laser output.</span></li>
+        <li><span data-lang="zh">可从<strong>整机模板</strong>起步，也可在<strong>我的组合</strong>中保存反复使用的镜组。</span><span data-lang="en">Use <strong>Templates</strong> for a starting design or save a reusable assembly under <strong>My Modules</strong>.</span></li>
       </ul>
-
       <h2 id="editing"><span data-lang="zh">3. 元件编辑、快捷键、旁路与模式匹配</span><span data-lang="en">3. Editing, Shortcuts, Bypass &amp; Mode Matching</span></h2>
       <div class="doc-table-wrap">
         <table class="doc-table">
@@ -67,13 +58,6 @@
         <li><strong><span data-lang="zh">我的元件与组件模型（<code>ComponentLibrary</code>）</span><span data-lang="en">Component Models</span></strong>：<span data-lang="zh">在画布右上角展开 <strong>▶ 我的元件与组件模型</strong>，可将多元件子段（如定制望远镜或组合晶体）按标定波长存入个人模型库，并在顺序光路或 2D 端口网络中插入预览。</span><span data-lang="en">Capture multi-element sub-assemblies with wavelength provenance and insert them into sequential paths or 2D port networks.</span></li>
         <li><strong><span data-lang="zh">元件库（<code>/inventory</code>）实物替换</span><span data-lang="en">Inventory Stock Binding</span></strong>：<span data-lang="zh">在顶部菜单 <strong>资源 → 元件库</strong> 录入或导入实验室 Excel 镜片/晶体清单（支持曲率、口径、镀膜波长与借还状态管理）。回到画布选中镜片或透镜，点击 <strong>更换库存实物</strong> 即可匹配可用库存并锁定物理参数（防止被误改）。</span><span data-lang="en">Manage laboratory optics under <strong>Resources → Inventory</strong> (manual entry or Excel import with coating/aperture review). On the bench, select an optic and click <strong>Replace from inventory</strong> to bind and lock real stock parameters.</span></li>
       </ul>
-      <figure class="doc-figure">
-        <img src="/docs/assets/inventory-light.png" alt="BeamWeft 元件库页面，支持按类别、波长、功能筛选和库存管理">
-        <figcaption>
-          <span data-lang="zh">图 2：元件库（/inventory）界面，支持按类别、波长、镀膜功能筛选以及借出/归还/损坏台账管理。</span>
-          <span data-lang="en">Figure 2: Inventory catalog (/inventory) supporting wavelength/coating filters and checkout/damage status tracking.</span>
-        </figcaption>
-      </figure>
 
       <h2 id="export"><span data-lang="zh">5. 导出中心与 <code>.beamweft</code> 工程文件</span><span data-lang="en">5. Export Hub &amp; <code>.beamweft</code> Project Files</span></h2>
       <p><span data-lang="zh">点击工具条 <strong>↓ 导出</strong> 可导出五类交付物（顺序光路与纯 2D 端口网络均已支持）：</span><span data-lang="en">Click <strong>Export</strong> on the bench toolbar (enabled for both sequential and pure 2D port-network layouts) for five outputs:</span></p>

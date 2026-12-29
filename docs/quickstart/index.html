@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>快速开始（安装与首次建模） · BeamWeft 文档</title>
-  <meta name="description" content="BeamWeft v1.9.9 快速开始：Windows 安装、离线启动说明、界面布局说明，以及在 60 秒内完成平凹谐振腔建模、滑轨调参、一维扫描应用与工程导出的分步操作。">
+  <meta name="description" content="BeamWeft v2.0.0 快速开始：Windows 安装、离线启动说明、界面布局说明，以及独立谐振腔建模、调参、一维扫描应用与工程导出的分步操作。">
   <link rel="canonical" href="https://beamweft.com/docs/quickstart/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -20,8 +20,8 @@
 
       <h1><span data-lang="zh">快速开始</span><span data-lang="en">Quickstart</span></h1>
       <p class="docs-lead">
-        <span data-lang="zh">安装 BeamWeft v1.9.9，认识工作台主要区域，并在自由实验台上完成第一个平–凹谐振腔的实时调参、参数扫描与工程导出。</span>
-        <span data-lang="en">Install BeamWeft v1.9.9, review the workspace layout, build a plano-concave resonator on the Free Optical Bench, apply a 1D parameter sweep, and export the project.</span>
+        <span data-lang="zh">安装 BeamWeft v2.0.0，认识工作台主要区域，并用独立四镜 Z 形腔熟悉参数调整与工程导出。</span>
+        <span data-lang="en">Install BeamWeft 2.0.0 and work through a four-mirror Z cavity, from parameter adjustments to project export.</span>
       </p>
 
       <h2 id="installation"><span data-lang="zh">1. 安装与运行环境</span><span data-lang="en">1. Installation &amp; Requirements</span></h2>
@@ -33,20 +33,18 @@
         </div>
         <div class="doc-tabpanel" role="tabpanel">
           <ol>
-            <li><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Setup-x64.exe">GitHub Release v1.9.9</a> 下载 <code>BeamWeft-Setup-x64.exe</code>（Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。</span><span data-lang="en">Download <code>BeamWeft-Setup-x64.exe</code> from <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Setup-x64.exe">GitHub Release v1.9.9</a> (Windows 10/11 x64, bundles Python runtime and compiled physics core).</span></li>
+            <li><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Setup-x64.exe">GitHub Release v2.0.0</a> 下载 <code>BeamWeft-Setup-x64.exe</code>（Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。</span><span data-lang="en">Download <code>BeamWeft-Setup-x64.exe</code> from <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Setup-x64.exe">GitHub Release v2.0.0</a> (Windows 10/11 x64, bundles Python runtime and compiled physics core).</span></li>
             <li><span data-lang="zh">运行安装程序；安装完成后直接从开始菜单或桌面快捷方式启动 BeamWeft。</span><span data-lang="en">Run the installer and launch BeamWeft from the Start Menu or desktop shortcut.</span></li>
-            <li><span data-lang="zh">如需核对下载文件完整性，比对 SHA-256：<code>f728767d0ef8635455e285be48cfe761209ea1321b7d701fe3770d0dc592ed9e</code>。</span><span data-lang="en">Optional checksum verification (SHA-256): <code>f728767d0ef8635455e285be48cfe761209ea1321b7d701fe3770d0dc592ed9e</code>.</span></li>
+            <li><span data-lang="zh">运行前请将文件 SHA-256 与<a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/SHA256SUMS.txt">发行校验清单</a>核对。</span><span data-lang="en">Check the SHA-256 value against the <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/SHA256SUMS.txt">release checksums</a> before running the installer.</span></li>
           </ol>
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
           <pre><code>git clone --recurse-submodules https://github.com/Tundracally/BeamWeft.git
-cd BeamWeft/backend
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts\desktop_launcher.py</code></pre>
+cd BeamWeft
+.\Launch-BeamWeft.bat</code></pre>
         </div>
         <div class="doc-tabpanel" role="tabpanel" hidden>
-          <p><span data-lang="zh">只需使用 CLI 或 MCP 时，请下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">Agent Toolkit 0.3.1</a>（引擎 1.9.9），先按<a href="/docs/agent-toolkit/#install-toolkit">工具箱安装说明</a>核对 SHA-256，再用 Windows PowerShell 和 Python 3.11 或更高版本运行以下命令。</span><span data-lang="en">For CLI or MCP use, download <a href="https://github.com/Tundracally/BeamWeft/releases/download/v1.9.9/BeamWeft-Agent.pyz">Agent Toolkit 0.3.1</a> with engine 1.9.9. Verify its SHA-256 against the <a href="/docs/agent-toolkit/#install-toolkit">setup guide</a>, then use Windows PowerShell and Python 3.11 or later.</span></p>
+          <p><span data-lang="zh">只需使用 CLI 或 MCP 时，请下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Agent.pyz">Agent Toolkit 0.3.2</a>（引擎 2.0.0），先按<a href="/docs/agent-toolkit/#install-toolkit">工具箱安装说明</a>核对 SHA-256，再用 Windows PowerShell 和 Python 3.11 或更高版本运行以下命令。</span><span data-lang="en">For CLI or MCP use, download <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Agent.pyz">Agent Toolkit 0.3.2</a> with engine 2.0.0. Verify its SHA-256 against the <a href="/docs/agent-toolkit/#install-toolkit">setup guide</a>, then use Windows PowerShell and Python 3.11 or later.</span></p>
           <pre><code>py -3 .\BeamWeft-Agent.pyz --agent other
 py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
         </div>
@@ -57,40 +55,27 @@ py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" capabilities</code></p
         <p><span data-lang="zh">BeamWeft 无需注册账号、无需激活码，所有 65 项确定性物理计算、自由实验台与多级整机仿真均 100% 本地离线运行。顶部栏的 <strong>Agent</strong> 抽屉为可选功能；未配置模型 API 密钥或 Codex CLI 时，软件不会报错，所有仿真与导出功能均不受影响。</span><span data-lang="en">No login or license activation is required. All 65 deterministic physics solvers, bench calculations, and exports run locally offline. The <strong>Agent</strong> drawer is optional; omitting LLM credentials does not block any simulation workflow.</span></p>
       </div>
 
-      <h2 id="workspace-anatomy"><span data-lang="zh">2. 工作台界面区域说明</span><span data-lang="en">2. Workspace Layout</span></h2>
-      <p><span data-lang="zh">在首页点击 <strong>＋ 新建工程</strong> 进入工程工作区。界面由上至下分为四个功能带：</span><span data-lang="en">Click <strong>+ New Project</strong> on the home screen to open a project workspace. The layout contains four functional zones:</span></p>
-      <figure class="doc-figure">
-        <img src="/docs/assets/bench-cavity-light-zh.png" data-lang="zh" alt="BeamWeft v1.9.2 自由实验台界面（亮色模式，1280×720）">
-        <img src="/docs/assets/bench-cavity-light-en.png" data-lang="en" alt="BeamWeft v1.9.2 Free Optical Bench interface (Light theme, 1280×720)">
-        <figcaption>
-          <span data-lang="zh">图 1：自由实验台界面。顶部为工程标题、工作模式切换（自由实验台 / 多级整机 / 物理计算 / 分析记录 / 任务与证据 / Agent）与工程文件保存；中部为可缩放交互式光束包络画布与底部游标；右侧为当前选中元件的实时滑轨属性面板。</span>
-          <span data-lang="en">Figure 1: Free Optical Bench workspace. Top bar switches modes (Free bench, Multi-stage, Solvers, Analysis history, Tasks &amp; evidence, Agent) and saves project files; center shows the interactive beam envelope and axial cursor; right pane exposes scrub-enabled element parameters.</span>
-        </figcaption>
-      </figure>
+      <h2 id="workspace-anatomy"><span data-lang="zh">2. 从一个空白工程开始</span><span data-lang="en">2. Start with a blank project</span></h2>
       <ul>
-        <li><span data-lang="zh"><strong>顶部工程栏</strong>：点击标题 <code>&lt;h1&gt;</code> 可直接回车重命名；右侧切换 <strong>实验工作台 / 概览 / 实验资料</strong>，以及 <strong>保存工程文件</strong>（下载 <code>.beamweft</code> 独立归档）。</span><span data-lang="en"><strong>Project Bar</strong>: Click the title heading to rename inline; switch between <strong>Workbench</strong>, <strong>Overview</strong>, and <strong>Measurements</strong>, or click <strong>Save project file</strong> to export a <code>.beamweft</code> archive.</span></li>
-        <li><span data-lang="zh"><strong>自由实验台工具条</strong>：提供 <strong>＋ 器件与模板</strong>（27 类光学元件、整机模板与我的组合）、<strong>＋ 泵浦耦合</strong>、撤销/重做、<strong>参数扫描</strong>（1D 曲线与 2D 稳区图）、<strong>▶ 多级链路</strong>、<strong>↓ 导出</strong>与 <strong>保存首个版本 / 保存工程版本</strong>。</span><span data-lang="en"><strong>Bench Toolbar</strong>: Access <strong>+ Optics &amp; Templates</strong> (27 optics, ready-made templates, saved modules), <strong>+ Pump Arm</strong>, Undo/Redo, <strong>Scan</strong> (1D/2D), <strong>Multi-Stage</strong>, <strong>Export</strong>, and <strong>Save revision</strong>.</span></li>
-        <li><span data-lang="zh"><strong>光路画布与轴向游标</strong>：支持拖动元件直接调整轴向位置，底部 <strong>游标 z</strong> 实时显示任意轴向截面的 T/S 高斯 1/e² 半径与光斑形状。</span><span data-lang="en"><strong>Canvas &amp; Axial Cursor</strong>: Drag elements along the optical axis; the bottom <strong>Cursor z</strong> readout reports T and S 1/e² beam radii at any axial coordinate.</span></li>
-        <li><span data-lang="zh"><strong>右侧元件属性面板</strong>：每个数值条既支持鼠标左右按住拖动（Scrub）连续微调，也支持直接键入精确数值。</span><span data-lang="en"><strong>Element Inspector</strong>: Every numeric field supports continuous horizontal drag-scrubbing as well as direct keyboard input.</span></li>
+        <li><span data-lang="zh">新建工程，在<strong>自由实验台</strong>选择单程或谐振腔。空白光路可以只放一个光源或光学元件。</span><span data-lang="en">Create a project and choose single-pass propagation or a resonator in the <strong>Free Optical Bench</strong>. You can start with a single source or optic.</span></li>
+        <li><span data-lang="zh">用 <strong>3D 实验台</strong> 检查布局，用 <strong>2D 光路</strong> 看光束包络，在观察面读数。</span><span data-lang="en">Check placement on the <strong>3D table</strong>. Switch to <strong>2D</strong> for envelopes and observation-plane values.</span></li>
+        <li><span data-lang="zh">选择 <strong>Weft Agent</strong> 打开右侧对话。在 <a href="/docs/agent-toolkit/#desktop-agent">工作区</a> 添加实验资料，或继续手工编辑。</span><span data-lang="en">Open <strong>Weft Agent</strong> on the right to add project files to your <a href="/docs/agent-toolkit/#desktop-agent">workspace</a>. You can also continue editing by hand.</span></li>
       </ul>
-
-      <h2 id="first-cavity"><span data-lang="zh">3. 60 秒实战：构建并优化一个平–凹谐振腔</span><span data-lang="en">3. Walkthrough: Build and Sweep a Plano-Concave Cavity</span></h2>
-      <ol>
-        <li><span data-lang="zh"><strong>加载基础腔型</strong>：在空白自由实验台的目录面板中，切换到 <strong>整机模板</strong> 页签，点击 <strong>平–凹基础谐振腔</strong>。画布立即生成三件元件：平面后腔镜 HR（<code>z = 0 mm</code>）、腔内空气（<code>length_mm = 100 mm</code>）与凹面输出镜 OC（<code>radius_mm = 200 mm</code>，朝腔内凹为正），波长默认 <code>1064 nm</code>。</span><span data-lang="en"><strong>Load a starter resonator</strong>: In the empty bench palette, switch to the <strong>Templates</strong> tab and select <strong>Plano-Concave Resonator</strong>. The bench populates a flat HR mirror (<code>z = 0 mm</code>), air gap (<code>length_mm = 100 mm</code>), and concave OC (<code>radius_mm = 200 mm</code>) at <code>1064 nm</code>.</span></li>
-        <li><span data-lang="zh"><strong>读取冷腔基模结果</strong>：画布状态显示 <code>双平面稳定</code>，后腔镜束腰半径 <code>T = S = 184.03 µm</code>，输出镜处光斑半径 <code>260.26 µm</code>，往返半迹 <code>(A+D)/2 ≈ 0</code>。拖动顶部状态条下的 <strong>游标 z</strong> 可连续读出腔内任意位置的束宽。</span><span data-lang="en"><strong>Inspect cold-cavity eigenmode</strong>: The status indicator reads <code>Stable in both planes</code>, with HR waist <code>T = S = 184.03 µm</code>, OC spot radius <code>260.26 µm</code>, and round-trip half-trace <code>(A+D)/2 ≈ 0</code>. Drag the axial cursor to sample any plane.</span></li>
-        <li><span data-lang="zh"><strong>执行一维参数扫描并一键应用</strong>：点击工具栏 <strong>参数扫描</strong>，保持 <strong>一维扫描</strong>，元件选 <code>腔内空气</code>、参数选 <code>长度 / mm</code>，范围设为 <code>50</code> 到 <code>200</code>、点数 <code>16</code>，点击 <strong>计算扫描</strong>。</span><span data-lang="en"><strong>Run a 1D sweep and apply</strong>: Click <strong>Scan</strong>, select <strong>1D sweep</strong>, set element to air gap, parameter to <code>length_mm</code>, range <code>50</code> to <code>200</code> with <code>16</code> samples, and click <strong>Run scan</strong>.</span></li>
-        <li><span data-lang="zh">在生成的半迹曲线中点击 <code>150 mm</code> 处采样点，点击曲线上方出现的 <strong>✓ 应用此参数到画布</strong>。画布自动更新腔长为 <code>150 mm</code>，半迹重算为 <code>-0.5</code>，后腔镜束腰同步变为 <code>171.26 µm</code>（输出镜 <code>342.52 µm</code>）。</span><span data-lang="en">Click the point at <code>150 mm</code> on the plot, then click <strong>Apply to bench</strong>. The air gap updates to <code>150 mm</code>, the half-trace recalculates to <code>-0.5</code>, and beam radii update immediately (<code>171.26 µm</code> at HR, <code>342.52 µm</code> at OC).</span></li>
-        <li><span data-lang="zh"><strong>保存版本与导出</strong>：点击右上角 <strong>保存首个版本</strong> 锁定当前工程修订；随后可点击 <strong>↓ 导出</strong> 生成矢量 <code>SVG</code>、2× <code>PNG</code>、含实时 <code>w_T / w_S</code> 光斑数据的 <code>BOM CSV</code>，或点击顶部 <strong>保存工程文件</strong> 下载可独立共享与二次打开的 <code>.beamweft</code> 文件。</span><span data-lang="en"><strong>Save and export</strong>: Click <strong>Save first revision</strong> to persist the model. Use <strong>Export</strong> for vector <code>SVG</code>, 2× <code>PNG</code>, or <code>BOM CSV</code> (with populated <code>w_T / w_S</code> radii), or click <strong>Save project file</strong> to download a portable <code>.beamweft</code> archive.</span></li>
-      </ol>
-
       <figure class="doc-figure">
-        <img src="/docs/assets/bench-scan-applied-dark.png" alt="1D 参数扫描应用到画布后，腔内空气自动更新为 150 mm">
-        <figcaption>
-          <span data-lang="zh">图 2：从一维参数扫描点击「应用此参数到画布」后的实时状态，腔内空气已更新至 150 mm，出射面束宽同步重算为 342.52 µm。</span>
-          <span data-lang="en">Figure 2: Bench state after applying the 150 mm point from a 1D sweep; exit-plane beam radius updates to 342.52 µm.</span>
-        </figcaption>
+        <img src="/assets/workbench-2/system-3d.png" alt="BeamWeft 2.0 · 3D optical table" loading="lazy" decoding="async">
+        <figcaption><span data-lang="zh">在 3D 视图中查看泵浦与折叠腔。图中为连续波，顶部能量在 1 ns 时间窗内积分。</span><span data-lang="en">The 3D view shows the pump and folded cavity. Header energy is integrated over a 1 ns sampling window of CW output.</span></figcaption>
       </figure>
-
+      <h2 id="first-cavity"><span data-lang="zh">3. 复算四镜 Z 形腔</span><span data-lang="en">3. Recalculate a four-mirror Z cavity</span></h2>
+      <ol>
+        <li><span data-lang="zh"><a href="/assets/workbench-2/Ti-Sapphire-800.beamweft" download><span data-lang="zh">下载 800 nm 钛宝石 Z 形腔</span><span data-lang="en">Download the 800 nm Ti:sapphire cavity</span></a>。从工作台的<strong>文件</strong>菜单打开工程，选择 <strong>2D 光路</strong>。</span><span data-lang="en"><a href="/assets/workbench-2/Ti-Sapphire-800.beamweft" download><span data-lang="zh">下载 800 nm 钛宝石 Z 形腔</span><span data-lang="en">Download the 800 nm Ti:sapphire cavity</span></a>. Open the project from the <strong>File</strong> menu and select <strong>2D</strong>.</span></li>
+        <li><span data-lang="zh">核对波长 800 nm 与四面镜的位置。两面凹面镜之间放置 3 mm 的钛宝石。这个冷腔示例没有热透镜。</span><span data-lang="en">Check the 800 nm wavelength and the positions of all four mirrors. A 3 mm Ti:sapphire crystal lies between the curved mirrors. The cold-cavity example omits thermal lensing.</span></li>
+        <li><span data-lang="zh">检查切向 T 和弧矢 S 两个方向的稳定性。两轴最小束腰半径分别约为 31.87 µm 和 31.44 µm。单独选择镜面时，右侧读数为该镜所在位置的半径。</span><span data-lang="en">Check stability in both tangential and sagittal planes. The smallest waist radii are about 31.87 µm and 31.44 µm. Selecting a mirror shows the local radii at that mirror.</span></li>
+        <li><span data-lang="zh">更改一段臂长，比较束腰和稳定性的变化。保存新版本后，用<strong>保存工程文件</strong>导出副本。</span><span data-lang="en">Change one arm length and compare the mode waists and stability. Save the revision and choose <strong>Save project file</strong> to export a copy.</span></li>
+      </ol>
+      <figure class="doc-figure">
+        <img src="/assets/workbench-2/cavity.png" alt="800 nm Ti:sapphire · Z cavity" loading="lazy" decoding="async">
+        <figcaption><span data-lang="zh">选中 M1 后可检查镜面处的 T/S 半径和首段距离。</span><span data-lang="en">Select M1 to inspect the local T/S radii and first mirror spacing.</span></figcaption>
+      </figure>
       <h2 id="next-steps"><span data-lang="zh">4. 下一步做什么</span><span data-lang="en">4. Next Steps</span></h2>
       <div class="doc-grid-2">
         <a class="doc-card" href="/docs/physics-conventions/">
