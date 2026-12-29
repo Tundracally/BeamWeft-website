@@ -206,7 +206,7 @@
     "heading_zh": "2.0.0（当前正式版）",
     "heading_en": "2.0.0 (current release)",
     "snippet": "在 3D 实验台核对空间布局，切到 2D 检查束腰、光斑和接收面。可单独求解谐振腔，也可连入泵浦、振荡与中继光路。 Check the layout in 3D and inspect waists, spots and receivers in 2D. Study a resonator on its own, or connect pump optics, an oscillator and a relay. 右侧 Weft Agent 支持项目工作区、执行中补充要求和工",
-    "snippet_zh": "在 3D 实验台核对空间布局，切到 2D 检查束腰、光斑和接收面。可单独求解谐振腔，也可连入泵浦、振荡与中继光路。 右侧 Weft Agent 支持项目工作区、执行中补充要求和工具记录复核。独立 Agent Toolkit 0.3.2 与桌面端共享 2.0.0 引擎。 下载 版本 SHA-256 BeamWeft-Setup-x64.exe 2.0.0 9832967f0fbd81f03f4ab86f98b5244da5fede52fc",
+    "snippet_zh": "在 3D 实验台核对空间布局，切到 2D 检查束腰、光斑和接收面。可单独求解谐振腔，也可连入泵浦、振荡与中继光路。 右侧 Weft Agent 支持项目工作区、执行中补充要求和工具记录复核。独立 Agent Toolkit 0.3.2 与桌面端共享 2.0.0 引擎。 下载 版本 SHA-256 BeamWeft-Setup-x64.exe 2.0.0 277807593c127184a8fea9072bbe30e9e75ec1420d",
     "snippet_en": "Check the layout in 3D and inspect waists, spots and receivers in 2D. Study a resonator on its own, or connect pump optics, an oscillator and a relay. Weft Agent adds a project workspace, mid-run instructions and tool hi"
   },
   {
