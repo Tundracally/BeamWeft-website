@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BeamWeft 技术文档与手册 · Documentation Center (v2.0.0)</title>
-  <meta name="description" content="BeamWeft v2.0.0 官方技术文档与用户手册：涵盖新手快速开始、自由实验台操作指南、多级整机系统链、物理符号约定、65 项确定性求解器参考手册、MCP/CLI 工具箱与排障指南。">
+  <meta name="description" content="BeamWeft v2.0.0 官方技术文档与用户手册：涵盖新手快速开始、自由实验台操作指南、多级整机系统链、物理符号约定、65 项确定性求解器参考手册、外部 MCP 接入与排障指南。">
   <link rel="canonical" href="https://beamweft.com/docs/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -36,10 +36,10 @@
           <span class="doc-card-foot"><span data-lang="zh">查看 7 篇教程 →</span><span data-lang="en">View 7 Tutorials →</span></span>
         </a>
         <a class="doc-card" href="/docs/agent-toolkit/">
-          <span class="doc-card-tag">MCP &amp; CLI</span>
-          <h3><span data-lang="zh">Weft Agent 与外部工具箱</span><span data-lang="en">Weft Agent & external tools</span></h3>
-          <p><span data-lang="zh">在桌面工作区读取资料、补充要求并核对计算。外部助手可通过 MCP 或 CLI 调用同一套求解器。</span><span data-lang="en">Use project files, steer a run and inspect results. External assistants can call the same solvers through MCP or the CLI.</span></p>
-          <span class="doc-card-foot"><span data-lang="zh">工具箱手册 →</span><span data-lang="en">Agent &amp; MCP Guide →</span></span>
+          <span class="doc-card-tag">AGENT &amp; MCP</span>
+          <h3><span data-lang="zh">Weft Agent 与外部 MCP</span><span data-lang="en">Weft Agent and MCP</span></h3>
+          <p><span data-lang="zh">在桌面工作区读取资料、补充要求并核对计算。外部助手通过 MCP 操作同一份已保存工程。</span><span data-lang="en">Use project files, steer a run and inspect results. External assistants use MCP to edit the same saved project.</span></p>
+          <span class="doc-card-foot"><span data-lang="zh">接入教程 →</span><span data-lang="en">Agent &amp; MCP Guide →</span></span>
         </a>
       </div>
 
@@ -63,7 +63,7 @@
         <a class="doc-card" href="/docs/solvers/">
           <span class="doc-card-tag">REFERENCE · 65 SOLVERS</span>
           <h3><span data-lang="zh">确定性物理求解器参考目录</span><span data-lang="en">Physics Solvers Reference (65)</span></h3>
-          <p><span data-lang="zh">按 8 大物理域检索全部 65 项已注册求解器，查看入参类型、默认值、单位与可直接运行的最小 JSON 和 CLI 示例。</span><span data-lang="en">Search and filter all 65 registered solvers across 8 domains with field types, defaults, units, and runnable minimal JSON/CLI examples.</span></p>
+          <p><span data-lang="zh">按 8 大物理域检索全部 65 项已注册求解器，查看入参类型、默认值、单位与示例 JSON 与 MCP 调用方法。</span><span data-lang="en">Search and filter all 65 registered solvers across 8 domains with field types, defaults, units, and JSON examples and MCP operations.</span></p>
         </a>
         <a class="doc-card" href="/docs/troubleshooting/">
           <span class="doc-card-tag">DIAGNOSTICS</span>
@@ -73,7 +73,7 @@
         <a class="doc-card" href="/docs/architecture/">
           <span class="doc-card-tag">PLATFORM · SOURCE MAP</span>
           <h3><span data-lang="zh">系统架构与源码结构</span><span data-lang="en">Architecture &amp; Source Map</span></h3>
-          <p><span data-lang="zh">了解物理引擎、Weft Agent、独立工具箱和 .beamweft 工程文件的数据流。</span><span data-lang="en">Follow data between the physics engine, Weft Agent, the standalone toolkit and .beamweft project files.</span></p>
+          <p><span data-lang="zh">了解手动操作、Weft Agent 和外部助手如何共享工程、版本与计算结果。</span><span data-lang="en">See how manual edits, Weft Agent and external hosts share projects, revisions and results.</span></p>
         </a>
       </div>
 

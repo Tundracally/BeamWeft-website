@@ -30,12 +30,6 @@ const passages = [
   ['dl.title',
     'ᠲᠠᠲᠠᠵᠤ ᠠᠪᠬᠤ',
     'ᠵᠥᠭᠡᠯᠡᠨ ᠬᠡᠷᠡᠭᠰᠡᠯ ᠢ ᠦᠨ᠎ᠡ ᠲᠥᠯᠥᠪᠦᠷᠢ ᠦᠭᠡᠢ ᠲᠠᠲᠠᠵᠤ ᠠᠪᠴᠤ ᠪᠣᠯᠣᠨ᠎ᠠ᠃ ᠡᠬᠢ ᠺᠣᠳ᠋ ᠢ GitHub ᠳᠡᠭᠡᠷ᠎ᠡ ᠨᠡᠶᠢᠲᠡᠯᠡᠭᠰᠡᠨ ᠪᠠᠶᠢᠨ᠎ᠠ᠃'],
-  ['dl.desktopTitle',
-    'ᠰᠠᠭᠤᠯᠭᠠᠬᠤ ᠵᠠᠭᠠᠪᠤᠷᠢ',
-    'Windows ᠤᠨ ᠬᠤᠪᠢᠯᠪᠤᠷᠢ ᠶᠢ ᠲᠠᠲᠠᠵᠤ ᠠᠪᠤᠭᠠᠳ᠂ ᠰᠠᠭᠤᠯᠭᠠᠬᠤ ᠹᠠᠢᠯ ᠢ ᠬᠣᠶᠠᠷ ᠲᠣᠪᠰᠢᠵᠤ ᠨᠡᠭᠡᠭᠡᠷᠡᠢ᠃ ᠰᠠᠭᠤᠯᠭᠠᠭᠰᠠᠨ ᠤ ᠳᠠᠷᠠᠭ᠎ᠠ ᠰᠦᠯᠵᠢᠶ᠎ᠡ ᠳᠦ ᠬᠣᠯᠪᠣᠭᠳᠠᠬᠤ ᠦᠭᠡᠢ ᠪᠡᠷ ᠬᠡᠷᠡᠭᠯᠡᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃'],
-  ['dl.kitTitle',
-    'ᠬᠢᠮᠡᠯ ᠣᠶᠤᠨ ᠤ ᠪᠠᠭᠠᠵᠢ',
-    'AI Agent ᠨᠢ MCP ᠪᠤᠶᠤ CLI ᠪᠡᠷ ᠳᠠᠮᠵᠢᠨ BeamWeft ᠶᠢᠨ ᠲᠣᠭᠠᠴᠠᠭᠠᠨ ᠤ ᠠᠷᠭ᠎ᠠ ᠶᠢ ᠳᠠᠭᠤᠳᠠᠵᠤ᠂ ᠦᠷ᠎ᠡ ᠳ᠋ᠦᠩ ᠢ ᠵᠢᠷᠤᠭ ᠢᠶᠠᠷ ᠦᠵᠡᠭᠦᠯᠵᠦ ᠪᠣᠯᠣᠨ᠎ᠠ᠃'],
   ['comm.title',
     'ᠬᠠᠮᠲᠤᠷᠠᠨ ᠠᠵᠢᠯᠯᠠᠬᠤ',
     'ᠲᠠ ᠲᠣᠭᠠᠴᠠᠭᠠᠨ ᠤ ᠦᠷ᠎ᠡ ᠳ᠋ᠦᠩ ᠢ ᠲᠤᠷᠰᠢᠯᠲᠠ ᠶᠢᠨ ᠳ᠋ᠦᠩ ᠲᠡᠢ ᠬᠠᠷᠢᠴᠠᠭᠤᠯᠵᠤ᠂ ᠰᠠᠨᠠᠯ ᠵᠥᠪᠯᠡᠮᠵᠢ ᠪᠡᠨ ᠪᠢᠳᠡᠨ ᠳᠦ ᠢᠷᠡᠭᠦᠯᠦᠨ᠎ᠡ ᠦᠦ᠃'],
@@ -48,6 +42,7 @@ const language = 'mn-Mong';
 const preference = 'beamweft-home-copy';
 const navigation = {
   'nav.workbench': 'ᠠᠵᠢᠯ ᠤᠨ ᠲᠠᠪᠴᠠᠩ',
+  'nav.agents': 'Agent · MCP',
   'nav.docs': 'ᠵᠠᠭᠠᠪᠤᠷᠢ',
   'nav.kb': 'ᠮᠡᠳᠡᠯᠭᠡ ᠶᠢᠨ ᠰᠠᠩ',
   'nav.tools': 'ᠲᠣᠭᠠᠴᠠᠭᠤᠷ',
@@ -75,7 +70,7 @@ function showMongolian() {
   }
   const badge = document.querySelector('.beam-hero-copy .eyebrow');
   const version = badge.textContent.match(/v[\d.]+/)?.[0];
-  badge.lastChild.textContent = ['APACHE-2.0', version, 'MCP & CLI'].filter(Boolean).join(' · ');
+  badge.lastChild.textContent = ['APACHE-2.0', version, 'MCP'].filter(Boolean).join(' · ');
   for (const [key, title, text] of passages) {
     const heading = document.querySelector(`[data-i18n="${key}"],[data-i18n-html="${key}"]`);
     const paragraph = heading?.nextElementSibling;

@@ -20,13 +20,13 @@
   </url>
   <url>
     <loc>https://beamweft.com/docs/physics-conventions/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://beamweft.com/docs/bench-guide/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -38,7 +38,7 @@
   </url>
   <url>
     <loc>https://beamweft.com/docs/tutorials/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.92</priority>
   </url>
@@ -73,50 +73,44 @@
     <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://beamweft.com/skills/beamweft-agent-toolkit/</loc>
+    <loc>https://beamweft.com/tools/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
-    <loc>https://beamweft.com/tools/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
     <loc>https://beamweft.com/benchmarks/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://beamweft.com/kb/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://beamweft.com/kb/thermal-lensing-resonator/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://beamweft.com/kb/femtosecond-grating-cpa/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://beamweft.com/kb/kgw-raman-yellow-laser/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://beamweft.com/kb/355nm-lbo-thg/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

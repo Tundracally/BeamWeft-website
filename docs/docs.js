@@ -30,7 +30,7 @@
       zh: '参考与接口 · Reference', en: 'Reference',
       items: [
         { href: '/docs/solvers/', zh: '确定性物理求解器目录', en: 'Physics Solvers Reference', count: '65' },
-        { href: '/docs/agent-toolkit/', zh: 'Weft Agent 与工具箱', en: 'Weft Agent & Toolkit', count: '12' },
+        { href: '/docs/agent-toolkit/', zh: 'Weft Agent 与外部 MCP', en: 'Weft Agent and MCP' },
         { href: '/docs/troubleshooting/', zh: '常见报错与排障指南', en: 'Troubleshooting & FAQ' },
       ],
     },
@@ -114,7 +114,7 @@
               <a href="/kb/" data-t="navKb"></a>
               <a href="/tools/" data-t="navTools"></a>
               <a href="/benchmarks/" data-t="navBench"></a>
-              <a href="/skills/beamweft-agent-toolkit/" data-t="navToolkit"></a>
+              <a href="/docs/agent-toolkit/" data-t="navMcp"></a>
               <a href="https://github.com/Tundracally/BeamWeft" target="_blank" rel="noreferrer">GitHub</a>
             </nav>
             <div class="docs-header-right">
@@ -170,6 +170,7 @@
     wireTabs();
     wireCopyButtons();
     mountSearchModal();
+    document.getElementById('docs-print')?.addEventListener('click', () => window.print());
 
     document.getElementById('docs-lang-toggle')?.addEventListener('click', () => applyLang(lang === 'en' ? 'zh' : 'en', true));
     document.getElementById('docs-theme-toggle')?.addEventListener('click', () => {
@@ -193,7 +194,7 @@
       navKb: t('知识库', 'Knowledge Base'),
       navTools: t('在线计算器', 'Calculators'),
       navBench: t('基准验证', 'Benchmarks'),
-      navToolkit: t('AI 工具箱', 'AI Toolkit'),
+      navMcp: t('MCP 接入', 'MCP setup'),
       searchPh: t('搜索文档与 65 项求解器…', 'Search docs & 65 solvers…'),
     };
     document.querySelectorAll('[data-t]').forEach((el) => {
@@ -203,6 +204,9 @@
     document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
       el.textContent = t(el.getAttribute('data-zh'), el.getAttribute('data-en'));
     });
+    document.querySelectorAll('.code-copy-btn').forEach((btn) => { btn.textContent = t('复制', 'Copy'); });
+    const page = FLAT_NAV.find((item) => item.href === currentPath());
+    if (page) document.title = t(page.zh, page.en) + ' · BeamWeft';
     const langBtn = document.getElementById('docs-lang-toggle');
     if (langBtn) langBtn.textContent = lang === 'en' ? '中文' : 'EN';
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
@@ -274,17 +278,17 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'code-copy-btn';
-      btn.textContent = 'Copy';
+      btn.textContent = t('复制', 'Copy');
       btn.addEventListener('click', async () => {
         const code = pre.querySelector('code');
         const text = (code ? code.textContent : pre.textContent).trim();
         try {
           await navigator.clipboard.writeText(text);
-          btn.textContent = 'Copied';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+          btn.textContent = t('已复制', 'Copied');
+          setTimeout(() => { btn.textContent = t('复制', 'Copy'); }, 1400);
         } catch {
-          btn.textContent = 'Failed';
-          setTimeout(() => { btn.textContent = 'Copy'; }, 1400);
+          btn.textContent = t('复制失败', 'Failed');
+          setTimeout(() => { btn.textContent = t('复制', 'Copy'); }, 1400);
         }
       });
       pre.appendChild(btn);
@@ -340,11 +344,12 @@
           }
         });
         data.pages.forEach((p) => {
-          const hay = `${p.page} ${p.heading} ${p.snippet}`.toLowerCase();
+          const hay = [p.page, p.heading, p.text || p.snippet].join(" ").toLowerCase();
           if (hay.includes(q)) {
             const title = (lang === 'en' ? (p.heading_en || p.heading) : (p.heading_zh || p.heading)) || p.heading;
             const snip = (lang === 'en' ? (p.snippet_en || p.snippet) : (p.snippet_zh || p.snippet)) || p.snippet;
-            hits.push({ url: p.url, title, tag: p.page, snip: snip.slice(0, 140) });
+            const page = FLAT_NAV.find((item) => item.href === p.url.split('#')[0]);
+            hits.push({ url: p.url, title, tag: page ? t(page.zh, page.en) : p.page, snip: snip.slice(0, 140) });
           }
         });
       }
@@ -427,7 +432,7 @@
             const meta = data.categories[s.category] || { zh: s.category, en: s.category };
             const isOpen = targetHash && targetHash === s.name;
             const exJson = s.example ? JSON.stringify(s.example, null, 2) : '{}';
-            const cliCmd = `python launch.py schema ${s.name}\npython launch.py study ${s.name} inputs.json`;
+            const discover = JSON.stringify({ workspace_id: '<workspace_id>', name: s.name }, null, 2);
             return `
               <details class="solver-card" id="solver-${esc(s.name)}" ${isOpen ? 'open' : ''}>
                 <summary>
@@ -454,9 +459,11 @@
                         </tr>`).join('')}
                       </tbody>
                     </table></div>` : ''}
-                  <h4>${esc(t('CLI / MCP 调用与最小示例', 'CLI / MCP Invocation & Minimal Example'))}</h4>
-                  <pre><code>${esc(cliCmd)}</code></pre>
-                  ${s.example ? `<pre><code>${esc(exJson)}</code></pre>` : ''}
+                  <h4>${esc(t('查询参数 · beamweft_tools', 'Inspect inputs · beamweft_tools'))}</h4>
+                  <pre><code>${esc(discover)}</code></pre>
+                  ${s.example
+                    ? `<h4>${esc(t('示例参数 · arguments', 'Example arguments'))}</h4><pre><code>${esc(exJson)}</code></pre>`
+                    : `<p>${esc(t('请在工作台中选择图像原件或载入图像示例。', 'Select a source image or load the image example in the workbench.'))}</p>`}
                 </div>
               </details>`;
           }).join('')}

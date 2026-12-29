@@ -58,10 +58,14 @@
   #primary-nav[lang="mn-Mong"] a { height: 112px; }
 }
 @media (min-width: 961px) and (max-width: 1370px) {
-  .top .nav-shell { gap: 14px; padding-inline: 18px; }
-  .top .nav-shell nav { gap: 9px; }
+  .top .nav-shell { gap: 14px; }
+  .top .nav-shell nav { gap:clamp(9px,1.3vw,20px); }
   .top .nav-shell nav a { font-size: 13px; letter-spacing: 0; }
   .top .nav-actions > button span { position: absolute; clip-path: inset(100%); width: 1px; height: 1px; overflow: hidden; }
+}
+@media (min-width: 961px) and (max-width: 1090px) {
+  .top .nav-shell { padding-inline:16px;gap:12px; }
+  .top .nav-shell nav { gap:9px; }
 }
 
 /* Only the prose flows top to bottom. Keep the headings and their IDs intact. */
@@ -101,7 +105,7 @@
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(90deg, #05080766, #05080799 min(500px, 49vw), transparent 65%);
 }
-.beam-hero-copy .mn-reading > * { height: clamp(210px, 27svh, 280px); }
+.beam-hero-copy .mn-reading > * { height: clamp(264px,30svh,312px); }
 [data-home-mn] .beam-hero-copy h1 { font-size: clamp(82px, min(8.2vw, 13svh), 130px); }
 @media (max-height: 810px) {
   [data-home-mn] .beam-hint { display: none; }
@@ -113,7 +117,7 @@
 .product-text .mn-reading, .tier-card .mn-reading, .wechat-card .mn-reading { margin-top: 18px; }
 .tier-card .mn-reading, .wechat-card .mn-reading { margin-bottom: 14px; }
 .tier-card .mn-reading > *, .wechat-card .mn-reading > * { height: 202px; }
-@media (min-width: 721px) and (max-width: 1200px) {
+@media (min-width: 721px) and (max-width: 1350px) {
   .bench-copy .mn-reading > * { font-size: 19px; height: 315px; }
   .bench-copy .mn-reading > :first-child { font-size: 25px; }
   .product-text .mn-reading > * { height: 275px; }

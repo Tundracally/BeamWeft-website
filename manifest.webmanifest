@@ -1,11 +1,11 @@
 {
   "name": "BeamWeft · 激光光学仿真工作台 (by Tundrak)",
   "short_name": "BeamWeft",
-  "description": "64 项确定性激光物理求解器、多段全链路光学画布与 13 项 MCP/CLI AI 工具箱",
+  "description": "在 3D 实验台搭建光路，在 2D 量光斑。手动操作、Weft Agent 与外部 MCP 共用同一份工程。",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0c100d",
-  "theme_color": "#0c100d",
+  "background_color": "#0a100f",
+  "theme_color": "#0a100f",
   "icons": [
     {
       "src": "./assets/icon-192.png",

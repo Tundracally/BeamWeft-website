@@ -25,35 +25,18 @@
       </p>
 
       <h2 id="installation"><span data-lang="zh">1. 安装与运行环境</span><span data-lang="en">1. Installation &amp; Requirements</span></h2>
-      <div class="doc-tabs">
-        <div class="doc-tablist" role="tablist">
-          <button type="button" role="tab" aria-selected="true"><span data-lang="zh">Windows 安装包（推荐）</span><span data-lang="en">Windows Installer</span></button>
-          <button type="button" role="tab" aria-selected="false"><span data-lang="zh">源码运行（开发/跨平台）</span><span data-lang="en">From Source</span></button>
-          <button type="button" role="tab" aria-selected="false"><span data-lang="zh">仅安装 AI 工具箱（CLI/MCP）</span><span data-lang="en">Agent Toolkit Only</span></button>
-        </div>
-        <div class="doc-tabpanel" role="tabpanel">
-          <ol>
-            <li><span data-lang="zh">从 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Setup-x64.exe">GitHub Release v2.0.0</a> 下载 <code>BeamWeft-Setup-x64.exe</code>（Windows 10/11 x64，内含 Python 运行时与 Cython 编译物理核心，无需预先安装 Python 或 Node.js）。</span><span data-lang="en">Download <code>BeamWeft-Setup-x64.exe</code> from <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Setup-x64.exe">GitHub Release v2.0.0</a> (Windows 10/11 x64, bundles Python runtime and compiled physics core).</span></li>
-            <li><span data-lang="zh">运行安装程序；安装完成后直接从开始菜单或桌面快捷方式启动 BeamWeft。</span><span data-lang="en">Run the installer and launch BeamWeft from the Start Menu or desktop shortcut.</span></li>
-            <li><span data-lang="zh">运行前请将文件 SHA-256 与<a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/SHA256SUMS.txt">发行校验清单</a>核对。</span><span data-lang="en">Check the SHA-256 value against the <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/SHA256SUMS.txt">release checksums</a> before running the installer.</span></li>
-          </ol>
-        </div>
-        <div class="doc-tabpanel" role="tabpanel" hidden>
-          <pre><code>git clone --recurse-submodules https://github.com/Tundracally/BeamWeft.git
+      <ol>
+      <li><span data-lang="zh">下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.2/BeamWeft-Setup-x64.exe" data-download="desktop"><code>BeamWeft-Setup-x64.exe</code></a>，适用于 Windows 10/11 x64，内含本机计算运行时和 MCP 入口。</span><span data-lang="en">Download <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.2/BeamWeft-Setup-x64.exe" data-download="desktop"><code>BeamWeft-Setup-x64.exe</code></a> for Windows 10/11 x64. It includes the local runtime and MCP launcher.</span></li>
+      <li><span data-lang="zh">在下载目录打开 PowerShell，执行下方命令，将得到的 SHA-256 与<a href="https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.2">同一发行版的校验清单</a>核对。</span><span data-lang="en">Open PowerShell in your download folder and compare the SHA-256 returned below with the <a href="https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.2">checksums for this release</a>.</span><pre><code>Get-FileHash -Algorithm SHA256 .\BeamWeft-Setup-x64.exe</code></pre></li>
+      <li><span data-lang="zh">核对一致后运行安装程序，从开始菜单打开 BeamWeft，即可离线手动仿真。</span><span data-lang="en">When the hashes match, run the installer and open BeamWeft from the Start menu. Manual simulation works offline.</span></li>
+      </ol>
+      <div class="admon"><p><span data-lang="zh">已经用 Codex 或 Claude Code？<a href="/docs/agent-toolkit/#shared">注册安装目录里的 MCP 服务</a>即可。使用右侧 Weft Agent 时，再<a href="/docs/agent-toolkit/#desktop-agent">设置模型 API</a>。</span><span data-lang="en">Already using Codex or Claude Code? <a href="/docs/agent-toolkit/#shared">Register the bundled MCP server</a>. To use the Weft Agent side panel, <a href="/docs/agent-toolkit/#desktop-agent">configure a model API</a>.</span></p></div>
+      <details><summary><span data-lang="zh">开发者 · 从源码启动</span><span data-lang="en">Developers · Run from source</span></summary>
+      <p><span data-lang="zh">在 Windows 上按<a href="https://github.com/Tundracally/BeamWeft#readme">主仓说明</a>准备开发环境，再运行启动脚本。</span><span data-lang="en">On Windows, prepare the development environment using the <a href="https://github.com/Tundracally/BeamWeft#readme">repository instructions</a>, then run the launcher.</span></p>
+      <pre><code>git clone https://github.com/Tundracally/BeamWeft.git
 cd BeamWeft
 .\Launch-BeamWeft.bat</code></pre>
-        </div>
-        <div class="doc-tabpanel" role="tabpanel" hidden>
-          <p><span data-lang="zh">只需使用 CLI 或 MCP 时，请下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Agent.pyz">Agent Toolkit 0.3.2</a>（引擎 2.0.0），先按<a href="/docs/agent-toolkit/#install-toolkit">工具箱安装说明</a>核对 SHA-256，再用 Windows PowerShell 和 Python 3.11 或更高版本运行以下命令。</span><span data-lang="en">For CLI or MCP use, download <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0/BeamWeft-Agent.pyz">Agent Toolkit 0.3.2</a> with engine 2.0.0. Verify its SHA-256 against the <a href="/docs/agent-toolkit/#install-toolkit">setup guide</a>, then use Windows PowerShell and Python 3.11 or later.</span></p>
-          <pre><code>py -3 .\BeamWeft-Agent.pyz --agent other
-py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" capabilities</code></pre>
-        </div>
-      </div>
-
-      <div class="admon">
-        <div class="admon-title"><span data-lang="zh">说明 · 离线运行与大模型配置</span><span data-lang="en">Note · Offline Execution &amp; Optional LLM</span></div>
-        <p><span data-lang="zh">BeamWeft 无需注册账号、无需激活码，所有 65 项确定性物理计算、自由实验台与多级整机仿真均 100% 本地离线运行。顶部栏的 <strong>Agent</strong> 抽屉为可选功能；未配置模型 API 密钥或 Codex CLI 时，软件不会报错，所有仿真与导出功能均不受影响。</span><span data-lang="en">No login or license activation is required. All 65 deterministic physics solvers, bench calculations, and exports run locally offline. The <strong>Agent</strong> drawer is optional; omitting LLM credentials does not block any simulation workflow.</span></p>
-      </div>
+      </details>
 
       <h2 id="workspace-anatomy"><span data-lang="zh">2. 从一个空白工程开始</span><span data-lang="en">2. Start with a blank project</span></h2>
       <ul>
@@ -67,7 +50,7 @@ py -3 "$env:LOCALAPPDATA\BeamWeft\AgentToolkit\launch.py" capabilities</code></p
       </figure>
       <h2 id="first-cavity"><span data-lang="zh">3. 复算四镜 Z 形腔</span><span data-lang="en">3. Recalculate a four-mirror Z cavity</span></h2>
       <ol>
-        <li><span data-lang="zh"><a href="/assets/workbench-2/Ti-Sapphire-800.beamweft" download><span data-lang="zh">下载 800 nm 钛宝石 Z 形腔</span><span data-lang="en">Download the 800 nm Ti:sapphire cavity</span></a>。从工作台的<strong>文件</strong>菜单打开工程，选择 <strong>2D 光路</strong>。</span><span data-lang="en"><a href="/assets/workbench-2/Ti-Sapphire-800.beamweft" download><span data-lang="zh">下载 800 nm 钛宝石 Z 形腔</span><span data-lang="en">Download the 800 nm Ti:sapphire cavity</span></a>. Open the project from the <strong>File</strong> menu and select <strong>2D</strong>.</span></li>
+        <li><span data-lang="zh"><a href="/assets/workbench-2/Ti-Sapphire-800.beamweft" download>下载 800 nm 钛宝石 Z 形腔</a>。从工作台的<strong>文件</strong>菜单打开工程，选择 <strong>2D 光路</strong>。</span><span data-lang="en"><a href="/assets/workbench-2/Ti-Sapphire-800.beamweft" download>Download the 800 nm Ti:sapphire cavity</a>. Open the project from the <strong>File</strong> menu and select <strong>2D</strong>.</span></li>
         <li><span data-lang="zh">核对波长 800 nm 与四面镜的位置。两面凹面镜之间放置 3 mm 的钛宝石。这个冷腔示例没有热透镜。</span><span data-lang="en">Check the 800 nm wavelength and the positions of all four mirrors. A 3 mm Ti:sapphire crystal lies between the curved mirrors. The cold-cavity example omits thermal lensing.</span></li>
         <li><span data-lang="zh">检查切向 T 和弧矢 S 两个方向的稳定性。两轴最小束腰半径分别约为 31.87 µm 和 31.44 µm。单独选择镜面时，右侧读数为该镜所在位置的半径。</span><span data-lang="en">Check stability in both tangential and sagittal planes. The smallest waist radii are about 31.87 µm and 31.44 µm. Selecting a mirror shows the local radii at that mirror.</span></li>
         <li><span data-lang="zh">更改一段臂长，比较束腰和稳定性的变化。保存新版本后，用<strong>保存工程文件</strong>导出副本。</span><span data-lang="en">Change one arm length and compare the mode waists and stability. Save the revision and choose <strong>Save project file</strong> to export a copy.</span></li>

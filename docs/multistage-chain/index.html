@@ -38,7 +38,7 @@
 
       <h2 id="building-a-chain"><span data-lang="zh">2. 组装与检查多级整机</span><span data-lang="en">2. Assemble and inspect the system</span></h2>
       <ol>
-        <li><span data-lang="zh"><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download><span data-lang="zh">下载 1030 nm Yb:YAG 整机</span><span data-lang="en">Download the 1030 nm Yb:YAG system</span></a>。在桌面端选择<strong>文件</strong>打开工程，查看多级链路。也可新建工程，用<strong>添加功能级</strong>建立各段。</span><span data-lang="en"><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download><span data-lang="zh">下载 1030 nm Yb:YAG 整机</span><span data-lang="en">Download the 1030 nm Yb:YAG system</span></a>. Open the project from the <strong>File</strong> menu. To begin from scratch, create a project and use <strong>Add stage</strong> to assemble the stages.</span></li>
+        <li><span data-lang="zh"><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download>下载 1030 nm Yb:YAG 整机</a>。在桌面端选择<strong>文件</strong>打开工程，查看多级链路。也可新建工程，用<strong>添加功能级</strong>建立各段。</span><span data-lang="en"><a href="/assets/workbench-2/Yb-YAG-1030.beamweft" download>Download the 1030 nm Yb:YAG system</a>. Open the project from the <strong>File</strong> menu. To begin from scratch, create a project and use <strong>Add stage</strong> to assemble the stages.</span></li>
         <li><span data-lang="zh">泵浦段为 940 nm、35 W 的等效高斯光束，经两片透镜进入 Yb:YAG。每片功率透过率设为 99.5%，晶体入射泵浦功率约为 34.65 W。</span><span data-lang="en">A 940 nm, 35 W Gaussian pump passes through two lenses into Yb:YAG. With each lens set to 99.5% power transmission, about 34.65 W reaches the crystal.</span></li>
         <li><span data-lang="zh">切到 3D 检查 V 形腔折叠方向，再切到 2D 检查 1030 nm 输出、近场监测和 4f 中继像面。</span><span data-lang="en">Inspect the V-fold orientation in 3D. Return to 2D to check the 1030 nm output, near-field monitor and 4f relay image plane.</span></li>
       </ol>
@@ -61,14 +61,16 @@
         <li><code>失败</code>（Failed）：<span data-lang="zh">存在阻断性图结构问题或首级求解失败。</span><span data-lang="en">Graph validation issue or root-stage failure.</span></li>
       </ul>
 
-      <h2 id="versioning-json"><span data-lang="zh">5. 版本回滚与 JSON / 命令行互通</span><span data-lang="en">5. Revision Rollback &amp; JSON / CLI Parity</span></h2>
-      <p><span data-lang="zh">每次保存都会生成不可变系统修订号（<code>#id</code>），通过左上角版本下拉框可随时切回任意历史版本；在底部 <strong>保存、版本与导入导出</strong> 页签可导出或粘贴完整系统图 JSON，该 JSON 与命令行 <code>beamweft_chain</code> 格式完全兼容。</span><span data-lang="en">Each save creates an immutable system revision (<code>#id</code>) selectable from the top-left revision picker. Export or import complete graph JSON under <strong>Save, revisions &amp; JSON</strong>; the format is directly compatible with CLI/MCP <code>beamweft_chain</code>.</span></p>
+      <h2 id="versioning-json"><span data-lang="zh">5. 定位区段和复核版本</span><span data-lang="en">5. Inspect a section and verify a revision</span></h2>
+      <p><span data-lang="zh">在 2D 或 3D 视图选择「区段」，可以只看一段，也可返回整机。切换视图保持原有连接。移动观察探针只改变取样位置，移动传播终点会改变模型。</span><span data-lang="en">Choose a section in 2D or 3D, then return to the whole system. Switching views preserves all connections. Moving the observation probe changes only the sampling position. Moving the endpoint changes the propagation model.</span></p>
+      <p><span data-lang="zh">修改下游参数时，可复用未受影响的上游区段。查看「仿真结果」中的节点来源，选择「全量复算」可重新求解并核对结果。</span><span data-lang="en">After a downstream edit, unaffected sections can be reused. Review the source of each node in Simulation results. Choose full recomputation to check the result with a fresh solve.</span></p>
+      <p><span data-lang="zh">每次保存都会生成系统版本。可在版本列表切换设计，在「保存、版本与导入导出」中查看系统图 JSON。通过 MCP 修改时，用 <code>save_system_chain</code> 指定父版本，再用 <code>run_system_chain</code> 运行新版本。</span><span data-lang="en">Each save creates a system revision. Switch designs in the revision picker or inspect graph JSON under Save, revisions &amp; JSON. For MCP edits, provide the parent revision to <code>save_system_chain</code> and run the new version with <code>run_system_chain</code>.</span></p>
 
       <section class="see-also">
         <h3>See Also</h3>
         <div class="see-also-links">
           <a href="/docs/tutorials/#tut-relay"><span data-lang="zh">复核 4f 中继</span><span data-lang="en">Verify the 4f relay</span></a>
-          <a href="/docs/agent-toolkit/#mcp-table"><span data-lang="zh">CLI / MCP: beamweft_chain</span><span data-lang="en">CLI / MCP: beamweft_chain</span></a>
+          <a href="/docs/agent-toolkit/#mcp-table"><span data-lang="zh">通过 MCP 操作整机</span><span data-lang="en">System operations via MCP</span></a>
           <a href="/kb/kgw-raman-yellow-laser/"><span data-lang="zh">算例：KGW 拉曼与黄光倍频级联</span><span data-lang="en">Case Note: KGW Raman Cascade</span></a>
         </div>
       </section>

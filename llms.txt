@@ -1,39 +1,27 @@
-# BeamWeft (Apache-2.0 Open Source)
+# BeamWeft 2.0.0
 
-> BeamWeft 2.0.0 is an open-source laser and optics workbench. Its 2D and 3D views share one project. Weft Agent can inspect workspace files and run local calculations. Agent Toolkit 0.3.2 provides MCP and CLI access to the same engine.
+> BeamWeft is an open-source laser and optics workbench for Windows x64. The 3D optical table and 2D measurements show one project. Manual editing, the built-in Weft Agent and external MCP clients use the same local workbench service and saved versions.
 
-## Core Pages & Repositories
-- [BeamWeft Official Homepage](https://beamweft.com/): Product overview, interactive cavity demo, real-solver simulation videos, and free pre-compiled Windows desktop download.
-- [Technical Documentation & User Manual Center](https://beamweft.com/docs/): Bilingual three-pane technical manual covering quickstart, physics conventions, Free Optical Bench, SystemChain, 7 step-by-step tutorials, all 65 physics solvers, Agent & MCP/CLI toolkit, troubleshooting, architecture whitepaper PDF, and v2.0.0 release notes.
-- [Main Workbench GitHub Repository (Apache-2.0)](https://github.com/Tundracally/BeamWeft): Full Python physics kernel, React Free Optical Bench frontend, desktop build pipeline, and 2,000+ automated tests.
-- [Agent Toolkit GitHub Repository (Apache-2.0)](https://github.com/Tundracally/BeamWeft-toolkit): 12 MCP tools / 13 CLI commands, zero-glue publication SVG/PNG visualizer, and portable Agent Skill.
-- [Verification Benchmarks Repository](https://github.com/Tundracally/beamweft-benchmarks): Reproducible accuracy scripts against reZonator 2, Manley–Rowe conservation, passive Q-switch balance, GNLSE solitons, and HeNe holdout data.
-- [BeamWeft Agent Toolkit (MCP + CLI + Skill)](https://beamweft.com/skills/beamweft-agent-toolkit/): One-line Windows setup for Antigravity, Codex, Claude Code, WorkBuddy, TRAE, DeepSeek Harness, and generic stdio MCP hosts, plus the 1064→1176.8 nm KGW Raman full-chain example.
-- [Photonics Knowledge Base Index](https://beamweft.com/kb/): Bilingual worked laser engineering case notes backed by real BeamWeft solver runs and dual dark/paper-light figures.
-- [Free Online Photonics Calculators (4-in-1)](https://beamweft.com/tools/): Zero-login browser calculators for Gaussian beam single-lens focusing (live SVG), two-mirror g1*g2 stability diagrams (live SVG), Treacy grating pair GDD/TOD, and SHG/SFG/DFG/Raman wavelength & quantum-limit conversion.
-- [Independent Verification Benchmarks](https://beamweft.com/benchmarks/): Full accuracy audit vs reZonator2, Manley–Rowe conservation, passive Q-switch energy balance, GNLSE soliton error, HeNe experimental holdout, and objective comparison with reZonator, LASCAD, SNLO, RP Resonator, and Zemax.
-- [Complete Technical Reference (llms-full.txt)](https://beamweft.com/llms-full.txt): Full catalog of all 65 deterministic physics solvers, all 12 MCP / 13 CLI tools, independent verification benchmarks, physical boundaries, and software comparison.
+## Install and run
 
-## Representative Worked Examples (Spanning Four Physics Domains)
-- [High-Power End-Pumped Thermal Lensing & Folded Cavity Guide](https://beamweft.com/kb/thermal-lensing-resonator/): 1030 nm Yb:YAG 14° folded cavity T/S astigmatic stability curves (`f_th = 80..500 mm`), dynamic mode-matching sensitivity, 38 W thermo-optical fixed point, and LG transverse-mode M² `< 0.5%` convergence with honest hard-aperture refusal.
-- [800 nm Femtosecond Grating CPA Dispersion Management Guide](https://beamweft.com/kb/femtosecond-grating-cpa/): Treacy parallel grating pair analytical GDD/TOD formulas, 100-pass chirped-mirror stretcher (`+100,000 fs²`), 3 mm Ti:Sapphire (`sapphire_e`) Frantz–Nodvik amplification, and 1200 line/mm compression back to `121 fs / 23.39 kW`.
-- [1064→1176.8 nm KGW Stimulated Raman & 588.4 nm Yellow SHG Cascade](https://beamweft.com/kb/kgw-raman-yellow-laser/): KGW `901 cm⁻¹` (`E∥Nm`) Raman gain-guiding waist compression (`~46 µm`), quantum-defect heat load, spectator-wave Sellmeier dispersion, and cascaded LBO-I yellow SHG boundaries.
-- [940 nm pump to 1030 nm Yb:YAG oscillator and 4f relay](https://beamweft.com/docs/multistage-chain/)
-- [800 nm Ti:sapphire Z cavity](https://beamweft.com/docs/quickstart/)
+- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.2/BeamWeft-Setup-x64.exe) includes the physics engine, Weft Agent and BeamWeft-MCP.exe.
+- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.2) and [machine-readable release metadata](https://beamweft.com/release.json).
+- [First project](https://beamweft.com/docs/quickstart/) covers installation and manual design. The physics engine runs locally without an AI account or API key.
+- [Weft Agent](https://beamweft.com/docs/agent-toolkit/#desktop-agent) uses a configured model API. Reference workspace files and review tool results in the right-hand conversation.
+- [External agents](https://beamweft.com/docs/agent-toolkit/) connect through the installed BeamWeft-MCP.exe via stdio. A host such as Codex or Claude Code supplies the model. Select a workspace and project explicitly. The desktop displays changes to saved versions. Unsaved drafts remain in the editor.
+- [Headless operation](https://beamweft.com/docs/agent-toolkit/#headless) uses the same workbench service. Model providers may receive task prompts, file contents or project data, depending on the files selected and the host configuration.
 
-## Two Interoperable Editions (Shared `.beamweft` Project Format)
-1. **BeamWeft Desktop 2.0.0 (Windows x64)** supports custom sources and optics, linked 3D and 2D views, cavity stability scans and multi-stage systems. Weft Agent can inspect project folders and call local solvers.
-2. **BeamWeft Agent Toolkit 0.3.2** gives external assistants access to engine 2.0.0 via 12 MCP tools and 13 CLI commands. Share projects with the desktop through .beamweft packages.
+## Examples
 
-## Independent Verification Highlights
-- Paraxial ABCD & standing-wave/ring resonator accuracy vs reZonator2: normalized deviation `<= 8×10⁻¹⁶`.
-- DFG/OPA Manley–Rowe photon-flux conservation residual: `5.06×10⁻¹⁶`.
-- Passive Q-switching single-cycle energy balance residual: `1.44×10⁻⁹`.
-- First-order optical soliton propagation over one dispersion length: max normalized profile error `7.27×10⁻⁷`.
-- Measured HeNe caustic holdout benchmark (12 training / 4 holdout stations): RMS radius error `7.12 µm` (T) / `8.51 µm` (S).
-- Offline & open-source: Apache-2.0 licensed, zero activation paywall, zero cloud telemetry, suitable for air-gapped laboratories.
+- [Yb:YAG folded cavity and 4f relay](https://beamweft.com/assets/workbench-2/Yb-YAG-1030.beamweft) connects the 940 nm pump, 1030 nm oscillator and relay. [Multi-stage guide](https://beamweft.com/docs/multistage-chain/).
+- [Ti:sapphire four-mirror Z cavity](https://beamweft.com/assets/workbench-2/Ti-Sapphire-800.beamweft) studies the 800 nm cold-cavity stability and mode waists without a pump.
+- [Thermal lensing in a folded cavity](https://beamweft.com/kb/thermal-lensing-resonator/), [femtosecond grating CPA](https://beamweft.com/kb/femtosecond-grating-cpa/) and [KGW Raman conversion](https://beamweft.com/kb/kgw-raman-yellow-laser/) are worked studies.
 
-## Official Downloads, Releases & Contact
-- [Latest Free Release & SHA256SUMS](https://github.com/Tundracally/BeamWeft/releases/latest)
-- [Toolkit Machine-Readable Manifest](https://beamweft.com/skills/beamweft-agent-toolkit/manifest.json)
-- Technical Feedback & Research Collaboration: GitHub Issues (`https://github.com/Tundracally/BeamWeft/issues`) or `contact@beamweft.com` (WeCom QR at https://beamweft.com/#community)
+## Learn and verify
+
+- [Homepage](https://beamweft.com/) features real application screenshots, simulation videos and a browser-based resonator.
+- [Manual](https://beamweft.com/docs/), [model conventions](https://beamweft.com/docs/physics-conventions/), [65 optical studies](https://beamweft.com/docs/solvers/) and [architecture](https://beamweft.com/docs/architecture/).
+- [Knowledge base](https://beamweft.com/kb/) and [online calculators](https://beamweft.com/tools/) for Gaussian focusing, cavity stability, grating dispersion and wavelength conversion.
+- [Benchmark results](https://beamweft.com/benchmarks/) and [independent scripts](https://github.com/Tundracally/beamweft-benchmarks) cover cavity propagation, three-wave mixing, Q-switch energy balance, soliton propagation and measured HeNe beam profiles.
+- [Detailed reference](https://beamweft.com/llms-full.txt) lists studies, model limits and external MCP operations.
+- [Apache-2.0 source](https://github.com/Tundracally/BeamWeft), [report an issue](https://github.com/Tundracally/BeamWeft/issues) or [contact the project](https://beamweft.com/#community).

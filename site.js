@@ -41,18 +41,38 @@ const views = {
     'Check stability and waist size in a four-mirror, 800 nm Ti:sapphire Z cavity without a pump model.',
   ],
   'weft-agent': [
-    "“帮我跑一下，看看光过了后面这两片镜子，光斑变大了还是变小了？”",
-    "“Can you run this and see if the spot gets bigger or smaller after those last two lenses?”",
+    '在右侧 Weft Agent 对话里引用工作区文件，讨论当前工程。',
+    'Reference project files in the Weft Agent panel on the right.',
+  ],
+  'shared-mcp': [
+    '外部助手通过 MCP 将第二片透镜的焦距从 102 mm 改为 100 mm。',
+    'The external assistant used MCP to change the focal length of the second lens from 102 mm to 100 mm.',
   ],
 };
 const buttons = [...document.querySelectorAll('[data-view]')];
+const previews = [...document.querySelectorAll('[data-zoom-view]')];
 const image = document.querySelector('[data-work-image]');
 const caption = document.querySelector('[data-caption]');
-const sample = document.querySelector('[data-sample]');
 const full = document.querySelector('[data-enlarge]');
 const dialog = document.querySelector('.lightbox');
 const expanded = dialog.querySelector('[data-light-image]');
+const lightViews = [...dialog.querySelectorAll('[data-light-view]')];
 let selected = buttons[0];
+let enlargedView;
+
+function updateImage(key) {
+  const text = t(...views[key]);
+  const source = './assets/workbench-2/' + key + '.png';
+  expanded.src = source;
+  expanded.alt = text;
+  expanded.parentElement.href = source;
+  expanded.parentElement.title = t('打开原图', 'Open full resolution');
+  dialog.querySelector('[data-light-caption]').textContent = text;
+  for (const button of lightViews) {
+    button.setAttribute('aria-pressed', String(button.dataset.lightView === key));
+  }
+  enlargedView = key;
+}
 
 function syncView() {
   const key = selected.dataset.view;
@@ -64,25 +84,28 @@ function syncView() {
   full.href = source;
   full.setAttribute('aria-label', t('放大查看。', 'Expand. ') + text);
   caption.textContent = text;
-  const resonator = key === 'cavity';
-  sample.href = './assets/workbench-2/' + (resonator ? 'Ti-Sapphire-800' : 'Yb-YAG-1030') + '.beamweft';
-  sample.textContent = resonator ? t('下载单腔工程 ↓', 'Download cavity ↓') : t('下载整机工程 ↓', 'Download system ↓');
-  if (dialog.open) {
-    expanded.src = source;
-    expanded.alt = text;
-    expanded.parentElement.href = source;
-    expanded.parentElement.title = t('打开原图', 'Open full resolution');
-    dialog.querySelector('[data-light-caption]').textContent = text;
+  for (const preview of previews) {
+    const description = t(...views[preview.dataset.zoomView]);
+    preview.querySelector('img').alt = description;
+    preview.setAttribute('aria-label', t('放大查看。', 'Expand. ') + description);
   }
+  if (dialog.open) updateImage(enlargedView);
 }
 
 function navigateView(event) {
   if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
   event.preventDefault();
   const step = ['ArrowRight','ArrowDown'].includes(event.key) ? 1 : -1;
+  if (dialog.open) {
+    const index = lightViews.findIndex(button => button.dataset.lightView === enlargedView);
+    const next = lightViews[(index + step + lightViews.length) % lightViews.length];
+    updateImage(next.dataset.lightView);
+    if (event.target.hasAttribute('data-light-view')) next.focus();
+    return;
+  }
   selected = buttons[(buttons.indexOf(selected) + step + buttons.length) % buttons.length];
   syncView();
-  if (!dialog.open) selected.focus();
+  selected.focus();
 }
 
 document.querySelector('.views').hidden = false;
@@ -98,14 +121,19 @@ for (const button of buttons) {
   });
   button.addEventListener('keydown', navigateView);
 }
-full.addEventListener('click', event => {
-  if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  dialog.showModal();
-  syncView();
-});
+for (const trigger of [full, ...previews]) {
+  trigger.addEventListener('click', event => {
+    if (!dialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    updateImage(trigger.dataset.zoomView || selected.dataset.view);
+    dialog.showModal();
+  });
+}
 dialog.addEventListener('keydown', navigateView);
-dialog.querySelector('button').addEventListener('click', () => dialog.close());
+for (const button of lightViews) {
+  button.addEventListener('click', () => updateImage(button.dataset.lightView));
+}
+dialog.querySelector('.dialog-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
   const bounds = dialog.getBoundingClientRect();
@@ -158,6 +186,8 @@ if (topHeader && menuToggle && primaryNav) {
     if (useEl) useEl.setAttribute('href', open ? '#close-icon' : '#menu-icon');
   };
   menuToggle.addEventListener('click', () => setMenuOpen(!topHeader.hasAttribute('data-nav-open')));
+  setMenuOpen(false);
+  window.addEventListener('beamweft:lang', () => setMenuOpen(false));
   primaryNav.addEventListener('click', event => {
     if (event.target.closest('a')) setMenuOpen(false);
   });
@@ -174,4 +204,3 @@ if (topHeader && menuToggle && primaryNav) {
     if (event.matches) setMenuOpen(false);
   });
 }
-

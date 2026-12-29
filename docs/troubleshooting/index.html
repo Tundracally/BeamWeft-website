@@ -20,8 +20,8 @@
 
       <h1><span data-lang="zh">常见报错与排障指南</span><span data-lang="en">Troubleshooting &amp; Diagnostics</span></h1>
       <p class="docs-lead">
-        <span data-lang="zh">本页按「现象（Symptom）— 原因（Cause）— 处理步骤（Resolution）」组织 BeamWeft 桌面工作台与 Toolkit 的典型诊断信息、数值拒算边界与恢复方法。所有求解器均遵循保守拒算原则：当输入违背物理约束或数值未收敛时，系统返回明确状态码与诊断字段，不输出截断或插值伪造值。</span>
-        <span data-lang="en">This reference organizes recurring BeamWeft Desktop and Toolkit diagnostics by Symptom, Cause, and Resolution. All solvers enforce conservative refusal: physically invalid inputs or unconverged states return explicit diagnostic codes rather than fabricated values.</span>
+        <span data-lang="zh">按现象查看计算诊断、适用范围与恢复方法。若外部助手找不到工程或提示版本冲突，请先查阅<a href="/docs/agent-toolkit/#troubleshooting">MCP 连接与恢复</a>。</span>
+        <span data-lang="en">Diagnose calculation issues, model limits and recovery steps. For missing projects or version conflicts, start with <a href="/docs/agent-toolkit/#troubleshooting">MCP connection and recovery</a>.</span>
       </p>
 
       <h2 id="quick-matrix"><span data-lang="zh">1. 诊断状态速查表</span><span data-lang="en">1. Status &amp; Diagnostic Quick Matrix</span></h2>
@@ -93,7 +93,7 @@
 
       <h2 id="csv-import"><span data-lang="zh">4. 实测 CSV / 相机数据导入与列映射失败</span><span data-lang="en">4. Measured CSV / Camera Import &amp; Column Mapping Errors</span></h2>
       <ul>
-        <li><strong><span data-lang="zh">现象</span><span data-lang="en">Symptom</span></strong>：<span data-lang="zh">调用 <code>fit_power_curve</code>、<code>fit_beam_caustic</code> 或 <code>beamweft_render --kind overlay</code> 读取本地 CSV 时，提示无法识别列名、解码失败或包含非有限行。</span><span data-lang="en">Importing a local CSV into <code>fit_power_curve</code>, <code>fit_beam_caustic</code>, or <code>overlay</code> fails with unrecognized headers, decoding errors, or non-finite rows.</span></li>
+        <li><strong><span data-lang="zh">现象</span><span data-lang="en">Symptom</span></strong>：<span data-lang="zh">调用 <code>fit_power_curve</code> 或 <code>fit_beam_caustic</code> 读取本地 CSV 时，提示无法识别列名、解码失败或包含非有限行。</span><span data-lang="en">Importing a local CSV into <code>fit_power_curve</code> or <code>fit_beam_caustic</code> fails with unrecognized headers, decoding errors, or non-finite rows.</span></li>
         <li><strong><span data-lang="zh">原因</span><span data-lang="en">Cause</span></strong>：
           <ol>
             <li><span data-lang="zh">表格缺少明确带物理含义或单位的表头（例如仅含 <code>col1, col2</code>），求解器拒绝猜测哪一列是泵浦功率、哪一列是输出功率或轴向坐标。</span><span data-lang="en">Ambiguous headers (e.g., <code>col1, col2</code>) are rejected rather than guessed.</span></li>
@@ -105,7 +105,7 @@
           <ol>
             <li><span data-lang="zh">确认首行为表头并包含清晰物理量与单位（例如 <code>pump_w, output_mw</code> 或 <code>z_mm, wx_um, wy_um</code>）；解析器会自动跳过 <code>index</code> / <code>Unnamed: 0</code> 列并将 <code>_mw</code>/<code>_um</code> 换算为 <code>W</code>/<code>mm</code>。</span><span data-lang="en">Use explicit header names with units (e.g., <code>pump_w, output_mw</code> or <code>z_mm, wx_um, wy_um</code>). Leading <code>index</code> columns are skipped and <code>_mw</code>/<code>_um</code> suffixes convert automatically.</span></li>
             <li><span data-lang="zh">清除数据行中的合并单元格与非数值文字；若某行报错，按提示行号定位修正。</span><span data-lang="en">Remove merged cells and non-numeric strings in data rows using the reported line number.</span></li>
-            <li><span data-lang="zh">桌面端在表单中显式选择 X/Y 映射列；Toolkit CLI 可通过 <code>x_column</code> / <code>y_column</code> 参数显式指定。</span><span data-lang="en">In Desktop, select X/Y columns explicitly in the mapping dropdown; in Toolkit CLI, pass explicit <code>x_column</code> / <code>y_column</code> arguments.</span></li>
+            <li><span data-lang="zh">选择 X/Y 对应列，核对单位、方向及数据起始行。</span><span data-lang="en">Select the X and Y columns and check units, axis orientation and the first data row.</span></li>
           </ol>
         </li>
       </ul>
@@ -146,7 +146,7 @@
 
             <h2 id="material-extrapolation"><span data-lang="zh">7. 材料 Sellmeier 区间外推与未知镀膜/库存匹配判定</span><span data-lang="en">7. Material Extrapolation &amp; Inventory Coating Diagnostics</span></h2>
       <ul>
-        <li><strong><span data-lang="zh">材料波长或温度外推</span><span data-lang="en">Wavelength or temperature extrapolation</span></strong> <span data-lang="zh">使用 <code>beamweft_materials</code> 查看波长范围，并查阅材料数据来源中的标定温度。请单独核对这两项。工作点超出范围时，可使用已核实的实测折射率和热光系数。</span><span data-lang="en">Use <code>beamweft_materials</code> to inspect the wavelength range. Check the calibration temperature separately against the source data. Outside those limits, use verified refractive indices and thermo-optic coefficients.</span></li>
+        <li><strong><span data-lang="zh">材料波长或温度外推</span><span data-lang="en">Wavelength or temperature extrapolation</span></strong> <span data-lang="zh">从材料数据卡查看波长范围，并查阅材料数据来源中的标定温度。请单独核对这两项。工作点超出范围时，可使用已核实的实测折射率和热光系数。</span><span data-lang="en">Check the material data card for the wavelength range. Check the calibration temperature separately against the source data. Outside those limits, use verified refractive indices and thermo-optic coefficients.</span></li>
         <li><strong><span data-lang="zh">库存台账「未标注镀膜」与「裸面」区分</span><span data-lang="en">Inventory missing coating vs. bare surface</span></strong>：<span data-lang="zh">工作台将表格中缺少镀膜信息的元件归类为「待复核 / 需实测」，不再将其等同于未镀膜裸面；偏离目标波段或规格不完整的元件也会在匹配列表中标出原因，避免误装到高功率腔内。</span><span data-lang="en">BeamWeft distinguishes missing coating fields from uncoated bare surfaces and flags off-band or inconclusive inventory items for physical verification.</span></li>
       </ul>
 
@@ -154,7 +154,7 @@
       <ul>
         <li><strong><span data-lang="zh">重新导入同名 <code>.beamweft</code> 或恢复历史版本</span><span data-lang="en">Re-importing <code>.beamweft</code> archives</span></strong>：<span data-lang="zh"><code>.beamweft</code> 是标准 ZIP 压缩归档（内含 <code>manifest.json</code>、修订快照、计算收据与附件）。若导入时提示归档不完整或被外部软件截断，可用系统解压工具检查 <code>manifest.json</code> 是否可读；正常修改后若误删元件，直接使用 <code>Ctrl+Z</code> 或在工程历史栏切回上一修订版本。</span><span data-lang="en">A <code>.beamweft</code> file is a standard ZIP archive containing <code>manifest.json</code>, revisions, solver receipts, and attachments. Verify archive integrity by inspecting <code>manifest.json</code> if an external tool truncated the file; for local editing mistakes, use <code>Ctrl+Z</code> or switch back in the revision history list.</span></li>
         <li><strong><span data-lang="zh">旁路元件跨工程隔离</span><span data-lang="en">Bypassed element isolation</span></strong>：<span data-lang="zh">使用 <code>⊘ 旁路移出</code> 临时移除的元件仅绑定于当前工程 ID，切换或新建工程后不会误恢复到其他工程中。</span><span data-lang="en">Temporarily bypassed elements are scoped to the originating project ID and are never restored into a different project.</span></li>
-        <li><strong><span data-lang="zh">未配置大模型或无网络环境</span><span data-lang="en">Running without an LLM or internet connection</span></strong>：<span data-lang="zh">BeamWeft 全部 65 项物理求解器、2D 稳区扫参、多级整机与出版级图表导出均在本地纯离线执行，不依赖任何云端模型或 Codex CLI。在 <strong>设置 → 模型设置</strong> 保持为空即可静默使用，不会出现全局报错阻断。</span><span data-lang="en">All 65 physics solvers, 2D scans, SystemChain runs, and publication exports run 100% locally offline. Leaving <strong>Settings → Model Settings</strong> blank disables optional AI chat cleanly without blocking errors.</span></li>
+        <li><span data-lang="zh"><strong>未配置模型或无法联网。</strong> 手动搭建、运行光学仿真和导出工程均可离线进行。需要助手时，再设置模型服务或连接外部宿主。</span><span data-lang="en"><strong>No model or internet connection.</strong> You can build, simulate and export manually while offline. Configure a model or connect an external host when you want an assistant.</span></li>
         <li><span data-lang="zh">若前后端版本不匹配，先保存工程、结束任务并关闭旧版服务，再从新版本的快捷方式或启动器重新打开。</span><span data-lang="en">For a version mismatch, save your project, finish active tasks and close older services before opening the updated shortcut or launcher.</span></li>
       </ul>
 
@@ -163,7 +163,7 @@
         <div class="see-also-links">
           <a href="/docs/physics-conventions/"><span data-lang="zh">物理约定与符号体系</span><span data-lang="en">Conventions &amp; Boundaries</span></a>
           <a href="/docs/solvers/"><span data-lang="zh">65 项确定性求解器目录</span><span data-lang="en">65 Physics Solvers Reference</span></a>
-          <a href="/docs/agent-toolkit/"><span data-lang="zh">内置 Agent 与 MCP/CLI 手册</span><span data-lang="en">Agent &amp; MCP/CLI Handbook</span></a>
+          <a href="/docs/agent-toolkit/"><span data-lang="zh">内置 Agent 与 MCP 手册</span><span data-lang="en">Agent &amp; MCP Handbook</span></a>
           <a href="https://github.com/Tundracally/BeamWeft/issues" target="_blank" rel="noreferrer">GitHub Issues ↗</a>
         </div>
       </section>
