@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>快速开始（安装与首次建模） · BeamWeft 文档</title>
-  <meta name="description" content="BeamWeft v2.0.0 快速开始：Windows 安装、离线启动说明、界面布局说明，以及独立谐振腔建模、调参、一维扫描应用与工程导出的分步操作。">
+  <meta name="description" content="BeamWeft v2.0.1 快速开始：Windows 安装、PyPI Headless CLI / 实时画布部署、界面布局说明，以及独立谐振腔建模与工程导出的分步操作。">
   <link rel="canonical" href="https://beamweft.com/docs/quickstart/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/docs/docs.css">
@@ -20,15 +20,15 @@
 
       <h1><span data-lang="zh">快速开始</span><span data-lang="en">Quickstart</span></h1>
       <p class="docs-lead">
-        <span data-lang="zh">安装 BeamWeft v2.0.0，认识工作台主要区域，并用独立四镜 Z 形腔熟悉参数调整与工程导出。</span>
-        <span data-lang="en">Install BeamWeft 2.0.0 and work through a four-mirror Z cavity, from parameter adjustments to project export.</span>
+        <span data-lang="zh">安装 BeamWeft v2.0.1，认识工作台主要区域，并用独立四镜 Z 形腔熟悉参数调整与工程导出。</span>
+        <span data-lang="en">Install BeamWeft 2.0.1 and work through a four-mirror Z cavity, from parameter adjustments to project export.</span>
       </p>
 
       <h2 id="installation"><span data-lang="zh">1. 安装与部署方式</span><span data-lang="en">1. Installation &amp; Deployment</span></h2>
       <h3><span data-lang="zh">方式 A · Windows 桌面安装版（离线开箱即用）</span><span data-lang="en">Option A · Windows Desktop Installer (Offline)</span></h3>
       <ol>
-      <li><span data-lang="zh">下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.5/BeamWeft-Setup-x64.exe" data-download="desktop"><code>BeamWeft-Setup-x64.exe</code></a>，适用于 Windows 10/11 x64，内含本机计算运行时和 MCP 入口。</span><span data-lang="en">Download <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.5/BeamWeft-Setup-x64.exe" data-download="desktop"><code>BeamWeft-Setup-x64.exe</code></a> for Windows 10/11 x64. It includes the local runtime and MCP launcher.</span></li>
-      <li><span data-lang="zh">在下载目录打开 PowerShell，执行下方命令，将得到的 SHA-256 与<a href="https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.5">同一发行版的校验清单</a>核对。</span><span data-lang="en">Open PowerShell in your download folder and compare the SHA-256 returned below with the <a href="https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.5">checksums for this release</a>.</span><pre><code>Get-FileHash -Algorithm SHA256 .\BeamWeft-Setup-x64.exe</code></pre></li>
+      <li><span data-lang="zh">下载 <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.1-build.1/BeamWeft-Setup-x64.exe" data-download="desktop"><code>BeamWeft-Setup-x64.exe</code></a>，适用于 Windows 10/11 x64，内含本机计算运行时和 MCP 入口。</span><span data-lang="en">Download <a href="https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.1-build.1/BeamWeft-Setup-x64.exe" data-download="desktop"><code>BeamWeft-Setup-x64.exe</code></a> for Windows 10/11 x64. It includes the local runtime and MCP launcher.</span></li>
+      <li><span data-lang="zh">在下载目录打开 PowerShell，执行下方命令，将得到的 SHA-256 与<a href="https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.1-build.1">同一发行版的校验清单</a>核对。</span><span data-lang="en">Open PowerShell in your download folder and compare the SHA-256 returned below with the <a href="https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.1-build.1">checksums for this release</a>.</span><pre><code>Get-FileHash -Algorithm SHA256 .\BeamWeft-Setup-x64.exe</code></pre></li>
       <li><span data-lang="zh">核对一致后运行安装程序，从开始菜单打开 BeamWeft，即可离线手动仿真。</span><span data-lang="en">When the hashes match, run the installer and open BeamWeft from the Start menu. Manual simulation works offline.</span></li>
       </ol>
       <h3><span data-lang="zh">方式 B · 跨平台 Headless CLI + 15 工具 MCP + 实时 3D/2D Viewer（Windows / macOS / Linux）</span><span data-lang="en">Option B · Cross-Platform Headless CLI, 15-Tool MCP &amp; Live 3D/2D Viewer</span></h3>
@@ -51,7 +51,7 @@ cd BeamWeft
         <li><span data-lang="zh">选择 <strong>Weft Agent</strong> 打开右侧对话。在 <a href="/docs/agent-toolkit/#desktop-agent">工作区</a> 添加实验资料，或继续手工编辑。</span><span data-lang="en">Open <strong>Weft Agent</strong> on the right to add project files to your <a href="/docs/agent-toolkit/#desktop-agent">workspace</a>. You can also continue editing by hand.</span></li>
       </ul>
       <figure class="doc-figure">
-        <img src="/assets/workbench-2/system-3d.png" alt="BeamWeft 2.0.0 · 3D optical table" loading="lazy" decoding="async">
+        <img src="/assets/workbench-2/system-3d.png" alt="BeamWeft 2.0.1 · 3D optical table" loading="lazy" decoding="async">
         <figcaption><span data-lang="zh">在 3D 视图中查看泵浦与折叠腔。图中为连续波，顶部能量在 1 ns 时间窗内积分。</span><span data-lang="en">The 3D view shows the pump and folded cavity. Header energy is integrated over a 1 ns sampling window of CW output.</span></figcaption>
       </figure>
       <h2 id="first-cavity"><span data-lang="zh">3. 复算四镜 Z 形腔</span><span data-lang="en">3. Recalculate a four-mirror Z cavity</span></h2>

@@ -1,12 +1,12 @@
-# BeamWeft 2.0.0
+# BeamWeft 2.0.1
 
 > BeamWeft is an open-source laser and optics simulation platform available both as a cross-platform Python package (`pip install beamweft`, Headless CLI + 15-tool MCP + Live 3D/2D Viewer) and as a Windows x64 Desktop Workbench.
 
 ## Install and run
 
 - [PyPI package (`pip install beamweft`)](https://pypi.org/project/beamweft/) for Windows / macOS / Linux (Python 3.11+): run `beamweft viewer --demo` for the live 3D/2D optical bench or `beamweft mcp install --viewer` to connect Claude Code, Antigravity, Cursor, or Windsurf.
-- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.5/BeamWeft-Setup-x64.exe) includes the offline desktop workbench, Weft Agent and BeamWeft-MCP.exe.
-- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.5) and [machine-readable release metadata](https://beamweft.com/release.json).
+- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.1-build.1/BeamWeft-Setup-x64.exe) includes the offline desktop workbench, Weft Agent and BeamWeft-MCP.exe.
+- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.1-build.1) and [machine-readable release metadata](https://beamweft.com/release.json).
 - [First project](https://beamweft.com/docs/quickstart/) covers installation and manual design. The physics engine runs locally without an AI account or API key.
 - [Weft Agent](https://beamweft.com/docs/agent-toolkit/#desktop-agent) uses a configured model API. Reference workspace files and review tool results in the right-hand conversation.
 - [External agents](https://beamweft.com/docs/agent-toolkit/) connect through the installed BeamWeft-MCP.exe via stdio. A host such as Codex or Claude Code supplies the model. Select a workspace and project explicitly. The desktop displays changes to saved versions. Unsaved drafts remain in the editor.
