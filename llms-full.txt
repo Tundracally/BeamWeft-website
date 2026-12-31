@@ -2,8 +2,8 @@
 
 > BeamWeft is an open-source workbench. One installation supports manual modeling, Weft Agent and external MCP clients. The graphical interface and both Agent paths share the saved project model, version history and local computation service.
 
-- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.4/BeamWeft-Setup-x64.exe)
-- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.4)
+- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.5/BeamWeft-Setup-x64.exe)
+- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.5)
 - [Release manifest](https://beamweft.com/release.json)
 - [Source under Apache-2.0](https://github.com/Tundracally/BeamWeft)
 - [Manual](https://beamweft.com/docs/) and [65-study catalog](https://beamweft.com/docs/solvers/)

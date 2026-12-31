@@ -4,8 +4,8 @@
 
 ## Install and run
 
-- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.4/BeamWeft-Setup-x64.exe) includes the physics engine, Weft Agent and BeamWeft-MCP.exe.
-- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.4) and [machine-readable release metadata](https://beamweft.com/release.json).
+- [Windows 10/11 x64 installer](https://github.com/Tundracally/BeamWeft/releases/download/beamweft-v2.0.0-build.5/BeamWeft-Setup-x64.exe) includes the physics engine, Weft Agent and BeamWeft-MCP.exe.
+- [Release notes and checksums](https://github.com/Tundracally/BeamWeft/releases/tag/beamweft-v2.0.0-build.5) and [machine-readable release metadata](https://beamweft.com/release.json).
 - [First project](https://beamweft.com/docs/quickstart/) covers installation and manual design. The physics engine runs locally without an AI account or API key.
 - [Weft Agent](https://beamweft.com/docs/agent-toolkit/#desktop-agent) uses a configured model API. Reference workspace files and review tool results in the right-hand conversation.
 - [External agents](https://beamweft.com/docs/agent-toolkit/) connect through the installed BeamWeft-MCP.exe via stdio. A host such as Codex or Claude Code supplies the model. Select a workspace and project explicitly. The desktop displays changes to saved versions. Unsaved drafts remain in the editor.
